@@ -259,4 +259,10 @@
     <string name="sc_welcome_credit">من تطوير SilentCobra. مبني على مشروع Dolphy مفتوح المصدر لـ unvoiddd، رخصة GNU GPL v3.</string>
     <string name="sc_welcome_github">المشروع على GitHub</string>
     <string name="sc_welcome_start">ابدأ</string>
+    <string name="settings_updates">التحديثات</string>
+    <string name="update_check_failed">تعذر الوصول إلى GitHub. تحقق من الاتصال.</string>
+    <string name="update_up_to_date">أنت على أحدث إصدار (%1$s)</string>
+    <string name="update_available_title">الإصدار %1$s متوفر</string>
+    <string name="update_available_body">لديك %1$s. افتح صفحة الإصدار لتحميل الـAPK الجديد.</string>
+    <string name="update_open">فتح صفحة الإصدار</string>
 </resources>

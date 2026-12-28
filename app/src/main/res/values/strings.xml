@@ -1538,4 +1538,10 @@
     <string name="sc_welcome_credit">Built by SilentCobra. Based on the open-source Dolphy project by unvoiddd, GNU GPL v3.</string>
     <string name="sc_welcome_github">Project on GitHub</string>
     <string name="sc_welcome_start">Start</string>
+    <string name="settings_updates">Updates</string>
+    <string name="update_check_failed">Could not reach GitHub. Check your connection.</string>
+    <string name="update_up_to_date">You are on the latest version (%1$s)</string>
+    <string name="update_available_title">Version %1$s is available</string>
+    <string name="update_available_body">You have %1$s. Open the release page to download the new APK.</string>
+    <string name="update_open">Open release page</string>
 </resources>

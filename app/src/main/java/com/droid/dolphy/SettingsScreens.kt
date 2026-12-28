@@ -23,6 +23,8 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import com.droid.dolphy.update.UpdateChecker
+import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -143,6 +145,69 @@ private fun SettingsScreenContent(spamViewModel: SpamViewModel, dolphyViewModel:
                 }
             }
 
+
+            item {
+                val scope = rememberCoroutineScope()
+                var checking by remember { mutableStateOf(false) }
+                var status by remember { mutableStateOf<String?>(null) }
+                var available by remember { mutableStateOf<com.droid.dolphy.update.UpdateInfo?>(null) }
+
+                MaterialCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    accentColor = accentColor,
+                    shape = RoundedCornerShape(28.dp),
+                    contentPadding = 0.dp
+                ) {
+                    SettingsItem(onClick = {
+                        if (!checking) {
+                            checking = true
+                            status = null
+                            scope.launch {
+                                val info = UpdateChecker.latest()
+                                checking = false
+                                when {
+                                    info == null -> status = context.getString(R.string.update_check_failed)
+                                    UpdateChecker.isNewer(info.latestTag, appVersion) -> available = info
+                                    else -> status = context.getString(R.string.update_up_to_date, appVersion)
+                                }
+                            }
+                        }
+                    }) {
+                        Icon(Icons.Default.Refresh, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                        Spacer(Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.settings_updates), style = MaterialTheme.typography.bodyLarge)
+                            status?.let {
+                                Text(
+                                    it,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        if (checking) {
+                            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                        }
+                    }
+                }
+
+                available?.let { info ->
+                    AlertDialog(
+                        onDismissRequest = { available = null },
+                        title = { Text(stringResource(R.string.update_available_title, info.latestTag)) },
+                        text = { Text(stringResource(R.string.update_available_body, appVersion)) },
+                        confirmButton = {
+                            TextButton(onClick = {
+                                UpdateChecker.openRelease(context, info.htmlUrl)
+                                available = null
+                            }) { Text(stringResource(R.string.update_open)) }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { available = null }) { Text(stringResource(R.string.btn_cancel)) }
+                        }
+                    )
+                }
+            }
 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(M3SegmentedListItemSpacing)) {
