@@ -1,4 +1,5 @@
 
+import java.util.Properties
 import java.util.jar.Manifest
 import java.util.jar.Attributes
 import java.util.jar.JarOutputStream
@@ -39,7 +40,7 @@ android {
         create("release") {
             val kp = rootProject.file("keystore.properties")
             if (kp.exists()) {
-                val p = java.util.Properties().apply { kp.inputStream().use { load(it) } }
+                val p = Properties().apply { kp.inputStream().use { load(it) } }
                 storeFile = rootProject.file(p.getProperty("storeFile"))
                 storePassword = p.getProperty("storePassword")
                 keyAlias = p.getProperty("keyAlias")
