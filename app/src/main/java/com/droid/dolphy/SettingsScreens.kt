@@ -186,6 +186,33 @@ private fun SettingsScreenContent(spamViewModel: SpamViewModel, dolphyViewModel:
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
+                            MaterialDivider()
+                            SettingsItem(onClick = {
+                                runCatching {
+                                    devContext.startActivity(
+                                        android.content.Intent(
+                                            android.content.Intent.ACTION_VIEW,
+                                            android.net.Uri.parse("https://www.instagram.com/silentc0bra")
+                                        )
+                                    )
+                                }
+                            }) {
+                                Icon(Icons.Default.CameraAlt, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                                Spacer(Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(stringResource(R.string.developer_instagram), style = MaterialTheme.typography.bodyLarge)
+                                    Text(
+                                        "@silentc0bra",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Icon(
+                                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
                 }
