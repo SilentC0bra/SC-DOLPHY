@@ -482,8 +482,6 @@ class PluginDeviceApis(private val context: Context, private val pluginId: Strin
     fun irStatusJson(): String {
         return try {
             JSONObject()
-                .put("stormRunning", try { com.droid.dolphy.IrWidgetRuntime.isStormRunning() } catch (_: Throwable) { false })
-                .put("jammerRunning", try { com.droid.dolphy.IrWidgetRuntime.isJammerRunning() } catch (_: Throwable) { false })
                 .put("hasConsumerIr", context.packageManager.hasSystemFeature("android.hardware.consumerir"))
                 .toString()
         } catch (_: Exception) {
@@ -491,23 +489,7 @@ class PluginDeviceApis(private val context: Context, private val pluginId: Strin
         }
     }
 
-    fun irToggleStorm(): Boolean = try {
-        try { com.droid.dolphy.IrWidgetRuntime.toggleStorm() } catch (t: Throwable) {
-            Log.w(TAG, "toggleStorm", t)
-        }
-        true
-    } catch (_: Exception) {
-        false
-    }
 
-    fun irToggleJammer(): Boolean = try {
-        try { com.droid.dolphy.IrWidgetRuntime.toggleJammer() } catch (t: Throwable) {
-            Log.w(TAG, "toggleJammer", t)
-        }
-        true
-    } catch (_: Exception) {
-        false
-    }
 
 
     fun networkActiveJson(): String {

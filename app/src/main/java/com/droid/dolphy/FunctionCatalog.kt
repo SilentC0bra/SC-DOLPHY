@@ -36,10 +36,6 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
 
     val irFlipperTitle = stringResource(R.string.ir_flipper_remotes)
     val irFlipperDesc = stringResource(R.string.other_ir_flipper_desc)
-    val irStormTitle = stringResource(R.string.ir_storm)
-    val irStormDesc = stringResource(R.string.other_ir_storm_desc)
-    val irJammerTitle = stringResource(R.string.ir_jammer)
-    val irJammerDesc = stringResource(R.string.other_ir_jammer_desc)
     val irUnivTitle = stringResource(R.string.ir_universal_remotes)
     val irUnivDesc = stringResource(R.string.other_ir_universal_desc)
 
@@ -81,24 +77,14 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
         val sections = mutableListOf<Pair<String, List<FunctionDestination>>>()
         sections += OtherSections.INFRARED to listOf(
             FunctionDestination(Icons.Default.Computer, irFlipperTitle, irFlipperDesc, "other/ir_flipper_home", OtherSections.INFRARED),
-            FunctionDestination(Icons.Default.Warning, irStormTitle, irStormDesc, "other/ir_storm", OtherSections.INFRARED),
-            FunctionDestination(Icons.Default.WifiTethering, irJammerTitle, irJammerDesc, "other/ir_jammer", OtherSections.INFRARED),
             FunctionDestination(Icons.Default.Tv, irUnivTitle, irUnivDesc, "other/universal_remotes_home", OtherSections.INFRARED),
         ) + plugins(OtherSections.INFRARED)
-        val compactStyle = LocalContext.current
-            .getSharedPreferences("DolphyPrefs", android.content.Context.MODE_PRIVATE)
-            .getInt("app_style_mode", 0) == 1
-        val bleSpamCards = if (compactStyle) listOf(
-            FunctionDestination(Icons.Default.Bolt, "BLE Spam", stringResource(R.string.catalog_ble_desc), "ble_spam_screen", OtherSections.BLUETOOTH),
-            FunctionDestination(Icons.Default.Link, "Bond Spam", stringResource(R.string.catalog_bond_desc), "bond_spam_screen", OtherSections.BLUETOOTH),
-        ) else emptyList()
-        sections += OtherSections.BLUETOOTH to (bleSpamCards + listOf(
+
             FunctionDestination(Icons.Default.BluetoothAudio, audioScanTitle, audioScanDesc, "other/audio_scanner", OtherSections.BLUETOOTH),
             FunctionDestination(Icons.Default.ElectricScooter, scooterTitle, scooterDesc, "other/scooter_hack", OtherSections.BLUETOOTH),
             FunctionDestination(Icons.Default.Bluetooth, "NRF Scanner", nrfDesc, "other/nrf_scanner", OtherSections.BLUETOOTH),
             FunctionDestination(Icons.Default.Chat, "Dolphy Chat", chatDesc, "other/dolphy_chat_global", OtherSections.BLUETOOTH),
             FunctionDestination(Icons.Default.Keyboard, hidTitle, hidDesc, "hid", OtherSections.BLUETOOTH),
-            FunctionDestination(Icons.Default.BluetoothDisabled, "Bluetooth Jammer", "L2CAP flood attack", "other/bluetooth_jammer", OtherSections.BLUETOOTH),
         ) + plugins(OtherSections.BLUETOOTH))
         sections += OtherSections.OTHER to listOf(
             FunctionDestination(Icons.Outlined.Nfc, nfcTitle, nfcDesc, "other/nfc_tools", OtherSections.OTHER),
@@ -106,13 +92,6 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
             FunctionDestination(Icons.Filled.WifiOff, "WI-FI Attacks", netHubDesc, "other/network_diagnostic_hub", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Cast, tvCastTitle, tvCastDesc, "other/smarttv_cast", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Router, lanTitle, lanDesc, "other/lan_scanner", OtherSections.OTHER),
-            FunctionDestination(
-                Icons.Default.Radar,
-                stringResource(R.string.smart_check_entry_title),
-                stringResource(R.string.smart_check_entry_desc),
-                "other/lan_collapse",
-                OtherSections.OTHER,
-            ),
         ) + plugins(OtherSections.OTHER)
 
         val pluginSection = plugins(OtherSections.PLUGINS)

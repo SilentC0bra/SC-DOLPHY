@@ -104,8 +104,6 @@ fun DolphyZeroScreen(navController: NavController) {
             items = listOf(
                 ZeroMenuItem("RM", "Remote", ZeroAction.OpenHid),
                 ZeroMenuItem("TV", "IR TV", ZeroAction.Navigate("ir_tv_home")),
-                ZeroMenuItem("IR", "IR Storm", ZeroAction.Navigate("ir_storm")),
-                ZeroMenuItem("IJ", "IR Jammer", ZeroAction.Navigate("ir_jammer")),
                 ZeroMenuItem("AR", "Archive", ZeroAction.Navigate("user_ir_remotes")),
                 ZeroMenuItem("JS", "JS Runner", ZeroAction.ShowMessage("JS Runner is not implemented in the Android version")),
                 ZeroMenuItem("UP", "Updater", ZeroAction.ShowMessage("Updater is firmware-only"))

@@ -1089,8 +1089,6 @@ class JsPluginSession(
             }
             put("transmit", irTransmitBody)
             put("send", irTransmitBody)
-            put("toggleStorm") { device.irToggleStorm() }
-            put("toggleJammer") { device.irToggleJammer() }
             put("openRemotes") {
                 mainHandler.post { navigateToScreen?.invoke("__app__:other/ir_flipper_home") }
                 null
@@ -2349,8 +2347,6 @@ class JsPluginSession(
         })
 
         ScriptableObject.putProperty(root, "toggle", ns { o ->
-            putFn(o, "irStorm") { callApi("ir", "toggleStorm", it) }
-            putFn(o, "irJammer") { callApi("ir", "toggleJammer", it) }
             putFn(o, "bleSpam") { callApi("bleSpam", "toggle", it) }
         })
 
