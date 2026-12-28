@@ -477,7 +477,6 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
 
     private val bluetoothManager: BluetoothManager = application.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
     private val bluetoothAdapter: BluetoothAdapter? = bluetoothManager.adapter
-    private val advertiser: BluetoothLeAdvertiser? = bluetoothAdapter?.bluetoothLeAdvertiser
     private val bleScanner: BluetoothLeScanner?
         get() = runCatching { bluetoothAdapter?.bluetoothLeScanner }.getOrNull()
 
@@ -498,29 +497,16 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
     private val _sliderValue = MutableStateFlow(0f)
     val sliderValue: StateFlow<Float> = _sliderValue
 
-    private var classicSpamRunnable: Runnable? = null
 
-    private val _bleSpamStates = MutableStateFlow(mapOf("iPhone" to false, "Samsung" to false, "Windows" to false, "Xiaomi" to false))
-    val bleSpamStates = _bleSpamStates.asStateFlow()
 
-    private val _bleSpamming = MutableStateFlow(false)
     val bleSpamming: StateFlow<Boolean> = _bleSpamming
 
-    val bleDelay: StateFlow<Int> = BleSpamRuntime.bleDelay
-    val spammingStates: StateFlow<Map<Pair<SpamType, Any?>, Boolean>> = BleSpamRuntime.spammingStates
-    val kitchenSinkActive: StateFlow<Boolean> = BleSpamRuntime.kitchenSinkActive
 
     private val _bleTabIndex = MutableStateFlow(0)
     val bleTabIndex: StateFlow<Int> = _bleTabIndex
 
-    private val _advertisePresets = MutableStateFlow(loadAdvertisePresets())
-    val advertisePresets: StateFlow<List<AdvertisePreset>> = _advertisePresets.asStateFlow()
 
-    private val _activeAdvertisePresetId = MutableStateFlow<Long?>(null)
-    val activeAdvertisePresetId: StateFlow<Long?> = _activeAdvertisePresetId.asStateFlow()
 
-    private var customAdvertiseCallback: AdvertiseCallback? = null
-    private var customAdvertiseLoopRunnable: Runnable? = null
 
     private val _hasPermissions = MutableStateFlow(false)
     val hasPermissions: StateFlow<Boolean> = _hasPermissions
@@ -529,7 +515,6 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
     val bluetoothEnabled: StateFlow<Boolean> = _bluetoothEnabled
 
     private val handler = Handler(Looper.getMainLooper())
-    private val advertiseCallback = object : AdvertiseCallback() {}
 
     private val bluetoothStateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -592,7 +577,6 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
 
 
     init {
-        BleSpamRuntime.init(application)
         checkBluetoothState()
         application.registerReceiver(bluetoothStateReceiver, IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED))
         val discoveryFilter = IntentFilter().apply {
@@ -661,312 +645,12 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
         _isScanningDevices.value = classicStarted
     }
 
-    fun startSpam() {
-        val device = _selectedDevice.value
-        val pluginDecision = PluginBluetoothHooks.action(
-            "bluetooth.all.start",
-            JSONObject().put("address", device?.address).put("name", runCatching { device?.name }.getOrNull()).put("intervalMs", _sliderValue.value),
-        )
-        if (pluginDecision.cancelled || pluginDecision.handled) return
-        runCatching { JSONObject(pluginDecision.payloadJson).optDouble("intervalMs", _sliderValue.value.toDouble()).toFloat() }
-            .getOrNull()?.let { _sliderValue.value = it.coerceIn(0f, 2000f) }
-        if (!_hasPermissions.value || !_bluetoothEnabled.value || _selectedDevice.value == null) return
-        if (ActivityCompat.checkSelfPermission(application, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) return
-
-        _selectedDevice.value?.let { device ->
-            classicSpamRunnable = object : Runnable {
-                override fun run() {
-                    if (ActivityCompat.checkSelfPermission(application, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) return
-                    device.createBond()
-                    handler.postDelayed(this, _sliderValue.value.toLong().coerceAtLeast(50))
-                }
-            }
-            handler.post(classicSpamRunnable!!)
-            _isSpamming.value = true
-        }
-    }
-
-    fun stopSpam() {
-        val pluginDecision = PluginBluetoothHooks.action("bluetooth.all.stop", JSONObject().put("active", _isSpamming.value))
-        if (pluginDecision.cancelled || pluginDecision.handled) return
-        classicSpamRunnable?.let { handler.removeCallbacks(it) }
-        _isSpamming.value = false
-    }
-
-    fun setBleDelay(delay: Int) {
-        BleSpamRuntime.setBleDelay(delay)
-    }
 
     fun setBleTabIndex(index: Int) {
         _bleTabIndex.value = index
     }
 
-    fun addAdvertisePreset(
-        name: String,
-        companyCode: Int,
-        payloadHex: String,
-        randomizeMac: Boolean,
-        intervalMs: Int
-    ) {
-        val decision = PluginBluetoothHooks.action(
-            "bluetooth.advert.preset.add",
-            JSONObject().put("name", name).put("companyCode", companyCode).put("payloadHex", payloadHex).put("randomizeMac", randomizeMac).put("intervalMs", intervalMs),
-        )
-        if (decision.cancelled || decision.handled) return
-        val changed = runCatching { JSONObject(decision.payloadJson) }.getOrNull()
-        val newPreset = AdvertisePreset(
-            id = System.nanoTime(),
-            name = changed?.optString("name", name) ?: name,
-            companyCode = changed?.optInt("companyCode", companyCode) ?: companyCode,
-            payloadHex = changed?.optString("payloadHex", payloadHex) ?: payloadHex,
-            randomizeMac = changed?.optBoolean("randomizeMac", randomizeMac) ?: randomizeMac,
-            intervalMs = (changed?.optInt("intervalMs", intervalMs) ?: intervalMs).coerceIn(200, 1000),
-        )
-        _advertisePresets.value = _advertisePresets.value + newPreset
-        persistAdvertisePresets(_advertisePresets.value)
-    }
 
-    fun updateAdvertisePreset(updated: AdvertisePreset) {
-        val decision = PluginBluetoothHooks.action("bluetooth.advert.preset.update", updated.toPluginJson())
-        if (decision.cancelled || decision.handled) return
-        val effective = runCatching { JSONObject(decision.payloadJson) }.getOrNull()?.toAdvertisePreset(updated) ?: updated
-        _advertisePresets.value = _advertisePresets.value.map { current ->
-            if (current.id == effective.id) effective else current
-        }
-        persistAdvertisePresets(_advertisePresets.value)
-    }
-
-    fun deleteAdvertisePreset(presetId: Long) {
-        val decision = PluginBluetoothHooks.action("bluetooth.advert.preset.delete", JSONObject().put("id", presetId))
-        if (decision.cancelled || decision.handled) return
-        if (_activeAdvertisePresetId.value == presetId) {
-            stopAdvertisePreset()
-        }
-        _advertisePresets.value = _advertisePresets.value.filterNot { it.id == presetId }
-        persistAdvertisePresets(_advertisePresets.value)
-    }
-
-    fun startAdvertisePreset(presetId: Long): AdvertiseStartResult {
-        val storedPreset = _advertisePresets.value.firstOrNull { it.id == presetId }
-            ?: return AdvertiseStartResult.Error(application.getString(R.string.error_preset_not_found))
-        val decision = PluginBluetoothHooks.action("bluetooth.advert.preset.start", storedPreset.toPluginJson())
-        if (decision.cancelled) return AdvertiseStartResult.Error("Cancelled by plugin")
-        if (decision.handled) {
-            _activeAdvertisePresetId.value = storedPreset.id
-            return AdvertiseStartResult.Started
-        }
-        val preset = runCatching { JSONObject(decision.payloadJson) }.getOrNull()?.toAdvertisePreset(storedPreset) ?: storedPreset
-
-        if (_activeAdvertisePresetId.value != null) {
-            return AdvertiseStartResult.Error(application.getString(R.string.error_advertising_already_running))
-        }
-
-        if (!hasAdvertisePermissions()) {
-            return AdvertiseStartResult.PermissionRequired
-        }
-
-        if (bluetoothAdapter?.isEnabled != true) {
-            return AdvertiseStartResult.Error(application.getString(R.string.error_enable_bluetooth_first))
-        }
-
-        if (bluetoothAdapter?.isMultipleAdvertisementSupported != true) {
-            return AdvertiseStartResult.Error(application.getString(R.string.error_ble_advertising_unsupported))
-        }
-
-        val payloadBytes = try {
-            HexUtils.hexToByteArray(preset.payloadHex)
-        } catch (e: IllegalArgumentException) {
-            return AdvertiseStartResult.Error(e.message ?: application.getString(R.string.error_invalid_hex_payload))
-        }
-
-        if (payloadBytes.size + 4 > 31) {
-            return AdvertiseStartResult.Error(application.getString(R.string.error_payload_too_long_legacy))
-        }
-
-        val startError = startAdvertiseCycleOnce(preset, payloadBytes)
-        if (startError != null) return AdvertiseStartResult.Error(startError)
-
-        customAdvertiseLoopRunnable = object : Runnable {
-            override fun run() {
-                if (_activeAdvertisePresetId.value != preset.id) return
-                stopCustomAdvertiseInternal(clearActive = false, clearLoop = false)
-                val error = startAdvertiseCycleOnce(preset, payloadBytes)
-                if (error != null) {
-                    stopAdvertisePreset()
-                    return
-                }
-                val jitter = if (preset.randomizeMac) (0..80).random() else 0
-                handler.postDelayed(this, (preset.intervalMs + jitter).toLong())
-            }
-        }
-        handler.postDelayed(customAdvertiseLoopRunnable!!, preset.intervalMs.toLong())
-        return AdvertiseStartResult.Started
-    }
-
-    fun stopAdvertisePreset() {
-        val decision = PluginBluetoothHooks.action("bluetooth.advert.preset.stop", JSONObject().put("id", _activeAdvertisePresetId.value))
-        if (decision.cancelled) return
-        if (decision.handled) {
-            customAdvertiseLoopRunnable?.let { handler.removeCallbacks(it) }
-            customAdvertiseLoopRunnable = null
-            customAdvertiseCallback = null
-            _activeAdvertisePresetId.value = null
-            return
-        }
-        stopCustomAdvertiseInternal(clearActive = true)
-    }
-
-    private fun startAdvertiseCycleOnce(preset: AdvertisePreset, payloadBytes: ByteArray): String? {
-        val bleAdvertiser = advertiser ?: return application.getString(R.string.error_advertiser_unavailable)
-        val settings = AdvertiseSettings.Builder()
-            .setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY)
-            .setTxPowerLevel(AdvertiseSettings.ADVERTISE_TX_POWER_HIGH)
-            .setConnectable(false)
-            .setTimeout(0)
-            .build()
-        val data = AdvertiseData.Builder()
-            .setIncludeDeviceName(false)
-            .setIncludeTxPowerLevel(false)
-            .addManufacturerData(preset.companyCode, payloadBytes)
-            .build()
-        val pluginDecision = PluginBluetoothHooks.interceptAdvertising(
-            data,
-            null,
-            JSONObject().put("source", "advert").put("preset", preset.toPluginJson()),
-        )
-        if (pluginDecision.skipNative) {
-            _activeAdvertisePresetId.value = preset.id
-            return null
-        }
-
-        val callback = object : AdvertiseCallback() {
-            override fun onStartSuccess(settingsInEffect: AdvertiseSettings?) {
-                _activeAdvertisePresetId.value = preset.id
-            }
-
-            override fun onStartFailure(errorCode: Int) {
-                _activeAdvertisePresetId.value = null
-            }
-        }
-
-        customAdvertiseCallback = callback
-        return try {
-            bleAdvertiser.startAdvertising(settings, pluginDecision.advertiseData, pluginDecision.scanResponse, callback)
-            null
-        } catch (_: SecurityException) {
-            application.getString(R.string.error_no_ble_advertise_permission)
-        } catch (t: Throwable) {
-            application.getString(R.string.error_advertising_start, t.message ?: "")
-        }
-    }
-
-    private fun stopCustomAdvertiseInternal(clearActive: Boolean, clearLoop: Boolean = clearActive) {
-        val pluginDecision = PluginBluetoothHooks.action(
-            "bluetooth.advertising.stop",
-            JSONObject().put("source", "advert").put("presetId", _activeAdvertisePresetId.value).put("clearActive", clearActive).put("clearLoop", clearLoop),
-        )
-        if (pluginDecision.cancelled) return
-        if (clearLoop) {
-            customAdvertiseLoopRunnable?.let { handler.removeCallbacks(it) }
-            customAdvertiseLoopRunnable = null
-        }
-        if (!pluginDecision.handled) customAdvertiseCallback?.let { callback ->
-            try {
-                advertiser?.stopAdvertising(callback)
-            } catch (_: SecurityException) {
-
-            }
-        }
-        customAdvertiseCallback = null
-        if (clearActive) {
-            _activeAdvertisePresetId.value = null
-        }
-    }
-
-    private fun hasAdvertisePermissions(): Boolean {
-        val required = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            arrayOf(
-                Manifest.permission.BLUETOOTH_ADVERTISE,
-                Manifest.permission.BLUETOOTH_CONNECT,
-                Manifest.permission.ACCESS_FINE_LOCATION
-            )
-        } else {
-            arrayOf(
-                Manifest.permission.BLUETOOTH,
-                Manifest.permission.BLUETOOTH_ADMIN,
-                Manifest.permission.ACCESS_FINE_LOCATION
-            )
-        }
-        return required.all {
-            ActivityCompat.checkSelfPermission(application, it) == PackageManager.PERMISSION_GRANTED
-        }
-    }
-
-    private fun loadAdvertisePresets(): List<AdvertisePreset> {
-        val raw = prefs.getString("advertise_presets_json", "[]") ?: "[]"
-        val array = JSONArray(raw)
-        val result = mutableListOf<AdvertisePreset>()
-        for (i in 0 until array.length()) {
-            val item = array.optJSONObject(i) ?: continue
-            result += AdvertisePreset(
-                id = item.optLong("id"),
-                name = item.optString("name"),
-                companyCode = item.optInt("companyCode"),
-                payloadHex = item.optString("payloadHex"),
-                randomizeMac = item.optBoolean("randomizeMac", true),
-                intervalMs = item.optInt("intervalMs", 200)
-            )
-        }
-        return result
-    }
-
-    private fun persistAdvertisePresets(items: List<AdvertisePreset>) {
-        val array = JSONArray()
-        items.forEach { preset ->
-            array.put(
-                JSONObject().apply {
-                    put("id", preset.id)
-                    put("name", preset.name)
-                    put("companyCode", preset.companyCode)
-                    put("payloadHex", preset.payloadHex)
-                    put("randomizeMac", preset.randomizeMac)
-                    put("intervalMs", preset.intervalMs)
-                }
-            )
-        }
-        prefs.edit { putString("advertise_presets_json", array.toString()) }
-    }
-
-    fun toggleBleSpam(type: SpamType, subtype: Any?) {
-        BleSpamRuntime.toggleBleSpam(type, subtype)
-    }
-
-    fun stopAllBleSpam() {
-        BleSpamRuntime.stopAllBleSpam()
-    }
-
-    fun toggleKitchenSink() {
-        BleSpamRuntime.toggleKitchenSink()
-    }
-
-    private fun getAdvertiseDataFor(brand: String): AdvertiseData {
-        val builder = AdvertiseData.Builder().setIncludeDeviceName(false)
-        when (brand) {
-            "iPhone" -> {
-                val manufacturerData = byteArrayOf(0x4C, 0x00, 0x02, 0x0F, 0x07, 0x19, 0x01, 0x07, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00)
-                builder.addManufacturerData(0x004C, manufacturerData.drop(2).toByteArray())
-            }
-            "Samsung" -> {
-                builder.addServiceUuid(ParcelUuid.fromString("0000FE2C-0000-1000-8000-00805F9B34FB"))
-                builder.addServiceData(ParcelUuid.fromString("0000FE2C-0000-1000-8000-00805F9B34FB"), byteArrayOf(0x01, 0x23, 0x45))
-            }
-            "Windows" -> {
-                val manufacturerData = byteArrayOf(0x06, 0x00, 0x03, 0x00, 0x80.toByte())
-                builder.addManufacturerData(0x0006, manufacturerData.drop(2).toByteArray())
-            }
-        }
-        return builder.build()
-    }
 
     override fun onCleared() {
         super.onCleared()
@@ -975,8 +659,5 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
             application.unregisterReceiver(bluetoothStateReceiver)
         } catch (e: Exception) {   }
         try { bleScanner?.stopScan(bleScanCallback) } catch (_: SecurityException) { }
-        stopSpam()
-        stopAllBleSpam()
-        stopAdvertisePreset()
     }
 }
