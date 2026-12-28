@@ -95,7 +95,7 @@ object PluginStoreRepository {
     private val DEFAULT_SOURCE = StoreSource(
         id = "official",
         label = "Dolphy Plugins",
-        indexUrl = "https://raw.githubusercontent.com/unvoiddd/Dolphy-app-Plugins/HEAD/index.json",
+        indexUrl = "https://raw.githubusercontent.com/krishna3163/Dolphy-app-Plugins/main/index.json",
         builtIn = true,
     )
 
