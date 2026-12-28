@@ -222,3 +222,11 @@ tasks.named("preBuild") {
     dependsOn(syncFlipperIrAssets)
 
 }
+
+tasks.withType<Test>().configureEach {
+    testLogging {
+        showStandardStreams = true
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        events("failed", "passed")
+    }
+}
