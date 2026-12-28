@@ -399,7 +399,8 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
     }
 
     fun setAppLanguage(language: String) {
-        val normalized = if (language == "en") "en" else "ru"
+        val tag = language.trim().lowercase().substringBefore('-')
+        val normalized = if (tag in setOf("ar", "fr", "en", "ru")) tag else "system"
         prefs.edit { putString("app_language", normalized) }
         _appLanguage.value = normalized
     }

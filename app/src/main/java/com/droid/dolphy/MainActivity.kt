@@ -159,6 +159,10 @@ fun applyInAppLocale(context: Context) {
 }
 
 class MainActivity : FragmentActivity() {
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
     companion object {
         const val EXTRA_NAV_ROUTE = "com.droid.dolphy.extra.NAV_ROUTE"
     }
