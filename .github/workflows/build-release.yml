@@ -3,7 +3,7 @@ name: Build SC Dolphy
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: ['**']
 
 permissions:
   contents: read
