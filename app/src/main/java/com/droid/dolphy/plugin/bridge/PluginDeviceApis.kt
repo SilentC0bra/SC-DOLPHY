@@ -723,7 +723,7 @@ class PluginDeviceApis(private val context: Context, private val pluginId: Strin
     fun rootExec(command: String, callback: (String) -> Unit) {
         io.execute {
             val json = try {
-                val (code, out) = RootUtils.executeRootCommand(command)
+                val (code, out) = RootUtils.executeRootCommand(PluginCompat.rewrite(command))
                 JSONObject()
                     .put("ok", code == 0)
                     .put("code", code)
@@ -1002,7 +1002,7 @@ class PluginDeviceApis(private val context: Context, private val pluginId: Strin
     }
 
     fun rootExecScript(script: String, callback: (String) -> Unit) {
-        val b64 = android.util.Base64.encodeToString(script.toByteArray(Charsets.UTF_8), android.util.Base64.NO_WRAP)
+        val b64 = android.util.Base64.encodeToString(PluginCompat.rewrite(script).toByteArray(Charsets.UTF_8), android.util.Base64.NO_WRAP)
         rootCmd(
             "TMP=/data/local/tmp/dolphy_plugin_$$.sh; " +
                 "echo ${shellQuote(b64)} | base64 -d > \$TMP 2>/dev/null || echo ${shellQuote(b64)} | toybox base64 -d > \$TMP; " +
@@ -1040,7 +1040,7 @@ class PluginDeviceApis(private val context: Context, private val pluginId: Strin
     fun shizukuExec(command: String, callback: (String) -> Unit) {
         io.execute {
             val result = try {
-                ShizukuHelper.runShellCommandWithOutput(command)
+                ShizukuHelper.runShellCommandWithOutput(PluginCompat.rewrite(command))
             } catch (t: Throwable) {
                 Log.w(TAG, "shizukuExec", t)
                 JSONObject()
