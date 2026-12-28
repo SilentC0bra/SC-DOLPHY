@@ -271,4 +271,6 @@
     <string name="backup_restore_summary">Charger les réglages et l’historique depuis un fichier</string>
     <string name="backup_restore_confirm">Cela remplace vos réglages actuels par ceux de la sauvegarde. Continuer ?</string>
     <string name="backup_restore_do">Restaurer</string>
+    <string name="developer_title">Développeur</string>
+    <string name="developer_github">github.com/SilentC0bra</string>
 </resources>

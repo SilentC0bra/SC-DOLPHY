@@ -1550,4 +1550,6 @@
     <string name="backup_restore_summary">Load settings and history from a backup file</string>
     <string name="backup_restore_confirm">This replaces your current settings with the ones in the backup. Continue?</string>
     <string name="backup_restore_do">Restore</string>
+    <string name="developer_title">Developer</string>
+    <string name="developer_github">github.com/SilentC0bra</string>
 </resources>

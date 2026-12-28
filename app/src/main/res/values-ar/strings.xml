@@ -271,4 +271,6 @@
     <string name="backup_restore_summary">تحميل الإعدادات والسجل من ملف نسخة احتياطية</string>
     <string name="backup_restore_confirm">سيستبدل هذا إعداداتك الحالية بإعدادات النسخة الاحتياطية. هل تريد المتابعة؟</string>
     <string name="backup_restore_do">استعادة</string>
+    <string name="developer_title">المطوّر</string>
+    <string name="developer_github">github.com/SilentC0bra</string>
 </resources>

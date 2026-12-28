@@ -150,6 +150,48 @@ private fun SettingsScreenContent(spamViewModel: SpamViewModel, dolphyViewModel:
 
 
             item {
+                val devContext = LocalContext.current
+                Column(verticalArrangement = Arrangement.spacedBy(M3SegmentedListItemSpacing)) {
+                    M3SegmentedListSectionHeader(title = stringResource(R.string.developer_title).uppercase())
+                    MaterialCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        accentColor = accentColor,
+                        shape = RoundedCornerShape(28.dp),
+                        contentPadding = 0.dp
+                    ) {
+                        Column {
+                            SettingsItem(onClick = {
+                                runCatching {
+                                    devContext.startActivity(
+                                        android.content.Intent(
+                                            android.content.Intent.ACTION_VIEW,
+                                            android.net.Uri.parse("https://github.com/SilentC0bra")
+                                        )
+                                    )
+                                }
+                            }) {
+                                Icon(Icons.Default.Code, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                                Spacer(Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text("SilentCobra", style = MaterialTheme.typography.bodyLarge)
+                                    Text(
+                                        stringResource(R.string.developer_github),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Icon(
+                                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            item {
                 val scope = rememberCoroutineScope()
                 val backupContext = LocalContext.current
                 var busy by remember { mutableStateOf(false) }
