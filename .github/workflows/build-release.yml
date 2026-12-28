@@ -60,11 +60,11 @@ jobs:
       - name: Collect APK
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/*.apk "out/SC-Dolphy-1.1.0.apk"
+          cp app/build/outputs/apk/release/*.apk "out/SC-Dolphy-1.0.0.apk"
           ls -lh out
 
       - uses: actions/upload-artifact@v4
         with:
           name: sc-dolphy-release
-          path: out/SC-Dolphy-1.1.0.apk
+          path: out/SC-Dolphy-1.0.0.apk
           if-no-files-found: error
