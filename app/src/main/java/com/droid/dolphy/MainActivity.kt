@@ -152,8 +152,8 @@ import org.json.JSONObject
 import rikka.shizuku.Shizuku
 import kotlin.random.Random
 
-        }
-    }
+
+class MainActivity : FragmentActivity() {
 
     private val spamViewModel: SpamViewModel by viewModels { SpamViewModelFactory(application) }
     private val dolphyViewModel: DolphyViewModel by viewModels { DolphyViewModelFactory(application) }
