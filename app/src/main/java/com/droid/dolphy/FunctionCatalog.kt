@@ -86,6 +86,7 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
         sections += OtherSections.OTHER to listOf(
             FunctionDestination(Icons.Outlined.Nfc, nfcTitle, nfcDesc, "other/nfc_tools", OtherSections.OTHER),
             FunctionDestination(Icons.Default.QrCodeScanner, qrTitle, qrDesc, "other/qr_tools", OtherSections.OTHER),
+            FunctionDestination(Icons.Default.Memory, stringResource(R.string.hardware_report_title), stringResource(R.string.hardware_report_short), "other/hardware_report", OtherSections.OTHER),
             FunctionDestination(Icons.Filled.Wifi, stringResource(R.string.network_diagnostics_title), stringResource(R.string.network_diagnostics_desc), "other/network_diagnostic_hub", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Cast, tvCastTitle, tvCastDesc, "other/smarttv_cast", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Router, lanTitle, lanDesc, "other/lan_scanner", OtherSections.OTHER),

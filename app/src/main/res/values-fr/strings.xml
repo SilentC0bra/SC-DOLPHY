@@ -251,4 +251,8 @@
     <string name="network_open">Ouvert</string>
     <string name="network_secured">Sécurisé</string>
     <string name="network_admin_panel">Panneau d’administration du routeur</string>
+    <string name="hardware_report_title">Rapport matériel</string>
+    <string name="hardware_report_short">Ce que ce téléphone peut faire</string>
+    <string name="hardware_report_score">sur %1$s %2$s</string>
+    <string name="hardware_report_hint">Capacités vérifiées uniquement sur cet appareil, rien n’est envoyé</string>
 </resources>

@@ -1530,4 +1530,8 @@
     <string name="network_open">Open</string>
     <string name="network_secured">Secured</string>
     <string name="network_admin_panel">Router admin panel</string>
+    <string name="hardware_report_title">Hardware report</string>
+    <string name="hardware_report_short">What this phone can do</string>
+    <string name="hardware_report_score">on %1$s %2$s</string>
+    <string name="hardware_report_hint">Capabilities checked on this device only, nothing is sent anywhere</string>
 </resources>

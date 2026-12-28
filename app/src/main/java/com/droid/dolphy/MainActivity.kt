@@ -109,6 +109,7 @@ import com.droid.dolphy.network.LanScannerScreen
 import com.droid.dolphy.network.LanToolsScreen
 import com.droid.dolphy.network.MyCamScreen
 import com.droid.dolphy.network.NetworkDiagnosticsScreen
+import com.droid.dolphy.hardware.HardwareReportScreen
 import com.droid.dolphy.nfc.NfcViewModel
 import com.droid.dolphy.nfc.NfcViewModelFactory
 import com.droid.dolphy.nfc.ui.*
@@ -625,6 +626,8 @@ fun MainScaffold(
 
             composable("network_diagnostic_hub") { NetworkDiagnosticsScreen(screenNavController) }
             composable("other/network_diagnostic_hub") { NetworkDiagnosticsScreen(screenNavController) }
+            composable("hardware_report") { HardwareReportScreen(screenNavController) }
+            composable("other/hardware_report") { HardwareReportScreen(screenNavController) }
             composable("lan_scanner") { LanToolsScreen(screenNavController) }
             composable("other/lan_scanner") { LanToolsScreen(screenNavController) }
             composable("lan_scanner_run") { LanScannerScreen(screenNavController) }

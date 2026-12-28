@@ -251,4 +251,8 @@
     <string name="network_open">مفتوحة</string>
     <string name="network_secured">محمية</string>
     <string name="network_admin_panel">لوحة إدارة الراوتر</string>
+    <string name="hardware_report_title">تقرير العتاد</string>
+    <string name="hardware_report_short">ما يمكن لهذا الهاتف فعله</string>
+    <string name="hardware_report_score">على %1$s %2$s</string>
+    <string name="hardware_report_hint">تُفحص القدرات على هذا الجهاز فقط، ولا يُرسل أي شيء</string>
 </resources>
