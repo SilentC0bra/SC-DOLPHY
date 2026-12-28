@@ -141,7 +141,8 @@ fun HardwareReportScreen(navController: NavController?) {
                     }
                 }
             }
-            items(checks) { check ->
+            items(count = checks.size) { index ->
+                val check = checks[index]
                 Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
                     Row(
                         modifier = Modifier

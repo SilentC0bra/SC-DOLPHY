@@ -101,8 +101,6 @@ import androidx.navigation.NavController
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
-import com.droid.dolphy.bluetooth.audio.BtAudioStressRunScreen
-import com.droid.dolphy.bluetooth.audio.BtAudioStressScanScreen
 import com.droid.dolphy.network.CameraNetworkResultsScreen
 import com.droid.dolphy.network.CameraNetworkScanScreen
 import com.droid.dolphy.network.LanScannerScreen
@@ -812,38 +810,6 @@ fun MainScaffold(
             composable("other/nrf_scanner") {
                 val context = LocalContext.current
                 com.droid.dolphy.nrf.NrfScannerScreen(context, screenNavController)
-            }
-            composable("bt_audio_stress_scan") { BtAudioStressScanScreen(screenNavController) }
-            composable("other/bt_audio_stress_scan") { BtAudioStressScanScreen(screenNavController) }
-            composable(
-                "bt_audio_stress_run/{name}/{address}/{rssi}",
-                arguments = listOf(
-                    navArgument("name") { type = NavType.StringType },
-                    navArgument("address") { type = NavType.StringType },
-                    navArgument("rssi") { type = NavType.IntType }
-                )
-            ) { backStackEntry ->
-                BtAudioStressRunScreen(
-                    navController = screenNavController,
-                    deviceName = backStackEntry.arguments?.getString("name") ?: "",
-                    deviceAddress = backStackEntry.arguments?.getString("address") ?: "",
-                    initialRssi = backStackEntry.arguments?.getInt("rssi") ?: 0
-                )
-            }
-            composable(
-                "other/bt_audio_stress_run/{name}/{address}/{rssi}",
-                arguments = listOf(
-                    navArgument("name") { type = NavType.StringType },
-                    navArgument("address") { type = NavType.StringType },
-                    navArgument("rssi") { type = NavType.IntType }
-                )
-            ) { backStackEntry ->
-                BtAudioStressRunScreen(
-                    navController = screenNavController,
-                    deviceName = backStackEntry.arguments?.getString("name") ?: "",
-                    deviceAddress = backStackEntry.arguments?.getString("address") ?: "",
-                    initialRssi = backStackEntry.arguments?.getInt("rssi") ?: 0
-                )
             }
 
             composable(

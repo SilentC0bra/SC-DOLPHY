@@ -83,12 +83,13 @@ fun NetworkDiagnosticsScreen(navController: NavController?) {
     fun loadConnectionInfo() {
         connectionInfo = runCatching {
             val info = wifiManager?.connectionInfo ?: return@runCatching emptyList()
+            val dhcp = runCatching { wifiManager?.dhcpInfo }.getOrNull()
             val ip = intToIp(info.ipAddress)
             val list = mutableListOf<Pair<String, String>>()
             if (info.ssid != null) list += "SSID" to info.ssid.trim('"')
             list += "IP" to ip
-            list += "Gateway" to intToIp(info.gateway)
-            list += "DNS" to intToIp(info.dns1)
+            list += "Gateway" to intToIp(dhcp?.gateway ?: 0)
+            list += "DNS" to intToIp(dhcp?.dns1 ?: 0)
             list += "Link speed" to "${info.linkSpeed} Mbps"
             list += "Frequency" to "${info.frequency} MHz"
             list += "RSSI" to "${info.rssi} dBm"
