@@ -37,6 +37,7 @@ fun AccentColorScreen(viewModel: SpamViewModel, onNavigateBack: () -> Unit) {
     val accentColor = MaterialTheme.colorScheme.primary
     val selectedAccentColor by viewModel.accentColor.collectAsState()
     val isAdaptive by viewModel.isAdaptiveColor.collectAsState()
+    val amoledBlack by viewModel.amoledBlack.collectAsState()
     val context = LocalContext.current
 
     var showRgbDialog by remember { mutableStateOf(false) }
@@ -57,6 +58,30 @@ fun AccentColorScreen(viewModel: SpamViewModel, onNavigateBack: () -> Unit) {
         listOf(Theme("Adaptive", MaterialTheme.colorScheme.primary, listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.tertiary), true)) + baseThemes
     } else {
         baseThemes
+    }
+
+    // SC AMOLED preset row
+    androidx.compose.foundation.layout.Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+    ) {
+        androidx.compose.material3.Column(modifier = Modifier.weight(1f)) {
+            androidx.compose.material3.Text(
+                text = "AMOLED black",
+                style = androidx.compose.material3.MaterialTheme.typography.titleSmall
+            )
+            androidx.compose.material3.Text(
+                text = "Pure black background in dark mode",
+                style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+                color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        androidx.compose.material3.Switch(
+            checked = amoledBlack,
+            onCheckedChange = { viewModel.setAmoledBlack(it) }
+        )
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

@@ -131,6 +131,14 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
     val animatedBackgroundEnabled: StateFlow<Boolean> = _animatedBackgroundEnabled
     private val _dynamicBackgroundEnabled = MutableStateFlow(prefs.getBoolean("dynamic_background_enabled", false))
     val dynamicBackgroundEnabled: StateFlow<Boolean> = _dynamicBackgroundEnabled
+    private val _amoledBlack = MutableStateFlow(prefs.getBoolean("amoled_black", false))
+    val amoledBlack: StateFlow<Boolean> = _amoledBlack
+
+    fun setAmoledBlack(enabled: Boolean) {
+        prefs.edit { putBoolean("amoled_black", enabled) }
+        _amoledBlack.value = enabled
+    }
+
     private val _snowEnabled = MutableStateFlow(prefs.getBoolean("snow_enabled", true))
     val snowEnabled: StateFlow<Boolean> = _snowEnabled
     private val _snowIntensity = MutableStateFlow(prefs.getFloat("snow_intensity", 0.55f).coerceIn(0f, 1f))

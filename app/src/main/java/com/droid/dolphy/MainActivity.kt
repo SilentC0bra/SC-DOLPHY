@@ -236,6 +236,7 @@ class MainActivity : FragmentActivity() {
             val performanceModeEnabled by spamViewModel.performanceModeEnabled.collectAsState()
             val designStyle by spamViewModel.designStyle.collectAsState()
             val snowEnabled by spamViewModel.snowEnabled.collectAsState()
+            val amoledBlack by spamViewModel.amoledBlack.collectAsState()
 
             DolphyTheme(
                 darkTheme = isDarkTheme,
@@ -247,6 +248,7 @@ class MainActivity : FragmentActivity() {
                 animatedBackgroundEnabled = animatedBackgroundEnabled && !performanceModeEnabled,
                 dynamicBackgroundEnabled = dynamicBackgroundEnabled && !performanceModeEnabled,
                 snowEnabled = snowEnabled,
+                amoledBlack = amoledBlack,
                 expressiveEnabled = expressiveEnabled && !performanceModeEnabled,
                 colorUiEnabled = designStyle == 1,
             ) {
