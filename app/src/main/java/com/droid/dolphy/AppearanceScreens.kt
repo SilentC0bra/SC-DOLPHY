@@ -67,17 +67,11 @@ fun AccentColorScreen(viewModel: SpamViewModel, onNavigateBack: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = "AMOLED black",
-                style = MaterialTheme.typography.titleSmall
-            )
-            Text(
-                text = "Pure black background in dark mode",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+        Text(
+            text = "AMOLED black",
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.weight(1f)
+        )
         Switch(
             checked = amoledBlack,
             onCheckedChange = { viewModel.setAmoledBlack(it) }
