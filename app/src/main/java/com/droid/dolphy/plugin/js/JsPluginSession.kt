@@ -5,13 +5,8 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.widget.Toast
-import com.droid.dolphy.BleSection
-import com.droid.dolphy.BleSpamRuntime
 import com.droid.dolphy.ContinuityMode
-import com.droid.dolphy.ContinuityType
 import com.droid.dolphy.EasySetupDevice
-import com.droid.dolphy.SpamType
-import com.droid.dolphy.VivoDevice
 import com.droid.dolphy.plugin.PluginLibraryRegistry
 import com.droid.dolphy.plugin.PluginRegistry
 import com.droid.dolphy.plugin.PluginSession
@@ -2177,99 +2172,6 @@ class JsPluginSession(
             c.newArray(s, PluginLibraryRegistry.list(PluginLibraryRegistry.Kind.DESIGN).toTypedArray())
         }
 
-        ScriptableObject.putProperty(api, "bleSpam", module(cx, sc) { put ->
-            put("start") { args ->
-                val target = args.getOrNull(0)?.toString() ?: return@put false
-                bleSpamStart(target)
-            }
-            put("stop") { args ->
-                val target = args.getOrNull(0)?.toString()
-                if (target.isNullOrBlank() || target.equals("all", true)) {
-                    BleSpamRuntime.stopAllBleSpam()
-                    true
-                } else {
-                    bleSpamStop(target)
-                }
-            }
-            put("toggle") { args ->
-                val target = args.getOrNull(0)?.toString() ?: return@put false
-                if (bleSpamIsActive(target)) bleSpamStop(target) else bleSpamStart(target)
-            }
-            put("stopAll") {
-                BleSpamRuntime.stopAllBleSpam()
-                null
-            }
-            put("isActive") { args ->
-                bleSpamIsActive(args.getOrNull(0)?.toString() ?: "")
-            }
-            put("active") {
-                val active = mutableListOf<String>()
-                if (BleSpamRuntime.isSectionActive(BleSection.IOS)) active += "apple"
-                if (BleSpamRuntime.isSectionActive(BleSection.SAMSUNG)) active += "samsung"
-                if (BleSpamRuntime.isSectionActive(BleSection.ANDROID)) active += "android"
-                if (BleSpamRuntime.isSectionActive(BleSection.WINDOWS)) active += "windows"
-                if (BleSpamRuntime.isSectionActive(BleSection.XIAOMI)) active += "xiaomi"
-                if (BleSpamRuntime.isSectionActive(BleSection.VIVO)) active += "vivo"
-                if (BleSpamRuntime.isSectionActive(BleSection.PHANTOM)) active += "phantom"
-                if (BleSpamRuntime.kitchenSinkActive.value) active += "all"
-                org.json.JSONArray(active).toString()
-            }
-            put("setDelay") { args ->
-                val ms = (args.getOrNull(0) as? Number)?.toInt() ?: return@put false
-                BleSpamRuntime.setBleDelay(ms)
-                true
-            }
-            put("getDelay") { BleSpamRuntime.bleDelay.value }
-            put("startMode") { args ->
-                val first = args.getOrNull(0)
-                val map = if (first is Scriptable) asMap(first) else emptyMap()
-                val typeStr = map["type"]?.toString()?.lowercase()
-                    ?: args.getOrNull(0)?.toString()?.lowercase()
-                    ?: return@put false
-                val spamType = when (typeStr) {
-                    "continuity", "apple", "ios", "iphone" -> SpamType.CONTINUITY
-                    "easy_setup", "easysetup", "samsung" -> SpamType.EASY_SETUP
-                    "fast_pair", "fastpair", "android" -> SpamType.FAST_PAIR
-                    "swift_pair", "swiftpair", "windows" -> SpamType.SWIFT_PAIR
-                    "xiaomi" -> SpamType.XIAOMI
-                    "vivo", "vivotws", "vivo_tws", "vivo_tws_pro", "iqoo" -> SpamType.VIVO
-                    "phantom" -> SpamType.PHANTOM
-                    else -> return@put false
-                }
-                val subtype: Any? = when (spamType) {
-                    SpamType.CONTINUITY -> {
-                        val sub = (map["subtype"] ?: map["mode"] ?: args.getOrNull(1))?.toString()?.lowercase()
-                        val crash = map["crash"] as? Boolean ?: false
-                        val contType = when (sub) {
-                            "action", "nearby" -> ContinuityType.ACTION
-                            "notyour", "not_your", "notyourdevice" -> ContinuityType.NOTYOURDEVICE
-                            else -> ContinuityType.DEVICE
-                        }
-                        ContinuityMode(contType, crash || sub == "crash")
-                    }
-                    SpamType.EASY_SETUP -> {
-                        val sub = (map["subtype"] ?: args.getOrNull(1))?.toString()?.lowercase()
-                        when (sub) {
-                            "watch" -> EasySetupDevice.Type.WATCH
-                            else -> EasySetupDevice.Type.BUDS
-                        }
-                    }
-                    SpamType.VIVO -> {
-                        val sub = (map["subtype"] ?: args.getOrNull(1))?.toString()?.lowercase()
-                        when (sub) {
-                            "gamepad", "pad", "hid", "controller", "iqoo" -> VivoDevice.Type.GAMEPAD
-                            else -> VivoDevice.Type.TWS
-                        }
-                    }
-                    else -> null
-                }
-                BleSpamRuntime.toggleBleSpam(spamType, subtype)
-                true
-            }
-            put("sections") {
-                """["apple","samsung","android","xiaomi","vivo","windows","phantom","all"]"""
-            }
-        })
 
         ScriptableObject.putProperty(api, "pluginId", manifest.id)
         ScriptableObject.putProperty(api, "pluginName", manifest.name)
@@ -2508,59 +2410,9 @@ class JsPluginSession(
         return root
     }
 
-    private fun resolveBleSection(target: String): BleSection? {
-        return when (target.trim().lowercase()) {
-            "apple", "ios", "iphone", "continuity", "airpods" -> BleSection.IOS
-            "samsung", "easysetup", "easy_setup", "buds", "galaxy" -> BleSection.SAMSUNG
-            "android", "fastpair", "fast_pair", "google" -> BleSection.ANDROID
-            "xiaomi", "mi", "quickconnect" -> BleSection.XIAOMI
-            "vivo", "vivotws", "vivo_tws", "iqoo" -> BleSection.VIVO
-            "windows", "swiftpair", "swift_pair", "ms", "microsoft" -> BleSection.WINDOWS
-            "phantom" -> BleSection.PHANTOM
-            else -> null
-        }
-    }
 
-    private fun bleSpamStart(target: String): Boolean {
-        val t = target.trim().lowercase()
-        if (t == "all" || t == "kitchen" || t == "kitchensink") {
-            if (!BleSpamRuntime.kitchenSinkActive.value) {
-                BleSpamRuntime.toggleKitchenSink()
-            }
-            return true
-        }
-        val section = resolveBleSection(t) ?: return false
-        if (!BleSpamRuntime.isSectionActive(section)) {
-            BleSpamRuntime.toggleSection(section)
-        }
-        return true
-    }
 
-    private fun bleSpamStop(target: String): Boolean {
-        val t = target.trim().lowercase()
-        if (t == "all" || t == "kitchen" || t == "kitchensink") {
-            if (BleSpamRuntime.kitchenSinkActive.value) {
-                BleSpamRuntime.toggleKitchenSink()
-            }
-            BleSpamRuntime.stopAllBleSpam()
-            return true
-        }
-        val section = resolveBleSection(t) ?: return false
-        if (BleSpamRuntime.isSectionActive(section)) {
-            BleSpamRuntime.toggleSection(section)
-        }
-        return true
-    }
 
-    private fun bleSpamIsActive(target: String): Boolean {
-        val t = target.trim().lowercase()
-        if (t.isEmpty()) return false
-        if (t == "all" || t == "kitchen" || t == "kitchensink") {
-            return BleSpamRuntime.kitchenSinkActive.value
-        }
-        val section = resolveBleSection(t) ?: return false
-        return BleSpamRuntime.isSectionActive(section)
-    }
 
 
     private fun requestMediaPick(action: PluginMediaAction, args: Array<Any?>): Any? {

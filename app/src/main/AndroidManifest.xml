@@ -227,41 +227,8 @@
                 android:value="true" />
         </service>
 
-        <service
-            android:name=".BleSpamForegroundService"
-            android:exported="false"
-            android:foregroundServiceType="connectedDevice"
-            android:stopWithTask="false" />
 
-        <service
-            android:name=".KitchenSinkTileService"
-            android:exported="true"
-            android:icon="@drawable/ic_kitchen_sink_tile"
-            android:label="Kitchen Sink"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.service.quicksettings.ACTIVE_TILE"
-                android:value="true" />
-        </service>
 
-        <receiver
-            android:name=".BleSpamWidgetProvider"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_IOS" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_SAMSUNG" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_ANDROID" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_WINDOWS" />
-                <action android:name="com.droid.dolphy.action.BLE_STOP_ALL" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/ble_spam_widget_info" />
-        </receiver>
 
         <receiver
             android:name=".FlipperWidgetProvider"

@@ -110,7 +110,6 @@ import com.droid.dolphy.network.LanScannerScreen
 import com.droid.dolphy.network.LanToolsScreen
 import com.droid.dolphy.network.MyCamScreen
 import com.droid.dolphy.network.NetworkDiagnosticHubScreen
-import com.droid.dolphy.network.LanCollapseScreen
 import com.droid.dolphy.nfc.NfcViewModel
 import com.droid.dolphy.nfc.NfcViewModelFactory
 import com.droid.dolphy.nfc.ui.*
