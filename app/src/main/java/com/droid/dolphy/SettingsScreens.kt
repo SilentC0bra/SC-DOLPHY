@@ -22,6 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import com.droid.dolphy.backup.BackupManager
 import androidx.compose.ui.platform.LocalContext
 import com.droid.dolphy.update.UpdateChecker
 import kotlinx.coroutines.launch
@@ -145,6 +148,91 @@ private fun SettingsScreenContent(spamViewModel: SpamViewModel, dolphyViewModel:
                 }
             }
 
+
+            item {
+                val scope = rememberCoroutineScope()
+                val backupContext = LocalContext.current
+                var busy by remember { mutableStateOf(false) }
+                var restorePending by remember { mutableStateOf<android.net.Uri?>(null) }
+
+                val createDoc = rememberLauncherForActivityResult(
+                    ActivityResultContracts.CreateDocument("application/json")
+                ) { uri ->
+                    if (uri != null) {
+                        busy = true
+                        scope.launch {
+                            val result = BackupManager.export(backupContext, uri)
+                            busy = false
+                            android.widget.Toast.makeText(backupContext, result.message, android.widget.Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+                val openDoc = rememberLauncherForActivityResult(
+                    ActivityResultContracts.OpenDocument()
+                ) { uri -> if (uri != null) restorePending = uri }
+
+                MaterialCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    accentColor = accentColor,
+                    shape = RoundedCornerShape(28.dp),
+                    contentPadding = 0.dp
+                ) {
+                    Column {
+                        SettingsItem(onClick = {
+                            if (!busy) createDoc.launch("sc-dolphy-backup.json")
+                        }) {
+                            Icon(Icons.Default.Save, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(stringResource(R.string.backup_export), style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    stringResource(R.string.backup_export_summary),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            if (busy) CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                        }
+                        MaterialDivider()
+                        SettingsItem(onClick = {
+                            if (!busy) openDoc.launch(arrayOf("application/json", "text/plain", "*/*"))
+                        }) {
+                            Icon(Icons.Default.Restore, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(stringResource(R.string.backup_restore), style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    stringResource(R.string.backup_restore_summary),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+
+                restorePending?.let { uri ->
+                    AlertDialog(
+                        onDismissRequest = { restorePending = null },
+                        title = { Text(stringResource(R.string.backup_restore)) },
+                        text = { Text(stringResource(R.string.backup_restore_confirm)) },
+                        confirmButton = {
+                            TextButton(onClick = {
+                                restorePending = null
+                                busy = true
+                                scope.launch {
+                                    val result = BackupManager.restore(backupContext, uri)
+                                    busy = false
+                                    android.widget.Toast.makeText(backupContext, result.message, android.widget.Toast.LENGTH_LONG).show()
+                                }
+                            }) { Text(stringResource(R.string.backup_restore_do)) }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { restorePending = null }) { Text(stringResource(R.string.btn_cancel)) }
+                        }
+                    )
+                }
+            }
 
             item {
                 val scope = rememberCoroutineScope()

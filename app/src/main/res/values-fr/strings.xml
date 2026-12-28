@@ -265,4 +265,10 @@
     <string name="update_available_title">La version %1$s est disponible</string>
     <string name="update_available_body">Vous avez %1$s. Ouvrez la page de la version pour télécharger le nouvel APK.</string>
     <string name="update_open">Ouvrir la page de version</string>
+    <string name="backup_export">Sauvegarder mes données</string>
+    <string name="backup_export_summary">Réglages, favoris, historique NFC et liste des plugins dans un seul fichier</string>
+    <string name="backup_restore">Restaurer une sauvegarde</string>
+    <string name="backup_restore_summary">Charger les réglages et l’historique depuis un fichier</string>
+    <string name="backup_restore_confirm">Cela remplace vos réglages actuels par ceux de la sauvegarde. Continuer ?</string>
+    <string name="backup_restore_do">Restaurer</string>
 </resources>

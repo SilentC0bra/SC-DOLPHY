@@ -265,4 +265,10 @@
     <string name="update_available_title">الإصدار %1$s متوفر</string>
     <string name="update_available_body">لديك %1$s. افتح صفحة الإصدار لتحميل الـAPK الجديد.</string>
     <string name="update_open">فتح صفحة الإصدار</string>
+    <string name="backup_export">نسخ احتياطي لبياناتي</string>
+    <string name="backup_export_summary">الإعدادات والمفضلة وسجل NFC وقائمة الإضافات في ملف واحد</string>
+    <string name="backup_restore">استعادة نسخة احتياطية</string>
+    <string name="backup_restore_summary">تحميل الإعدادات والسجل من ملف نسخة احتياطية</string>
+    <string name="backup_restore_confirm">سيستبدل هذا إعداداتك الحالية بإعدادات النسخة الاحتياطية. هل تريد المتابعة؟</string>
+    <string name="backup_restore_do">استعادة</string>
 </resources>

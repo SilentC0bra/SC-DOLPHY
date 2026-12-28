@@ -1544,4 +1544,10 @@
     <string name="update_available_title">Version %1$s is available</string>
     <string name="update_available_body">You have %1$s. Open the release page to download the new APK.</string>
     <string name="update_open">Open release page</string>
+    <string name="backup_export">Back up my data</string>
+    <string name="backup_export_summary">Settings, favourites, NFC history and plugin list in one file</string>
+    <string name="backup_restore">Restore a backup</string>
+    <string name="backup_restore_summary">Load settings and history from a backup file</string>
+    <string name="backup_restore_confirm">This replaces your current settings with the ones in the backup. Continue?</string>
+    <string name="backup_restore_do">Restore</string>
 </resources>
