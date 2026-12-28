@@ -255,4 +255,8 @@
     <string name="hardware_report_short">Ce que ce téléphone peut faire</string>
     <string name="hardware_report_score">sur %1$s %2$s</string>
     <string name="hardware_report_hint">Capacités vérifiées uniquement sur cet appareil, rien n’est envoyé</string>
+    <string name="sc_welcome_body">Boîte à outils sans fil et matérielle : infrarouge, Bluetooth et BLE, NFC, QR, HID, outils réseau local et plugins. Sans compte, sans publicité.</string>
+    <string name="sc_welcome_credit">Développé par SilentCobra. Basé sur le projet open source Dolphy de unvoiddd, GNU GPL v3.</string>
+    <string name="sc_welcome_github">Projet sur GitHub</string>
+    <string name="sc_welcome_start">Commencer</string>
 </resources>

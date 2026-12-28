@@ -31,7 +31,11 @@ internal object PluginSessionUiBindings {
 
     private fun apply(session: PluginSession) {
         val values = bindings[session]?.values.orEmpty()
-        session.navigateToScreen = values.lastOrNull()?.navigate
+        // A plugin written for upstream Dolphy may navigate to a screen that no longer
+        // exists in SC Dolphy (removed modules). Fail quietly instead of crashing the app.
+        session.navigateToScreen = values.lastOrNull()?.let { binding ->
+            { route -> runCatching { binding.navigate(route) } }
+        }
         session.requestUiRefresh = values.lastOrNull()?.refresh
         session.mediaRequestHandler = values.lastOrNull { it.media != null }?.media
         session.permissionRequestHandler = values.lastOrNull { it.permission != null }?.permission

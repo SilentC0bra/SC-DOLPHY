@@ -348,12 +348,10 @@ fun MainScreen(
             PluginSystemWarningDialog(onConfirm = { spamViewModel.completeWelcomeDialog() })
         } else {
             WelcomeDialog(
+                version = currentVersion,
                 onDismiss = { spamViewModel.completeWelcomeDialog() },
-                onSubscribe = {
-                    runCatching { uriHandler.openUri("https://t.me/Dolphy_app_official") }
-                },
-                onSupport = {
-                    runCatching { uriHandler.openUri("https://yoomoney.ru/fundraise/1GT6KC59M2D.260402") }
+                onGithub = {
+                    runCatching { uriHandler.openUri("https://github.com/SilentC0bra/SC-DOLPHY") }
                 }
             )
         }
@@ -1831,30 +1829,37 @@ fun LevelUpAnimation(modifier: Modifier = Modifier) {
 
 @Composable
 fun WelcomeDialog(
+    version: String,
     onDismiss: () -> Unit,
-    onSubscribe: () -> Unit,
-    onSupport: () -> Unit
+    onGithub: () -> Unit
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(
-                stringResource(R.string.welcome_dialog_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold
-            )
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    "SC Dolphy",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    "v$version",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         },
         text = {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                LevelUpAnimation(modifier = Modifier.size(128.dp, 64.dp))
-                Spacer(Modifier.height(16.dp))
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(R.string.welcome_dialog_text),
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Start
+                    stringResource(R.string.sc_welcome_body),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    stringResource(R.string.sc_welcome_credit),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         },
@@ -1864,20 +1869,11 @@ fun WelcomeDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 AccentButton(
-                    onClick = onSubscribe,
+                    onClick = onGithub,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text(stringResource(R.string.welcome_dialog_btn_tg))
-                }
-                AccentButton(
-                    onClick = onSupport,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Icon(Icons.Default.AttachMoney, null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.welcome_dialog_btn_support))
+                    Text(stringResource(R.string.sc_welcome_github))
                 }
                 AccentButton(
                     onClick = onDismiss,
@@ -1885,7 +1881,7 @@ fun WelcomeDialog(
                     shape = RoundedCornerShape(12.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
                 ) {
-                    Text(stringResource(R.string.welcome_dialog_btn_ok))
+                    Text(stringResource(R.string.sc_welcome_start))
                 }
             }
         },

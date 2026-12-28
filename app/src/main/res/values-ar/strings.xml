@@ -255,4 +255,8 @@
     <string name="hardware_report_short">ما يمكن لهذا الهاتف فعله</string>
     <string name="hardware_report_score">على %1$s %2$s</string>
     <string name="hardware_report_hint">تُفحص القدرات على هذا الجهاز فقط، ولا يُرسل أي شيء</string>
+    <string name="sc_welcome_body">صندوق أدوات لاسلكي وعتادي: أشعة تحت الحمراء، بلوتوث و BLE، NFC، QR، HID، أدوات الشبكة المحلية والإضافات. بدون حساب وبدون إعلانات.</string>
+    <string name="sc_welcome_credit">من تطوير SilentCobra. مبني على مشروع Dolphy مفتوح المصدر لـ unvoiddd، رخصة GNU GPL v3.</string>
+    <string name="sc_welcome_github">المشروع على GitHub</string>
+    <string name="sc_welcome_start">ابدأ</string>
 </resources>

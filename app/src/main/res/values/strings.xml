@@ -1534,4 +1534,8 @@
     <string name="hardware_report_short">What this phone can do</string>
     <string name="hardware_report_score">on %1$s %2$s</string>
     <string name="hardware_report_hint">Capabilities checked on this device only, nothing is sent anywhere</string>
+    <string name="sc_welcome_body">Wireless and hardware toolbox: infrared, Bluetooth and BLE, NFC, QR, HID, local network tools and plugins. No account, no ads.</string>
+    <string name="sc_welcome_credit">Built by SilentCobra. Based on the open-source Dolphy project by unvoiddd, GNU GPL v3.</string>
+    <string name="sc_welcome_github">Project on GitHub</string>
+    <string name="sc_welcome_start">Start</string>
 </resources>

@@ -482,6 +482,8 @@ class PluginDeviceApis(private val context: Context, private val pluginId: Strin
     fun irStatusJson(): String {
         return try {
             JSONObject()
+                .put("stormRunning", false)
+                .put("jammerRunning", false)
                 .put("hasConsumerIr", context.packageManager.hasSystemFeature("android.hardware.consumerir"))
                 .toString()
         } catch (_: Exception) {
@@ -491,6 +493,10 @@ class PluginDeviceApis(private val context: Context, private val pluginId: Strin
 
 
 
+
+    fun irToggleStorm(): Boolean = false
+
+    fun irToggleJammer(): Boolean = false
 
     fun networkActiveJson(): String {
         return try {
