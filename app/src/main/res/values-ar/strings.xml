@@ -242,4 +242,13 @@
     <string name="lan_scanner_wol_sent">تم الإرسال</string>
     <string name="lan_scanner_device_actions">أدوات</string>
     <string name="lan_scanner_wake_on_lan">Wake-on-LAN</string>
+    <string name="network_diagnostics_title">تشخيص الشبكة</string>
+    <string name="network_diagnostics_desc">مسح الواي فاي وتفاصيل الاتصال والوصول إلى الراوتر</string>
+    <string name="network_connection_title">الاتصال الحالي</string>
+    <string name="network_no_connection">غير متصل بالواي فاي</string>
+    <string name="network_nearby_title">الشبكات القريبة</string>
+    <string name="network_permission_needed">صلاحية الموقع مطلوبة لعرض شبكات الواي فاي</string>
+    <string name="network_open">مفتوحة</string>
+    <string name="network_secured">محمية</string>
+    <string name="network_admin_panel">لوحة إدارة الراوتر</string>
 </resources>

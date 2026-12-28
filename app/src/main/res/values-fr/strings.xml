@@ -242,4 +242,13 @@
     <string name="lan_scanner_wol_sent">Envoyé</string>
     <string name="lan_scanner_device_actions">Outils</string>
     <string name="lan_scanner_wake_on_lan">Wake-on-LAN</string>
+    <string name="network_diagnostics_title">Diagnostic réseau</string>
+    <string name="network_diagnostics_desc">Scan Wi-Fi, détails de connexion et accès au routeur</string>
+    <string name="network_connection_title">Connexion actuelle</string>
+    <string name="network_no_connection">Non connecté au Wi-Fi</string>
+    <string name="network_nearby_title">Réseaux à proximité</string>
+    <string name="network_permission_needed">L’autorisation de localisation est nécessaire pour lister les réseaux Wi-Fi</string>
+    <string name="network_open">Ouvert</string>
+    <string name="network_secured">Sécurisé</string>
+    <string name="network_admin_panel">Panneau d’administration du routeur</string>
 </resources>

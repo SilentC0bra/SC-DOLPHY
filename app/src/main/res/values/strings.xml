@@ -1521,4 +1521,13 @@
     <string name="uidemu_shizuku_not_running">Shizuku is not running. Start Shizuku first, then try again.</string>
     <string name="uidemu_shizuku_denied">Shizuku permission was denied. Allow this app in Shizuku, then try again.</string>
     <string name="support_development">Support development</string>
+    <string name="network_diagnostics_title">Network diagnostics</string>
+    <string name="network_diagnostics_desc">Wi-Fi scan, connection details and router access</string>
+    <string name="network_connection_title">Current connection</string>
+    <string name="network_no_connection">Not connected to Wi-Fi</string>
+    <string name="network_nearby_title">Nearby networks</string>
+    <string name="network_permission_needed">Location permission is needed to list Wi-Fi networks</string>
+    <string name="network_open">Open</string>
+    <string name="network_secured">Secured</string>
+    <string name="network_admin_panel">Router admin panel</string>
 </resources>

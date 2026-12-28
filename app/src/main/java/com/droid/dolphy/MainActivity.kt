@@ -101,7 +101,6 @@ import androidx.navigation.NavController
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
-import com.droid.dolphy.bluetooth.audio.AudioScannerScreen
 import com.droid.dolphy.bluetooth.audio.BtAudioStressRunScreen
 import com.droid.dolphy.bluetooth.audio.BtAudioStressScanScreen
 import com.droid.dolphy.network.CameraNetworkResultsScreen
@@ -109,7 +108,7 @@ import com.droid.dolphy.network.CameraNetworkScanScreen
 import com.droid.dolphy.network.LanScannerScreen
 import com.droid.dolphy.network.LanToolsScreen
 import com.droid.dolphy.network.MyCamScreen
-import com.droid.dolphy.network.NetworkDiagnosticHubScreen
+import com.droid.dolphy.network.NetworkDiagnosticsScreen
 import com.droid.dolphy.nfc.NfcViewModel
 import com.droid.dolphy.nfc.NfcViewModelFactory
 import com.droid.dolphy.nfc.ui.*
@@ -620,22 +619,12 @@ fun MainScaffold(
                 "other"
             ) { OtherScreen(screenNavController, spamViewModel) }
 
-            composable("bluetooth_whisperpair") {
-                com.droid.dolphy.bluetooth.whisperpair.WhisperPairBluetoothScreen(
-                    navController = screenNavController
-                )
-            }
-            composable("other/bluetooth_whisperpair") {
-                com.droid.dolphy.bluetooth.whisperpair.WhisperPairBluetoothScreen(
-                    navController = screenNavController
-                )
-            }
             composable("customize_animations") {
                 CustomizeAnimationsScreen(onBack = { screenNavController.popBackStack() })
             }
 
-            composable("network_diagnostic_hub") { NetworkDiagnosticHubScreen(screenNavController) }
-            composable("other/network_diagnostic_hub") { NetworkDiagnosticHubScreen(screenNavController) }
+            composable("network_diagnostic_hub") { NetworkDiagnosticsScreen(screenNavController) }
+            composable("other/network_diagnostic_hub") { NetworkDiagnosticsScreen(screenNavController) }
             composable("lan_scanner") { LanToolsScreen(screenNavController) }
             composable("other/lan_scanner") { LanToolsScreen(screenNavController) }
             composable("lan_scanner_run") { LanScannerScreen(screenNavController) }
@@ -812,8 +801,6 @@ fun MainScaffold(
                 val qrId = backStackEntry.arguments?.getString("qrId") ?: ""
                 QrDetailScreen(qrId, screenNavController)
             }
-            composable("audio_scanner") { AudioScannerScreen(screenNavController) }
-            composable("other/audio_scanner") { AudioScannerScreen(screenNavController) }
             composable("other/scooter_hack") {
                 com.droid.dolphy.scooter.ScooterHackScreen(screenNavController)
             }
@@ -1361,11 +1348,9 @@ private val OTHER_ROUTE_PREFIXES = setOf(
     "nfc_uid_emulator",
     "nfc_result/",
     "nfc_trolls",
-    "audio_scanner",
     "bt_audio_stress_scan",
     "bt_audio_stress_run",
     "network_diagnostic_hub",
-    "bluetooth_whisperpair",
     "qr_tools",
     "qr_audio_spoofer",
     "ir_tv_home",
