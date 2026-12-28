@@ -153,7 +153,22 @@ import rikka.shizuku.Shizuku
 import kotlin.random.Random
 
 
+fun applyInAppLocale(context: Context) {
+    if (context is Activity) {
+        context.recreate()
+    }
+}
+
 class MainActivity : FragmentActivity() {
+    companion object {
+        const val EXTRA_NAV_ROUTE = "com.droid.dolphy.extra.NAV_ROUTE"
+    }
+
+    private val systemThemeReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            spamViewModel.refreshSystemTheme()
+        }
+    }
 
     private val spamViewModel: SpamViewModel by viewModels { SpamViewModelFactory(application) }
     private val dolphyViewModel: DolphyViewModel by viewModels { DolphyViewModelFactory(application) }
@@ -1569,7 +1584,6 @@ private fun BluetoothTabPillRow(
     }
 }
 
-@Composable
 @Composable
 private fun BluetoothContainerContent(viewModel: SpamViewModel, navController: NavController) {
     val context = LocalContext.current

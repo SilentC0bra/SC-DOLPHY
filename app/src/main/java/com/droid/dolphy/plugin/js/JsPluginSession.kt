@@ -5,7 +5,6 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.widget.Toast
-import com.droid.dolphy.ContinuityMode
 import com.droid.dolphy.EasySetupDevice
 import com.droid.dolphy.plugin.PluginLibraryRegistry
 import com.droid.dolphy.plugin.PluginRegistry

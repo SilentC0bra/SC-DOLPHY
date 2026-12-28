@@ -499,7 +499,6 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
 
 
 
-    val bleSpamming: StateFlow<Boolean> = _bleSpamming
 
 
     private val _bleTabIndex = MutableStateFlow(0)
