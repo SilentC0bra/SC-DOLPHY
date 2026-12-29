@@ -341,6 +341,19 @@ object PluginManager {
                 .ifBlank { "plugin_${System.currentTimeMillis() % 100000}" }
             val runtime = if (sourceFile.extension.equals("dolphyplugin", true) || looksLikePython(raw)) "python" else "javascript"
             val manifest = parseManifest(runtime, raw, fallbackId, sourceFile.nameWithoutExtension)
+            // A generated plugin keeps its promise only if the same check runs on
+            // the way in, whichever path the file arrives through.
+            if (manifest.id.startsWith("gen_")) {
+                val report = com.droid.dolphy.ai.PluginGenerator.validate(raw)
+                if (!report.ok) {
+                    return Result.failure(
+                        IllegalArgumentException(
+                            "Generated plugin failed validation: " +
+                                report.errors.firstOrNull().orEmpty(),
+                        ),
+                    )
+                }
+            }
             installSource(manifest, raw, runtime)
         } catch (t: Throwable) {
             Log.e(TAG, "installFromFile", t)

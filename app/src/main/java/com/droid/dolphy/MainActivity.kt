@@ -632,7 +632,9 @@ fun MainScaffold(
             composable("other/network_diagnostic_hub") { NetworkDiagnosticsScreen(screenNavController) }
             composable("hardware_report") { HardwareReportScreen(screenNavController) }
             composable("other/hardware_report") { HardwareReportScreen(screenNavController) }
-            composable("ai_plugin_generator") { com.droid.dolphy.ai.PluginGeneratorScreen(screenNavController) }
+            if (com.droid.dolphy.FeatureFlags.AI_PLUGIN_GENERATOR) {
+                composable("ai_plugin_generator") { com.droid.dolphy.ai.PluginGeneratorScreen(screenNavController) }
+            }
             composable("net_suite") { com.droid.dolphy.netsuite.NetworkSuiteScreen(screenNavController) }
             composable("net_wifi_audit") { com.droid.dolphy.netsuite.WifiSecurityScreen(screenNavController) }
             composable("net_heatmap") { com.droid.dolphy.netsuite.WifiHeatmapScreen(screenNavController) }

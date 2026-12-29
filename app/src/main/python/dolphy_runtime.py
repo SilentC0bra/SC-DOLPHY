@@ -3,6 +3,49 @@ import json
 import traceback
 
 
+# ---------------------------------------------------------------------------
+# Generated (AI written) plugins run with a reduced environment.
+#
+# A generated plugin is not trusted with the app's capabilities: it gets a small
+# set of builtins, a short list of modules and the limited api object. This is
+# defence in depth on top of the static check in the generator, not a proof of
+# confinement - CPython cannot be sandboxed from inside itself.
+# ---------------------------------------------------------------------------
+
+_GENERATED_MODULES = (
+    "json", "math", "time", "random", "re", "datetime", "string",
+    "collections", "itertools", "functools",
+)
+
+_GENERATED_BUILTINS = (
+    "abs", "all", "any", "bool", "dict", "divmod", "enumerate", "filter", "float",
+    "format", "frozenset", "int", "isinstance", "issubclass", "iter", "len", "list",
+    "map", "max", "min", "next", "object", "pow", "print", "range", "repr",
+    "reversed", "round", "set", "slice", "sorted", "str", "sum", "tuple", "zip",
+    "Exception", "ArithmeticError", "AttributeError", "IndexError", "KeyError",
+    "NameError", "NotImplementedError", "RuntimeError", "StopIteration", "TypeError",
+    "ValueError", "ZeroDivisionError", "True", "False", "None", "__build_class__",
+)
+
+
+def _generated_import(name, globals=None, locals=None, fromlist=(), level=0):
+    root = str(name).split(".")[0]
+    if level != 0 or root not in _GENERATED_MODULES:
+        raise ImportError("not available to a generated plugin: " + str(name))
+    import importlib
+    return importlib.import_module(str(name))
+
+
+def _generated_builtins():
+    import builtins as _builtins
+    table = {}
+    for name in _GENERATED_BUILTINS:
+        if hasattr(_builtins, name):
+            table[name] = getattr(_builtins, name)
+    table["__import__"] = _generated_import
+    return table
+
+
 class UiFactory:
     def __init__(self, session):
         self.session = session
@@ -266,12 +309,17 @@ class PluginRuntimeSession:
         self.callbacks = {}
         self.callback_sequence = 0
         self.ui = UiFactory(self)
+        self.generated = bool(self.manifest.get("generated"))
         self.namespace = {
             "BasePlugin": BasePlugin,
             "api": bridge,
             "ui": self.ui,
             "__name__": "dolphy_plugin_" + self.manifest["id"],
         }
+        if self.generated:
+            # no import machinery beyond the short list, no open, no eval/exec,
+            # no getattr/setattr, no dynamic class tricks from builtins
+            self.namespace["__builtins__"] = _generated_builtins()
         exec(compile(source, self.manifest["id"] + ".dolphyplugin", "exec"), self.namespace, self.namespace)
         self.plugin = self._create_plugin()
         if self.plugin is not None:

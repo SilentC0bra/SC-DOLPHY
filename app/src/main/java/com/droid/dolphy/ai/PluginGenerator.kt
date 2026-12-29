@@ -21,11 +21,16 @@ object PluginGenerator {
     private const val MAX_CODE_CHARS = 24_000
     private const val DRAFT_DIR = "generated_plugins"
 
-    /** Permissions a generated plugin may ask for, and only one of them. */
-    private val ALLOWED_PERMISSIONS = setOf("wifi", "bluetooth", "infrared", "files")
+    /**
+     * A generated plugin gets no device capability at all: it can draw its own
+     * screen, keep settings and show a toast, nothing else. The runtime hands it
+     * a reduced api object that has no radio, file or shell access to begin with.
+     */
+    private val ALLOWED_PERMISSIONS = emptySet<String>()
 
     private val ALLOWED_IMPORTS = setOf(
-        "json", "math", "time", "threading", "random", "re", "datetime", "string", "collections",
+        "json", "math", "time", "random", "re", "datetime", "string",
+        "collections", "itertools", "functools",
     )
 
     private val FORBIDDEN_SNIPPETS = listOf(
@@ -84,8 +89,7 @@ Hard rules:
 - Python 3, standard library only. Allowed imports: ${ALLOWED_IMPORTS.joinToString(", ")}.
 - No file system access, no network, no processes, no eval/exec, no dynamic imports, no reflection.
 - No screen hooks, no service registration, no radio transmission, no Bluetooth advertising.
-- __permissions__ must be either [] or contain exactly one of: wifi, bluetooth, infrared, files.
-  Prefer [].
+- __permissions__ must be []. A generated plugin has no device access at all.
 - One screen only, built from the helpers above. Keep it under 200 lines.
 
 Return only the Python file. No explanation, no markdown fences.
@@ -165,8 +169,8 @@ Return only the Python file. No explanation, no markdown fences.
         permissions.filterNot { it in ALLOWED_PERMISSIONS }.forEach {
             errors += "Permission not allowed for generated plugins: $it"
         }
-        if (permissions.size > 1) {
-            errors += "A generated plugin may request at most one permission."
+        if (permissions.isNotEmpty()) {
+            errors += "A generated plugin cannot request device permissions."
         }
         if (code.length > MAX_CODE_CHARS * 3 / 4) {
             warnings += "The file is long; a smaller plugin is easier to review."

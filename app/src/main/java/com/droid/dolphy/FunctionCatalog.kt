@@ -90,7 +90,9 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
             FunctionDestination(Icons.Filled.Wifi, stringResource(R.string.network_diagnostics_title), stringResource(R.string.network_diagnostics_desc), "other/network_diagnostic_hub", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Cast, tvCastTitle, tvCastDesc, "other/smarttv_cast", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Router, lanTitle, lanDesc, "other/lan_scanner", OtherSections.OTHER),
-            FunctionDestination(Icons.Default.AutoAwesome, stringResource(R.string.ai_generator_card_title), stringResource(R.string.ai_generator_card_desc), "ai_plugin_generator", OtherSections.OTHER),
+            if (com.droid.dolphy.FeatureFlags.AI_PLUGIN_GENERATOR) {
+                FunctionDestination(Icons.Default.AutoAwesome, stringResource(R.string.ai_generator_card_title), stringResource(R.string.ai_generator_card_desc), "ai_plugin_generator", OtherSections.OTHER)
+            }
             FunctionDestination(Icons.Default.Wifi, stringResource(R.string.net_suite_title), stringResource(R.string.net_suite_desc), "net_suite", OtherSections.OTHER),
             FunctionDestination(Icons.Default.SwapVert, stringResource(R.string.flipper_card_title), stringResource(R.string.flipper_card_desc), "flipper_files", OtherSections.INFRARED),
             FunctionDestination(Icons.Default.CloudDownload, stringResource(R.string.irdb_card_title), stringResource(R.string.irdb_card_desc), "ir_database", OtherSections.INFRARED),

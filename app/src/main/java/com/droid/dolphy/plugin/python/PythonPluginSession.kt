@@ -64,15 +64,19 @@ class PythonPluginSession(
             )
             bridge = localBridge
             try {
+                val generated = manifest.id.startsWith("gen_")
                 val manifestJson = JSONObject()
                     .put("id", manifest.id)
                     .put("name", manifest.name)
                     .put("version", manifest.version)
                     .put("description", manifest.description)
                     .put("author", manifest.author)
+                    .put("generated", generated)
                     .toString()
                 val runtime = Python.getInstance().getModule("dolphy_runtime")
-                pythonSession = runtime.callAttr("create_session", sourceCode, localBridge, manifestJson)
+                // A generated plugin only ever sees the limited surface.
+                val apiForPlugin: Any = if (generated) GeneratedPluginApi(localBridge) else localBridge
+                pythonSession = runtime.callAttr("create_session", sourceCode, apiForPlugin, manifestJson)
                 pythonSession?.callAttr("start")
                 lastError = null
             } catch (t: Throwable) {
