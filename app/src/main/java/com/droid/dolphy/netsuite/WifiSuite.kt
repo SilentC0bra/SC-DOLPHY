@@ -22,7 +22,12 @@ data class WifiNetwork(
 )
 
 /** 0 = fine, 1 = worth knowing, 2 = fix it. */
-data class AuditFinding(val severity: Int, val title: String, val detail: String)
+enum class AuditKind {
+    NOT_CONNECTED, OFFLINE, OPEN, WEP, WPA, WPA2, WPA3, UNKNOWN_SECURITY,
+    WPS, WEAK_SIGNAL, CROWDED, FIVE_GHZ, OPEN_NEARBY,
+}
+
+data class AuditFinding(val kind: AuditKind, val severity: Int, val value: String = "")
 
 object WifiSuite {
 
@@ -93,12 +98,32 @@ object WifiSuite {
         }.sortedByDescending { it.rssi }
     }
 
+    /** True when the active network actually reaches the internet. */
+    fun isOnline(context: Context): Boolean {
+        val connectivity = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+            ?: return false
+        val network = connectivity.activeNetwork ?: return false
+        val capabilities = connectivity.getNetworkCapabilities(network) ?: return false
+        return capabilities.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            capabilities.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+    }
+
+    fun currentRssi(context: Context): Int? = runCatching {
+        manager(context)?.connectionInfo?.rssi
+    }.getOrNull()
+
     fun connected(context: Context): WifiNetwork? {
         val wifi = manager(context) ?: return null
         @Suppress("DEPRECATION")
         val info = wifi.connectionInfo ?: return null
         @Suppress("DEPRECATION")
-        val ssid = info.ssid?.trim('"')?.takeIf { it.isNotBlank() && it != "<unknown ssid>" } ?: return null
+        val rawSsid = info.ssid?.trim('"')
+        // Android redacts the SSID unless location is granted and switched on, so a
+        // missing name must not be read as "not connected".
+        @Suppress("DEPRECATION")
+        val connected = info.networkId != -1 || (!rawSsid.isNullOrBlank() && rawSsid != "<unknown ssid>")
+        if (!connected) return null
+        val ssid = rawSsid?.takeIf { it.isNotBlank() && it != "<unknown ssid>" } ?: ""
         // WifiInfo no longer exposes the security string on current SDKs, so the
         // encryption type comes from the scan result for the same access point.
         val bssid = info.bssid.orEmpty()
@@ -116,59 +141,46 @@ object WifiSuite {
         )
     }
 
-    fun audit(connected: WifiNetwork?, neighbours: List<WifiNetwork>): List<AuditFinding> {
+    fun audit(
+        context: Context,
+        connected: WifiNetwork?,
+        neighbours: List<WifiNetwork>,
+    ): List<AuditFinding> {
         val findings = ArrayList<AuditFinding>()
         if (connected == null) {
-            findings += AuditFinding(1, "Not connected", "Join a network to run the audit.")
+            findings += AuditFinding(AuditKind.NOT_CONNECTED, 1)
             return findings
         }
+        if (!isOnline(context)) {
+            findings += AuditFinding(AuditKind.OFFLINE, 1)
+        }
         when (connected.security) {
-            WifiSecurity.OPEN -> findings += AuditFinding(
-                2,
-                "Open network",
-                "No encryption. Anyone in range can read the traffic.",
-            )
-            WifiSecurity.WEP -> findings += AuditFinding(
-                2,
-                "WEP encryption",
-                "WEP is broken and can be cracked in minutes. Move to WPA2 or WPA3.",
-            )
-            WifiSecurity.WPA -> findings += AuditFinding(
-                1,
-                "WPA (first generation)",
-                "Older encryption with known weaknesses. WPA2 or WPA3 is safer.",
-            )
-            WifiSecurity.WPA2 -> findings += AuditFinding(
-                0,
-                "WPA2",
-                "Solid. WPA3 is better if the router offers it.",
-            )
-            WifiSecurity.WPA3 -> findings += AuditFinding(0, "WPA3", "Current standard. Good.")
-            WifiSecurity.UNKNOWN -> findings += AuditFinding(1, "Encryption unknown", "Could not read the security type.")
+            WifiSecurity.OPEN -> findings += AuditFinding(AuditKind.OPEN, 2)
+            WifiSecurity.WEP -> findings += AuditFinding(AuditKind.WEP, 2)
+            WifiSecurity.WPA -> findings += AuditFinding(AuditKind.WPA, 1)
+            WifiSecurity.WPA2 -> findings += AuditFinding(AuditKind.WPA2, 0)
+            WifiSecurity.WPA3 -> findings += AuditFinding(AuditKind.WPA3, 0)
+            WifiSecurity.UNKNOWN -> findings += AuditFinding(AuditKind.UNKNOWN_SECURITY, 1)
         }
         if (connected.wps) {
-            findings += AuditFinding(2, "WPS enabled", "WPS can be attacked to recover the Wi-Fi password.")
+            findings += AuditFinding(AuditKind.WPS, 2)
         }
         if (connected.rssi <= -75) {
-            findings += AuditFinding(1, "Weak signal", "${connected.rssi} dBm. Expect drops at this level.")
+            findings += AuditFinding(AuditKind.WEAK_SIGNAL, 1, connected.rssi.toString())
         }
+        val channel = channelOf(connected.frequencyMhz)
         val sameChannel = neighbours.filter {
-            it.bssid != connected.bssid && channelOf(it.frequencyMhz) == channelOf(connected.frequencyMhz) &&
-                it.rssi > -80
+            it.bssid != connected.bssid && channelOf(it.frequencyMhz) == channel && it.rssi > -80
         }
         if (sameChannel.size >= 3) {
-            findings += AuditFinding(
-                1,
-                "Crowded channel",
-                "${sameChannel.size} other networks share channel ${channelOf(connected.frequencyMhz)}.",
-            )
+            findings += AuditFinding(AuditKind.CROWDED, 1, sameChannel.size.toString() + "|" + channel.toString())
         }
         if (connected.frequencyMhz in 2400..2500 && neighbours.any { it.frequencyMhz >= 4900 && it.rssi > -70 }) {
-            findings += AuditFinding(0, "5 GHz available", "A strong 5 GHz network is in range; it is usually less crowded.")
+            findings += AuditFinding(AuditKind.FIVE_GHZ, 0)
         }
         val open = neighbours.count { it.security == WifiSecurity.OPEN }
         if (open > 0) {
-            findings += AuditFinding(0, "$open open network(s) nearby", "Avoid joining networks without a password.")
+            findings += AuditFinding(AuditKind.OPEN_NEARBY, 0, open.toString())
         }
         return findings
     }

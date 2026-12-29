@@ -1027,4 +1027,18 @@
     <string name="irdb_import">Importer</string>
     <string name="irdb_imported">Importé, boutons :</string>
     <string name="irdb_import_failed">Lecture impossible.</string>
+    <string name="net_audit_not_connected">Pas connecté à un réseau Wi-Fi.</string>
+    <string name="net_audit_offline">Wi-Fi connecté mais Internet ne répond pas.</string>
+    <string name="net_audit_open">Réseau ouvert : aucun chiffrement.</string>
+    <string name="net_audit_wep">Le WEP est cassé.</string>
+    <string name="net_audit_wpa">WPA première génération.</string>
+    <string name="net_audit_wpa2">WPA2 : correct.</string>
+    <string name="net_audit_wpa3">WPA3 : standard actuel.</string>
+    <string name="net_audit_unknown">Type de chiffrement illisible.</string>
+    <string name="net_audit_wps">WPS activé.</string>
+    <string name="net_audit_weak">Signal faible : %1$s dBm.</string>
+    <string name="net_audit_crowded">Canal encombré : %1$s réseaux sur le canal %2$s.</string>
+    <string name="net_audit_five">Un réseau 5 GHz puissant est à portée.</string>
+    <string name="net_audit_open_nearby">%1$s réseaux ouverts à proximité.</string>
+    <string name="net_name_hidden">Nom du réseau masqué</string>
 </resources>

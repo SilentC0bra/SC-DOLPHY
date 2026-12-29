@@ -1570,4 +1570,18 @@
     <string name="irdb_import">Импорт</string>
     <string name="irdb_imported">Импортировано, кнопок:</string>
     <string name="irdb_import_failed">Не удалось прочитать пульт.</string>
+    <string name="net_audit_not_connected">Нет подключения к Wi-Fi.</string>
+    <string name="net_audit_offline">Wi-Fi подключён, но интернета нет.</string>
+    <string name="net_audit_open">Открытая сеть: без шифрования.</string>
+    <string name="net_audit_wep">WEP взломан.</string>
+    <string name="net_audit_wpa">WPA первого поколения.</string>
+    <string name="net_audit_wpa2">WPA2: нормально.</string>
+    <string name="net_audit_wpa3">WPA3: актуальный стандарт.</string>
+    <string name="net_audit_unknown">Не удалось определить шифрование.</string>
+    <string name="net_audit_wps">WPS включён.</string>
+    <string name="net_audit_weak">Слабый сигнал: %1$s dBm.</string>
+    <string name="net_audit_crowded">Канал загружен: %1$s сетей на канале %2$s.</string>
+    <string name="net_audit_five">Рядом сильная сеть 5 ГГц.</string>
+    <string name="net_audit_open_nearby">%1$s открытых сетей рядом.</string>
+    <string name="net_name_hidden">Имя сети скрыто</string>
 </resources>

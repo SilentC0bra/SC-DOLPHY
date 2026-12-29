@@ -140,7 +140,7 @@ fun WifiSecurityScreen(navController: NavController) {
                     loading = true
                     connected = WifiSuite.connected(context)
                     neighbours = WifiSuite.scan(context)
-                    findings = WifiSuite.audit(connected, neighbours)
+                    findings = WifiSuite.audit(context, connected, neighbours)
                     loading = false
                 }
             }
@@ -174,7 +174,11 @@ fun WifiSecurityScreen(navController: NavController) {
                         shape = RoundedCornerShape(18.dp),
                     ) {
                         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(network.ssid, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                network.ssid.ifBlank { stringResource(R.string.net_name_hidden) },
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                            )
                             Text(
                                 "${network.security.name}  ·  ${WifiSuite.bandLabel(network.frequencyMhz)} ch ${WifiSuite.channelOf(network.frequencyMhz)}  ·  ${network.rssi} dBm",
                                 style = MaterialTheme.typography.bodyMedium,
@@ -202,14 +206,11 @@ fun WifiSecurityScreen(navController: NavController) {
                                 .size(10.dp)
                                 .background(severityColor(finding.severity), RoundedCornerShape(50)),
                         )
-                        Column(Modifier.weight(1f)) {
-                            Text(finding.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                            Text(
-                                finding.detail,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                        Text(
+                            text = auditText(finding),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f),
+                        )
                     }
                 }
 
@@ -281,8 +282,11 @@ fun WifiHeatmapScreen(navController: NavController) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                val liveRssi = WifiSuite.currentRssi(context)
                 Text(
-                    text = connected?.ssid ?: stringResource(R.string.net_no_network),
+                    text = (connected?.ssid?.ifBlank { stringResource(R.string.net_name_hidden) }
+                        ?: stringResource(R.string.net_no_network)) +
+                        (liveRssi?.let { "  ·  $it dBm" } ?: ""),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -306,7 +310,7 @@ fun WifiHeatmapScreen(navController: NavController) {
                                         scope.launch {
                                             val samples = ArrayList<Int>(10)
                                             repeat(10) {
-                                                WifiSuite.connected(context)?.let { samples += it.rssi }
+                                                WifiSuite.currentRssi(context)?.let { samples += it }
                                                 delay(500)
                                             }
                                             if (samples.isNotEmpty()) {
@@ -394,4 +398,31 @@ fun WifiHeatmapScreen(navController: NavController) {
             }
         }
     }
+}
+
+private fun auditRes(kind: AuditKind): Int = when (kind) {
+    AuditKind.NOT_CONNECTED -> R.string.net_audit_not_connected
+    AuditKind.OFFLINE -> R.string.net_audit_offline
+    AuditKind.OPEN -> R.string.net_audit_open
+    AuditKind.WEP -> R.string.net_audit_wep
+    AuditKind.WPA -> R.string.net_audit_wpa
+    AuditKind.WPA2 -> R.string.net_audit_wpa2
+    AuditKind.WPA3 -> R.string.net_audit_wpa3
+    AuditKind.UNKNOWN_SECURITY -> R.string.net_audit_unknown
+    AuditKind.WPS -> R.string.net_audit_wps
+    AuditKind.WEAK_SIGNAL -> R.string.net_audit_weak
+    AuditKind.CROWDED -> R.string.net_audit_crowded
+    AuditKind.FIVE_GHZ -> R.string.net_audit_five
+    AuditKind.OPEN_NEARBY -> R.string.net_audit_open_nearby
+}
+
+@Composable
+private fun auditText(finding: AuditFinding): String = when (finding.kind) {
+    AuditKind.CROWDED -> {
+        val parts = finding.value.split("|")
+        stringResource(R.string.net_audit_crowded, parts.getOrElse(0) { "" }, parts.getOrElse(1) { "" })
+    }
+    AuditKind.WEAK_SIGNAL -> stringResource(R.string.net_audit_weak, finding.value)
+    AuditKind.OPEN_NEARBY -> stringResource(R.string.net_audit_open_nearby, finding.value)
+    else -> stringResource(auditRes(finding.kind))
 }

@@ -1652,4 +1652,18 @@
     <string name="irdb_import">Import</string>
     <string name="irdb_imported">Imported, buttons:</string>
     <string name="irdb_import_failed">Could not read that remote.</string>
+    <string name="net_audit_not_connected">Not connected to a Wi-Fi network. Join one to run the audit.</string>
+    <string name="net_audit_offline">Wi-Fi is connected but the internet does not answer. The network may have no working uplink.</string>
+    <string name="net_audit_open">Open network: no encryption, anyone in range can read the traffic.</string>
+    <string name="net_audit_wep">WEP encryption is broken and can be cracked in minutes.</string>
+    <string name="net_audit_wpa">WPA first generation: older encryption with known weaknesses.</string>
+    <string name="net_audit_wpa2">WPA2: solid. WPA3 is better if the router offers it.</string>
+    <string name="net_audit_wpa3">WPA3: current standard.</string>
+    <string name="net_audit_unknown">Could not read the encryption type of this network.</string>
+    <string name="net_audit_wps">WPS is enabled. It can be attacked to recover the Wi-Fi password.</string>
+    <string name="net_audit_weak">Weak signal: %1$s dBm. Expect drops at this level.</string>
+    <string name="net_audit_crowded">Crowded channel: %1$s other networks share channel %2$s.</string>
+    <string name="net_audit_five">A strong 5 GHz network is in range; it is usually less crowded.</string>
+    <string name="net_audit_open_nearby">%1$s open network(s) nearby. Avoid joining networks without a password.</string>
+    <string name="net_name_hidden">Network name hidden</string>
 </resources>

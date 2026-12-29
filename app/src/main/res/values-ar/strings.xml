@@ -1027,4 +1027,18 @@
     <string name="irdb_import">استورد</string>
     <string name="irdb_imported">تستورد، الأزرار:</string>
     <string name="irdb_import_failed">ما قدرتش نقرا هذا الريموت.</string>
+    <string name="net_audit_not_connected">ماشي متصل بأي شبكة واي فاي. اتصل بوحدة باش يخدم التدقيق.</string>
+    <string name="net_audit_offline">الواي فاي متصل بصح الأنترنت ما تردش. يمكن الشبكة ما عندهاش اتصال بالخارج.</string>
+    <string name="net_audit_open">شبكة مفتوحة: بلا تشفير، أي واحد في المدى يقدر يقرا الترافيك.</string>
+    <string name="net_audit_wep">تشفير WEP مكسور ويتكسر في دقائق.</string>
+    <string name="net_audit_wpa">WPA الجيل الأول: تشفير قديم فيه ثغرات معروفة.</string>
+    <string name="net_audit_wpa2">WPA2: مليح. WPA3 أحسن إذا الراوتر يعرضو.</string>
+    <string name="net_audit_wpa3">WPA3: المعيار الحالي.</string>
+    <string name="net_audit_unknown">ما قدرتش نقرا نوع التشفير تاع هذه الشبكة.</string>
+    <string name="net_audit_wps">WPS شاعل. يتعرض للهجوم ويسترجع بيه باسوورد الواي فاي.</string>
+    <string name="net_audit_weak">إشارة ضعيفة: %1$s dBm. توقع انقطاعات في هذا المستوى.</string>
+    <string name="net_audit_crowded">قناة مزدحمة: %1$s شبكة أخرى على نفس القناة %2$s.</string>
+    <string name="net_audit_five">كاين شبكة 5 GHz قوية في المدى؛ عادة أقل ازدحام.</string>
+    <string name="net_audit_open_nearby">%1$s شبكة مفتوحة قريبة. تجنب الشبكات بلا باسوورد.</string>
+    <string name="net_name_hidden">اسم الشبكة مخفي</string>
 </resources>
