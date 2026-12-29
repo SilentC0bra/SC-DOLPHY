@@ -70,7 +70,8 @@ object LanSweep {
             network?.let { connectivity?.getLinkProperties(it) }
         }.getOrNull()
         val route = properties?.routes?.firstOrNull {
-            it.gateway is java.net.Inet4Address && !it.gateway.isAnyLocalAddress
+            val gateway = it.gateway
+            gateway is java.net.Inet4Address && !gateway.isAnyLocalAddress
         }
         (route?.gateway as? java.net.Inet4Address)?.hostAddress?.let { return it }
         @Suppress("DEPRECATION")
