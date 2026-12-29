@@ -56,8 +56,33 @@ full picture.
 - **Bluetooth / BLE:** BLE scanner (NRF), Dolphy Chat over Bluetooth, HID keyboard, scooter tools.
 - **NFC:** tag reading and writing, NFC tools.
 - **Network:** LAN scanner, network diagnostics (ping, DNS, ports, TLS), smart TV casting.
-- **Other:** QR tools, hardware report.
+- **Network suite:** Wi-Fi security audit, Wi-Fi heatmap, network inventory with new-device alerts, tracker
+  finder and hidden camera finder (details below).
+- **Flipper files:** export a saved remote as `.ir`, import `.ir`/`.sub`/`.nfc`, share by file or QR, and pull
+  the latest Flipper-IRDB into the app (details below).
+- **Other:** QR tools, hardware report, AI plugin generator.
 - **Plugins:** the SC store and any `.dolphyplugin` file you install.
+
+## Network suite
+
+One card in the Functions tab opens five tools. All of them work with what the phone can see on its own; none
+of them sends anything anywhere.
+
+- **Wi-Fi security audit** reads the connected network: encryption (open, WEP, WPA, WPA2, WPA3), WPS where the
+  phone reports it, signal strength, whether the channel is crowded by neighbours, whether a strong 5 GHz
+  network is in range, and the security type of every nearby network.
+- **Wi-Fi heatmap** is a 6x4 grid. Stand where a cell is, tap it, and the app averages ten RSSI samples over
+  five seconds and colours the cell. Saved maps keep the SSID, the date and the number of points.
+- **Network inventory** sweeps your /24 subnet (reachability, reverse name, a small port probe), remembers every
+  device it has seen and marks the ones appearing for the first time. "Forget known" resets the baseline.
+- **Tracker finder** scans Bluetooth advertisements for Apple Find My, Tile, Samsung SmartTag, Chipolo and
+  Google Fast Pair beacons. A tag seen repeatedly over several minutes is flagged as possibly following you.
+- **Hidden camera finder** looks for camera ports (RTSP 554/8554, Dahua 37777), camera-like host names and web
+  server banners, and lists Wi-Fi names that look like cameras.
+
+The network tools need the nearby Wi-Fi devices and location permissions, the tracker scan needs Bluetooth
+scanning, and they only see devices that answer: a host behind guest-network isolation, or one that drops
+pings, will not appear. The camera results are hints, not proof.
 
 ## Plugin store
 
@@ -88,6 +113,21 @@ English, pick a provider and generate.
   `compile`, `getattr`, `open()`; dynamic imports, DEX loading, root/shell/shizuku bridges, screen hooks,
   radio transmission and BLE advertising. Permissions are limited to at most one of `wifi`, `bluetooth`,
   `infrared`, `files`.
+
+## Flipper files and the IR database
+
+Both live in the IR section of the Functions tab.
+
+- **Export:** any saved remote can be written out as a Flipper `.ir` file (raw entries with frequency and duty
+  cycle), shared through the system sheet, or shown as a QR code. Remotes too large for a scannable QR code say
+  so and point at export instead.
+- **Import:** `.ir`, `.sub` and `.nfc` files are copied into app storage, listed with type and size, previewed as
+  text, shared out or deleted. `.sub` and `.nfc` are file handling only - a phone has no sub-GHz radio, so those
+  files can be managed but not transmitted.
+- **IR database:** the app ships a small database; "Update database" downloads the current
+  [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB) from GitHub into app storage, then you can search it
+  by brand or model and import any remote into your own list. It is a public GitHub download, it stays free, and
+  you can remove the downloaded copy at any time.
 
 ## Languages
 
@@ -182,8 +222,30 @@ NFC، الشبكات المحلية ومحاكاة الأجهزة، مع نظا�
 - **البلوتوث / BLE:** ماسح BLE (NRF)، دردشة Dolphy، كيبورد HID، أدوات السكوتر.
 - **NFC:** قراءة وكتابة الوسوم، أدوات NFC.
 - **الشبكة:** ماسح الشبكة المحلية، تشخيص الشبكة (ping، DNS، منافذ، TLS)، بث على تلفاز ذكي.
-- **أخرى:** أدوات QR، تقرير الجهاز.
+- **حزمة الشبكات:** تدقيق أمان الواي فاي، خريطة التغطية، جرد الأجهزة مع تنبيه الجديد، كاشف المتتبعات
+  وكاشف الكاميرات المخفية (التفاصيل تحت).
+- **ملفات Flipper:** صدّر ريموت محفوظ كـ`.ir`، استورد `.ir`/`.sub`/`.nfc`، شارك بالملف ولا بـQR، ونزّل آخر
+  Flipper-IRDB للتطبيق (التفاصيل تحت).
+- **أخرى:** أدوات QR، تقرير الجهاز، مولّد الإضافات.
 - **الإضافات:** متجر SC وأي ملف `.dolphyplugin` تثبته.
+
+## حزمة الشبكات
+
+بطاقة وحدة في تبويب الوظائف تفتح خمس أدوات. كلها تخدم بالموجود في التيليفون، وما تبعث والو لوين ما كان.
+
+- **تدقيق أمان الواي فاي:** التشفير (مفتوح، WEP، WPA، WPA2، WPA3)، WPS إذا التيليفون يعرضو، قوة الإشارة،
+  واش القناة مزدحمة بالجيران، واش كاين واي فاي 5 GHz قوي في المدى، ونوع الحماية تاع كل شبكة قريبة.
+- **خريطة التغطية:** شبكة 6×4. قف في البلاصة، اضغط الخانة، والتطبيق يجمع عشر قياسات على خمس ثواني ويلوّن
+  الخانة. الخرائط المحفوظة تحفظ اسم الشبكة والتاريخ وعدد النقاط.
+- **جرد الأجهزة:** يفحص شبكتك (الوصول، الاسم العكسي، فحص منافذ صغير)، يثبت كل جهاز شافو، ويعلّم الجديد.
+  "انسى المعروفين" يعاود يبدا من الصفر.
+- **كاشف المتتبعات:** يفحص إعلانات البلوتوث على AirTag و Tile و SmartTag و Chipolo و Google Fast Pair.
+  الوسم اللي يبان بزاف على مدة دقائق يتعلّم عليه كاحتمال يتبعك.
+- **كاشف الكاميرات المخفية:** يقلب على منافذ الكاميرات (RTSP 554/8554، Dahua 37777)، أسماء الأجهزة اللي
+  تشبه الكاميرات، وأعلام الويب، ويكتب أسماء الواي فاي المشبوهة.
+
+أدوات الشبكة تحتاج إذن الأجهزة القريبة والموقع، وكاشف المتتبعات يحتاج إذن البلوتوث، وما يشوفوش غير الأجهزة
+اللي ترد: جهاز معزول في شبكة الضيوف ولا واحد يخفي الـping ما يبانش. نتائج الكاميرات مؤشرات ماشي دليل.
 
 ## متجر الإضافات
 
@@ -211,6 +273,19 @@ Integration Hooks (بدون صلاحيات حساسة). كل عنصر في ال�
   `os`، `subprocess`، `socket`، `shutil`، `ctypes`، `urllib`، `requests`؛ `eval`، `exec`، `compile`،
   `getattr`، `open()`؛ الاستيراد الديناميكي، تحميل DEX، جسور الروت/الشل/Shizuku، وصلات الشاشات، الإرسال
   الراديوي، وإعلانات BLE. الصلاحيات محدودة بوحدة على الأكثر من `wifi`، `bluetooth`، `infrared`، `files`.
+
+## ملفات Flipper وقاعدة الأشعة
+
+زوجهم في قسم الأشعة في تبويب الوظائف.
+
+- **التصدير:** أي ريموت محفوظ يتكتب كملف Flipper `.ir` (مدخلات raw مع التردد ودورة العمل)، يتشارك من منيو
+  النظام، ولا يبان كرمز QR. الريموت الكبير على QR يقولك ويوجهك للتصدير.
+- **الاستيراد:** ملفات `.ir` و `.sub` و `.nfc` تتنقل لتخزين التطبيق، تتعرض بالنوع والحجم، تتقرا كنص، تتشارك
+  ولا تتحذف. `.sub` و `.nfc` إدارة ملفات برك - التيليفون ماعندوش راديو sub-GHz، يعني يتعاملو معاهم وما
+  يتبعتوش.
+- **قاعدة الأشعة:** التطبيق فيه قاعدة صغيرة؛ "حدّث القاعدة" ينزّل [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB)
+  الحالية من GitHub لتخزين التطبيق، ومن بعد تقلب على الماركة ولا الموديل وتستورد أي ريموت لقائمتك. تنزيل
+  عمومي مجاني، وتقدر تحذف النسخة المنزّلة وقت ما تحب.
 
 ## اللغات
 
