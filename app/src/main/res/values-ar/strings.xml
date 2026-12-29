@@ -931,4 +931,22 @@
     <string name="hub_readiness_title">جاهزية الجهاز</string>
     <string name="hub_readiness_count">%1$d/%2$d جاهز</string>
     <string name="hub_readiness_details">التفاصيل</string>
+    <string name="ai_generator_card_title">مولد الإضافات بالذكاء الاصطناعي</string>
+    <string name="ai_generator_card_desc">وصف أداة بالعربية وهو يكتبلك الإضافة. تخدم في جهازك برك.</string>
+    <string name="ai_generator_title">مولد الإضافات</string>
+    <string name="ai_generator_local_only">الإضافة المولدة تخدم في جهازك برك، ما تتنشرش في المتجر وما تتشاركش.</string>
+    <string name="ai_generator_provider">المزود</string>
+    <string name="ai_generator_model">الموديل</string>
+    <string name="ai_generator_key">المفتاح</string>
+    <string name="ai_generator_key_saved">المفتاح محفوظ (اكتب واحد جديد باش تبدلو)</string>
+    <string name="ai_generator_key_save">احفظ المفتاح</string>
+    <string name="ai_generator_key_clear">امسح المفتاح</string>
+    <string name="ai_generator_key_note">يتخزن مشفر في الجهاز برك.</string>
+    <string name="ai_generator_prompt">واش تحب الأداة تدير؟</string>
+    <string name="ai_generator_generate">ولد الإضافة</string>
+    <string name="ai_generator_review_ok">الفحوصات عدات. اقرا الكود قبل ما توافق.</string>
+    <string name="ai_generator_review_code">الكود للمراجعة</string>
+    <string name="ai_generator_approve">وافق وثبت</string>
+    <string name="ai_generator_discard">ارفض</string>
+    <string name="ai_generator_installed">تثبتت:</string>
 </resources>

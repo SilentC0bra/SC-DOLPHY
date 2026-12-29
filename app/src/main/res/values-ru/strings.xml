@@ -1474,4 +1474,22 @@
     <string name="hub_readiness_title">Готовность устройства</string>
     <string name="hub_readiness_count">Готово %1$d из %2$d</string>
     <string name="hub_readiness_details">Подробнее</string>
+    <string name="ai_generator_card_title">ИИ-генератор плагинов</string>
+    <string name="ai_generator_card_desc">Опишите инструмент — плагин пишется для вашего устройства.</string>
+    <string name="ai_generator_title">ИИ-генератор</string>
+    <string name="ai_generator_local_only">Созданные плагины работают только на этом устройстве.</string>
+    <string name="ai_generator_provider">Провайдер</string>
+    <string name="ai_generator_model">Модель</string>
+    <string name="ai_generator_key">Ключ API</string>
+    <string name="ai_generator_key_saved">Ключ сохранён</string>
+    <string name="ai_generator_key_save">Сохранить ключ</string>
+    <string name="ai_generator_key_clear">Удалить ключ</string>
+    <string name="ai_generator_key_note">Хранится зашифрованно только на устройстве.</string>
+    <string name="ai_generator_prompt">Что должен делать инструмент?</string>
+    <string name="ai_generator_generate">Создать плагин</string>
+    <string name="ai_generator_review_ok">Проверки пройдены. Прочитайте код.</string>
+    <string name="ai_generator_review_code">Код для проверки</string>
+    <string name="ai_generator_approve">Одобрить и установить</string>
+    <string name="ai_generator_discard">Отклонить</string>
+    <string name="ai_generator_installed">Установлен:</string>
 </resources>

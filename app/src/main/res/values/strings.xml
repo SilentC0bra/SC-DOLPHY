@@ -1556,4 +1556,22 @@
     <string name="hub_readiness_title">Device readiness</string>
     <string name="hub_readiness_count">%1$d/%2$d ready</string>
     <string name="hub_readiness_details">Details</string>
+    <string name="ai_generator_card_title">AI plugin generator</string>
+    <string name="ai_generator_card_desc">Describe a tool in Arabic; it writes the plugin. Runs on your device only.</string>
+    <string name="ai_generator_title">AI plugin generator</string>
+    <string name="ai_generator_local_only">Generated plugins run only on this device and cannot be published to the store or shared.</string>
+    <string name="ai_generator_provider">Provider</string>
+    <string name="ai_generator_model">Model</string>
+    <string name="ai_generator_key">API key</string>
+    <string name="ai_generator_key_saved">API key saved (enter a new one to replace)</string>
+    <string name="ai_generator_key_save">Save key</string>
+    <string name="ai_generator_key_clear">Forget key</string>
+    <string name="ai_generator_key_note">Stored encrypted on this device only.</string>
+    <string name="ai_generator_prompt">What should the tool do?</string>
+    <string name="ai_generator_generate">Generate plugin</string>
+    <string name="ai_generator_review_ok">Checks passed. Read the code below before approving.</string>
+    <string name="ai_generator_review_code">Code to review</string>
+    <string name="ai_generator_approve">Approve and install</string>
+    <string name="ai_generator_discard">Discard</string>
+    <string name="ai_generator_installed">Installed:</string>
 </resources>

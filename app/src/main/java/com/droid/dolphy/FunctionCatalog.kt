@@ -90,6 +90,7 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
             FunctionDestination(Icons.Filled.Wifi, stringResource(R.string.network_diagnostics_title), stringResource(R.string.network_diagnostics_desc), "other/network_diagnostic_hub", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Cast, tvCastTitle, tvCastDesc, "other/smarttv_cast", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Router, lanTitle, lanDesc, "other/lan_scanner", OtherSections.OTHER),
+            FunctionDestination(Icons.Default.AutoAwesome, stringResource(R.string.ai_generator_card_title), stringResource(R.string.ai_generator_card_desc), "ai_plugin_generator", OtherSections.OTHER),
         ) + plugins(OtherSections.OTHER)
 
         val pluginSection = plugins(OtherSections.PLUGINS)

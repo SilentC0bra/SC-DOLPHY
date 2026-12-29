@@ -931,4 +931,22 @@
     <string name="hub_readiness_title">État de l\'appareil</string>
     <string name="hub_readiness_count">%1$d/%2$d prêts</string>
     <string name="hub_readiness_details">Détails</string>
+    <string name="ai_generator_card_title">Générateur d\'extensions IA</string>
+    <string name="ai_generator_card_desc">Décrivez un outil, l\'IA écrit l\'extension. Sur votre appareil uniquement.</string>
+    <string name="ai_generator_title">Générateur d\'extensions</string>
+    <string name="ai_generator_local_only">Les extensions générées restent sur cet appareil, sans publication ni partage.</string>
+    <string name="ai_generator_provider">Fournisseur</string>
+    <string name="ai_generator_model">Modèle</string>
+    <string name="ai_generator_key">Clé API</string>
+    <string name="ai_generator_key_saved">Clé enregistrée (saisissez-en une nouvelle pour remplacer)</string>
+    <string name="ai_generator_key_save">Enregistrer la clé</string>
+    <string name="ai_generator_key_clear">Oublier la clé</string>
+    <string name="ai_generator_key_note">Stockée chiffrée sur cet appareil uniquement.</string>
+    <string name="ai_generator_prompt">Que doit faire l\'outil ?</string>
+    <string name="ai_generator_generate">Générer l\'extension</string>
+    <string name="ai_generator_review_ok">Contrôles réussis. Lisez le code avant d\'approuver.</string>
+    <string name="ai_generator_review_code">Code à vérifier</string>
+    <string name="ai_generator_approve">Approuver et installer</string>
+    <string name="ai_generator_discard">Rejeter</string>
+    <string name="ai_generator_installed">Installée :</string>
 </resources>

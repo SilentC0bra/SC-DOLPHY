@@ -631,6 +631,7 @@ fun MainScaffold(
             composable("other/network_diagnostic_hub") { NetworkDiagnosticsScreen(screenNavController) }
             composable("hardware_report") { HardwareReportScreen(screenNavController) }
             composable("other/hardware_report") { HardwareReportScreen(screenNavController) }
+            composable("ai_plugin_generator") { com.droid.dolphy.ai.PluginGeneratorScreen(screenNavController) }
             composable("lan_scanner") { LanToolsScreen(screenNavController) }
             composable("other/lan_scanner") { LanToolsScreen(screenNavController) }
             composable("lan_scanner_run") { LanScannerScreen(screenNavController) }

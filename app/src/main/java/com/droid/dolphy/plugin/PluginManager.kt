@@ -158,6 +158,9 @@ object PluginManager {
     fun sharePlugin(context: Context, pluginId: String): Result<Unit> {
         return runCatching {
             val entry = loaded[pluginId] ?: error("Plugin not found")
+            if (entry.manifest.id.startsWith("gen_")) {
+                error("Generated plugins stay on the device that made them and cannot be shared.")
+            }
             val shareDir = File(appContext.cacheDir, "shared_plugins").apply { mkdirs() }
             val file = File(shareDir, "${entry.manifest.id}.dolphyplugin")
             file.writeText(entry.sourceCode, Charsets.UTF_8)
