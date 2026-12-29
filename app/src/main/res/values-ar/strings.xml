@@ -993,4 +993,23 @@
     <string name="net_camera_none">ما لقى والو يشبه الكاميرا في هذا الفحص.</string>
     <string name="net_camera_networks">أسماء واي فاي تشبه الكاميرات</string>
     <string name="net_camera_disclaimer">هذي مؤشرات ماشي دليل. الكاميرا تقدر تكون بالسلك، مخبية، ولا خارج الشبكة.</string>
+    <string name="flipper_card_title">ملفات Flipper</string>
+    <string name="flipper_card_desc">صدّر الريموتات كـ.ir، استورد .ir/.sub/.nfc، وشارك بـQR.</string>
+    <string name="flipper_title">ملفات Flipper</string>
+    <string name="flipper_desc">كلش يبقى في التيليفون: الملفات اللي تستوردها تبقى في التطبيق، والتصدير يروح وين تختار أنت.</string>
+    <string name="flipper_my_remotes">ريموتاتي</string>
+    <string name="flipper_no_remotes">ماكانش ريموتات. استورد ملف .ir من قسم الأشعة.</string>
+    <string name="flipper_buttons">زر</string>
+    <string name="flipper_export">صدّر .ir</string>
+    <string name="flipper_share">شارك</string>
+    <string name="flipper_qr">QR</string>
+    <string name="flipper_qr_too_big">هذا الريموت كبير على رمز QR. صدّر الملف ولا شاركو.</string>
+    <string name="flipper_qr_hint">اسكانو بأدوات QR باش تدخل الريموت في تيليفون آخر.</string>
+    <string name="flipper_files">الملفات المستوردة</string>
+    <string name="flipper_import">استورد .ir / .sub / .nfc</string>
+    <string name="flipper_empty">ماكانش ملفات.</string>
+    <string name="flipper_view">شوف</string>
+    <string name="flipper_import_failed">بعض الملفات ما قدرتش تتستورد.</string>
+    <string name="flipper_export_done">تصدّر.</string>
+    <string name="flipper_close">سدّ</string>
 </resources>

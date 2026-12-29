@@ -1536,4 +1536,23 @@
     <string name="net_camera_none">Ничего не найдено.</string>
     <string name="net_camera_networks">Подозрительные имена Wi-Fi</string>
     <string name="net_camera_disclaimer">Это подсказки, не доказательства.</string>
+    <string name="flipper_card_title">Файлы Flipper</string>
+    <string name="flipper_card_desc">Экспорт .ir, импорт .ir/.sub/.nfc, обмен по QR.</string>
+    <string name="flipper_title">Файлы Flipper</string>
+    <string name="flipper_desc">Всё остаётся на телефоне.</string>
+    <string name="flipper_my_remotes">Мои пульты</string>
+    <string name="flipper_no_remotes">Пусто. Импортируйте .ir.</string>
+    <string name="flipper_buttons">кнопок</string>
+    <string name="flipper_export">Экспорт .ir</string>
+    <string name="flipper_share">Поделиться</string>
+    <string name="flipper_qr">QR</string>
+    <string name="flipper_qr_too_big">Слишком большой для QR.</string>
+    <string name="flipper_qr_hint">Отсканируйте через QR-инструменты.</string>
+    <string name="flipper_files">Импортированные файлы</string>
+    <string name="flipper_import">Импорт .ir / .sub / .nfc</string>
+    <string name="flipper_empty">Файлов нет.</string>
+    <string name="flipper_view">Открыть</string>
+    <string name="flipper_import_failed">Некоторые файлы не импортированы.</string>
+    <string name="flipper_export_done">Экспортировано.</string>
+    <string name="flipper_close">Закрыть</string>
 </resources>

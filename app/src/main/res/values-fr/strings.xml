@@ -993,4 +993,23 @@
     <string name="net_camera_none">Rien trouvé.</string>
     <string name="net_camera_networks">Noms Wi-Fi suspects</string>
     <string name="net_camera_disclaimer">Ce sont des indices, pas des preuves.</string>
+    <string name="flipper_card_title">Fichiers Flipper</string>
+    <string name="flipper_card_desc">Exporter en .ir, importer .ir/.sub/.nfc, partager par QR.</string>
+    <string name="flipper_title">Fichiers Flipper</string>
+    <string name="flipper_desc">Tout reste sur le téléphone.</string>
+    <string name="flipper_my_remotes">Mes télécommandes</string>
+    <string name="flipper_no_remotes">Aucune télécommande.</string>
+    <string name="flipper_buttons">boutons</string>
+    <string name="flipper_export">Exporter .ir</string>
+    <string name="flipper_share">Partager</string>
+    <string name="flipper_qr">QR</string>
+    <string name="flipper_qr_too_big">Trop volumineux pour un QR.</string>
+    <string name="flipper_qr_hint">Scannez avec les outils QR.</string>
+    <string name="flipper_files">Fichiers importés</string>
+    <string name="flipper_import">Importer .ir / .sub / .nfc</string>
+    <string name="flipper_empty">Aucun fichier.</string>
+    <string name="flipper_view">Voir</string>
+    <string name="flipper_import_failed">Certains fichiers ont échoué.</string>
+    <string name="flipper_export_done">Exporté.</string>
+    <string name="flipper_close">Fermer</string>
 </resources>

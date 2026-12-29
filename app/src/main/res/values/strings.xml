@@ -1618,4 +1618,23 @@
     <string name="net_camera_none">Nothing camera-like found on this scan.</string>
     <string name="net_camera_networks">Wi-Fi names that look like cameras</string>
     <string name="net_camera_disclaimer">These are hints, not proof. A camera can be wired, hidden, or off the network.</string>
+    <string name="flipper_card_title">Flipper files</string>
+    <string name="flipper_card_desc">Export remotes as .ir, import .ir/.sub/.nfc, share by QR.</string>
+    <string name="flipper_title">Flipper files</string>
+    <string name="flipper_desc">Everything stays on the phone: files you import live in app storage, and exports go where you choose.</string>
+    <string name="flipper_my_remotes">My IR remotes</string>
+    <string name="flipper_no_remotes">No remotes yet. Import a .ir file from the IR section.</string>
+    <string name="flipper_buttons">buttons</string>
+    <string name="flipper_export">Export .ir</string>
+    <string name="flipper_share">Share</string>
+    <string name="flipper_qr">QR</string>
+    <string name="flipper_qr_too_big">This remote is too big for a QR code. Export or share the file instead.</string>
+    <string name="flipper_qr_hint">Scan this with the QR tools to bring the remote in on another phone.</string>
+    <string name="flipper_files">Imported files</string>
+    <string name="flipper_import">Import .ir / .sub / .nfc</string>
+    <string name="flipper_empty">No files yet.</string>
+    <string name="flipper_view">View</string>
+    <string name="flipper_import_failed">Some files could not be imported.</string>
+    <string name="flipper_export_done">Exported.</string>
+    <string name="flipper_close">Close</string>
 </resources>

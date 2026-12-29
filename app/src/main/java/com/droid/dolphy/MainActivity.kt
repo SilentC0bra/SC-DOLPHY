@@ -638,6 +638,7 @@ fun MainScaffold(
             composable("net_inventory") { com.droid.dolphy.netsuite.NetworkInventoryScreen(screenNavController) }
             composable("net_trackers") { com.droid.dolphy.netsuite.TrackerFinderScreen(screenNavController) }
             composable("net_cameras") { com.droid.dolphy.netsuite.HiddenCameraScreen(screenNavController) }
+            composable("flipper_files") { com.droid.dolphy.flipper.FlipperFilesScreen(screenNavController) }
             composable("lan_scanner") { LanToolsScreen(screenNavController) }
             composable("other/lan_scanner") { LanToolsScreen(screenNavController) }
             composable("lan_scanner_run") { LanScannerScreen(screenNavController) }
