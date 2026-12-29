@@ -516,6 +516,11 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                                                     }
                                                 }
                                             ),
+                                        onLongClick = {
+                                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            vibrate(context)
+                                            menuExpandedKey = itemKey
+                                        },
                                         onClick = { onCardClicked(item) }
                                     )
 
@@ -781,6 +786,49 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(top = 24.dp, bottom = 120.dp),
                 ) {
+                    item(
+                        key = "hub_readiness_grid",
+                        span = { GridItemSpan(maxLineSpan) }
+                    ) {
+                        DeviceReadinessCard(
+                            onOpenDetails = { navController.navigate("other/hardware_report") },
+                        )
+                    }
+
+                    if (pinnedCards.isNotEmpty()) {
+                        items(
+                            count = pinnedCards.size,
+                            key = { "pinned_${pinnedCards[it].route}" }
+                        ) { idx ->
+                            val item = pinnedCards[idx]
+                            val cardKey = "pinned_${item.route}"
+                            RenderTileCard(
+                                item = item,
+                                tileSize = functionsTileSize,
+                                accent = accent,
+                                isPinned = true,
+                                isMenuExpanded = menuExpandedKey == cardKey,
+                                onMenuDismiss = { menuExpandedKey = null },
+                                onCardClick = { onCardClicked(item) },
+                                onCardLongPress = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    vibrate(context)
+                                    menuExpandedKey = cardKey
+                                },
+                                onPinToggle = {
+                                    vibrate(context)
+                                    spamViewModel.unpinCard(item.route)
+                                    menuExpandedKey = null
+                                },
+                                onInfoClick = {
+                                    vibrate(context)
+                                    infoDialogDestination = item
+                                    menuExpandedKey = null
+                                }
+                            )
+                        }
+                    }
+
                     currentSections.forEach { (section, destinations) ->
                         item(
                             key = "header_$section",
@@ -1076,6 +1124,11 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                                                 Modifier.border(2.dp, accent, RoundedCornerShape(16.dp))
                                             } else Modifier
                                         ),
+                                    onLongClick = {
+                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        vibrate(context)
+                                        menuExpandedKey = itemKey
+                                    },
                                     onClick = {
                                         onCardClicked(item)
                                     },
@@ -1332,15 +1385,16 @@ private fun RenderTileCard(
                         if (isPinned) {
                             Surface(
                                 shape = CircleShape,
-                                color = accent.copy(alpha = 0.15f),
-                                modifier = Modifier.size(24.dp)
+                                color = HubGold.copy(alpha = 0.22f),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, HubGold.copy(alpha = 0.85f)),
+                                modifier = Modifier.size(30.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Default.Star,
                                         contentDescription = "Pinned",
                                         tint = HubGold,
-                                        modifier = Modifier.size(13.dp)
+                                        modifier = Modifier.size(18.dp)
                                     )
                                 }
                             }
@@ -1549,6 +1603,7 @@ private fun OtherFunctionListRow(
                     }
                 ),
             onClick = onClick,
+            onLongClick = { onLongPressMenu(itemKey) },
         )
 
         DropdownMenu(

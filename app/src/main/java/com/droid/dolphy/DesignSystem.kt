@@ -14,6 +14,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
@@ -1531,6 +1532,7 @@ fun M3SegmentedListItemContainer(
     selected: Boolean = false,
     enabled: Boolean = true,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     if (LocalColorUiEnabled.current) {
@@ -1538,7 +1540,11 @@ fun M3SegmentedListItemContainer(
             val selectedBg = if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent
             val contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
             val clickModifier = if (onClick != null && enabled) {
-                Modifier.clickable(onClick = onClick)
+                if (onLongClick != null) {
+                    Modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick)
+                } else {
+                    Modifier.clickable(onClick = onClick)
+                }
             } else {
                 Modifier
             }
@@ -1581,12 +1587,21 @@ fun M3SegmentedListItemContainer(
         source = interaction,
     )
     val clickableMod = if (onClick != null && enabled) {
-        Modifier.clickable(
-            interactionSource = interaction,
-            indication = null,
+        if (onLongClick != null) {
+            Modifier.combinedClickable(
+                interactionSource = interaction,
+                indication = null,
+                onLongClick = onLongClick,
+                onClick = onClick,
+            )
+        } else {
+            Modifier.clickable(
+                interactionSource = interaction,
+                indication = null,
 
-            onClick = onClick,
-        )
+                onClick = onClick,
+            )
+        }
     } else {
         Modifier
     }
@@ -1623,6 +1638,7 @@ fun M3SegmentedListItem(
     enabled: Boolean = true,
     showChevron: Boolean = true,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val isColorUi = LocalColorUiEnabled.current
@@ -1634,6 +1650,7 @@ fun M3SegmentedListItem(
         selected = selected,
         enabled = enabled,
         onClick = onClick,
+        onLongClick = onLongClick,
     ) {
         Row(
             modifier = Modifier
