@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.droid.dolphy.R
+import com.droid.dolphy.bottomBarContentPadding
 import com.droid.dolphy.hub.HubGold
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -77,7 +78,8 @@ fun NetworkInventoryScreen(navController: NavController) {
             modifier = modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(16.dp)
+                .padding(bottom = bottomBarContentPadding()),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
@@ -211,7 +213,8 @@ fun TrackerFinderScreen(navController: NavController) {
             modifier = modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(16.dp)
+                .padding(bottom = bottomBarContentPadding()),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
@@ -301,7 +304,8 @@ fun HiddenCameraScreen(navController: NavController) {
             modifier = modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(16.dp)
+                .padding(bottom = bottomBarContentPadding()),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
@@ -434,7 +438,8 @@ fun NetworkSuiteScreen(navController: NavController) {
             modifier = modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(16.dp)
+                .padding(bottom = bottomBarContentPadding()),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             cards.forEach { card ->

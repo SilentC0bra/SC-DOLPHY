@@ -55,6 +55,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.droid.dolphy.R
+import com.droid.dolphy.bottomBarContentPadding
 import com.droid.dolphy.hub.HubGold
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -149,7 +150,8 @@ fun WifiSecurityScreen(navController: NavController) {
                 modifier = modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
+                    .padding(16.dp)
+                    .padding(bottom = bottomBarContentPadding()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Button(onClick = { refresh() }, enabled = !loading) {
@@ -274,7 +276,8 @@ fun WifiHeatmapScreen(navController: NavController) {
                 modifier = modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
+                    .padding(16.dp)
+                    .padding(bottom = bottomBarContentPadding()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(

@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.droid.dolphy.R
+import com.droid.dolphy.bottomBarContentPadding
 import com.droid.dolphy.hub.HubGold
 import kotlinx.coroutines.launch
 
@@ -85,7 +86,8 @@ fun PluginGeneratorScreen(navController: NavController) {
                 .fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .padding(bottom = bottomBarContentPadding()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(

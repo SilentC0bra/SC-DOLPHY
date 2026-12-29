@@ -1,6 +1,7 @@
 package com.droid.dolphy.ir
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.droid.dolphy.IrRepository
 import com.droid.dolphy.R
+import com.droid.dolphy.bottomBarContentPadding
 import com.droid.dolphy.UserIrRemoteStore
 import com.droid.dolphy.hub.HubGold
 import kotlinx.coroutines.Dispatchers
@@ -166,6 +168,7 @@ fun IrDatabaseScreen(navController: NavController) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
+                contentPadding = PaddingValues(bottom = bottomBarContentPadding()),
             ) {
                 items(results) { entry ->
                     Row(

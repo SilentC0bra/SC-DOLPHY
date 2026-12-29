@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import androidx.navigation.NavController
 import com.droid.dolphy.R
+import com.droid.dolphy.bottomBarContentPadding
 import com.droid.dolphy.UserIrRemote
 import com.droid.dolphy.UserIrRemoteStore
 import com.droid.dolphy.hub.HubGold
@@ -135,7 +136,8 @@ fun FlipperFilesScreen(navController: NavController) {
                 .fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(16.dp)
+                .padding(bottom = bottomBarContentPadding()),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(

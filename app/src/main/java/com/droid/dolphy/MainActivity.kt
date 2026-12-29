@@ -523,6 +523,7 @@ fun MainScaffold(
     }
 
     CompositionLocalProvider(
+        LocalBottomBarHeight provides bottomBarSpace,
         LocalLiquidGlassEnabled provides liquidGlassEnabled,
         LocalLiquidGlassButtons provides liquidGlassButtons,
         LocalLiquidGlassTopBars provides liquidGlassTopBars,
