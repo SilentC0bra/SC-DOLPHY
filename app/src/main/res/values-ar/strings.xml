@@ -1041,4 +1041,9 @@
     <string name="net_audit_five">كاين شبكة 5 GHz قوية في المدى؛ عادة أقل ازدحام.</string>
     <string name="net_audit_open_nearby">%1$s شبكة مفتوحة قريبة. تجنب الشبكات بلا باسوورد.</string>
     <string name="net_name_hidden">اسم الشبكة مخفي</string>
+    <string name="net_not_on_wifi">ماشي متصل بالواي فاي</string>
+    <string name="net_no_signal">الإشارة غير مقروءة</string>
+    <string name="net_heatmap_need_wifi">راك ماشي متصل بالواي فاي، ما كان ما يتقاس. اتصل بشبكة واي فاي الأول.</string>
+    <string name="net_heatmap_no_samples">ما وصلش قياس للإشارة. ابقى على الواي فاي وعاود اضغط على الخانة.</string>
+    <string name="net_inventory_need_wifi">راك ماشي متصل بالواي فاي، ما كانش شبكة تتفحص. اتصل بشبكة واي فاي الأول.</string>
 </resources>

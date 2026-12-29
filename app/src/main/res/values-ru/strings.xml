@@ -1584,4 +1584,9 @@
     <string name="net_audit_five">Рядом сильная сеть 5 ГГц.</string>
     <string name="net_audit_open_nearby">%1$s открытых сетей рядом.</string>
     <string name="net_name_hidden">Имя сети скрыто</string>
+    <string name="net_not_on_wifi">Нет подключения к Wi-Fi</string>
+    <string name="net_no_signal">сигнал недоступен</string>
+    <string name="net_heatmap_need_wifi">Вы не подключены к Wi-Fi, измерять нечего. Сначала подключитесь к сети Wi-Fi.</string>
+    <string name="net_heatmap_no_samples">Сигнал не получен. Останьтесь в Wi-Fi и нажмите ячейку снова.</string>
+    <string name="net_inventory_need_wifi">Вы не подключены к Wi-Fi, сканировать нечего. Сначала подключитесь к сети Wi-Fi.</string>
 </resources>

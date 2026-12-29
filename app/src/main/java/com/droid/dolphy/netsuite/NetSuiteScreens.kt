@@ -85,6 +85,13 @@ fun NetworkInventoryScreen(navController: NavController) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (!NetStatus.snapshot(context).onWifi) {
+                Text(
+                    text = stringResource(R.string.net_inventory_need_wifi),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { runScan() }, enabled = !scanning) {
                     if (scanning) {
@@ -302,6 +309,13 @@ fun HiddenCameraScreen(navController: NavController) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (!NetStatus.snapshot(context).onWifi) {
+                Text(
+                    text = stringResource(R.string.net_inventory_need_wifi),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
             Button(
                 onClick = {
                     scope.launch {
@@ -367,7 +381,7 @@ fun HiddenCameraScreen(navController: NavController) {
                     Row(Modifier.fillMaxWidth()) {
                         Text(network.ssid, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                         Text(
-                            "${network.rssi} dBm",
+                            "${network.rssi?.let { "$it dBm" } ?: "—"}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

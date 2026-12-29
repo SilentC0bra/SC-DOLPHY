@@ -180,7 +180,7 @@ fun WifiSecurityScreen(navController: NavController) {
                                 fontWeight = FontWeight.SemiBold,
                             )
                             Text(
-                                "${network.security.name}  ·  ${WifiSuite.bandLabel(network.frequencyMhz)} ch ${WifiSuite.channelOf(network.frequencyMhz)}  ·  ${network.rssi} dBm",
+                                "${network.security.name}  ·  ${WifiSuite.bandLabel(network.frequencyMhz)} ch ${WifiSuite.channelOf(network.frequencyMhz)}  ·  ${network.rssi?.let { "$it dBm" } ?: "—"}",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -235,9 +235,9 @@ fun WifiSecurityScreen(navController: NavController) {
                                 )
                             }
                             Text(
-                                "${network.rssi} dBm",
+                                "${network.rssi?.let { "$it dBm" } ?: "—"}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = if (network.rssi > -67) Color(0xFF3FB57A) else MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = if ((network.rssi ?: -127) > -67) Color(0xFF3FB57A) else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
@@ -267,7 +267,7 @@ fun WifiHeatmapScreen(navController: NavController) {
             var cells by remember { mutableStateOf<Map<Pair<Int, Int>, HeatCell>>(emptyMap()) }
             var sampling by remember { mutableStateOf<Pair<Int, Int>?>(null) }
             var sessions by remember { mutableStateOf(HeatmapStore.load(context)) }
-            val connected = remember { WifiSuite.connected(context) }
+            var notice by remember { mutableStateOf<String?>(null) }
             val formatter = remember { SimpleDateFormat("dd MMM HH:mm", Locale.getDefault()) }
 
             Column(
@@ -282,14 +282,34 @@ fun WifiHeatmapScreen(navController: NavController) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                val liveRssi = WifiSuite.currentRssi(context)
+                val snapshot = NetStatus.snapshot(context)
+                val liveRssi = snapshot.rssi ?: WifiSuite.currentRssi(context)
                 Text(
-                    text = (connected?.ssid?.ifBlank { stringResource(R.string.net_name_hidden) }
-                        ?: stringResource(R.string.net_no_network)) +
-                        (liveRssi?.let { "  ·  $it dBm" } ?: ""),
+                    text = if (snapshot.onWifi) {
+                        (snapshot.ssid?.takeIf { it.isNotBlank() }
+                            ?: stringResource(R.string.net_name_hidden)) +
+                            (liveRssi?.let { "  ·  $it dBm" }
+                                ?: "  ·  " + stringResource(R.string.net_no_signal))
+                    } else {
+                        stringResource(R.string.net_not_on_wifi)
+                    },
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
+                if (!snapshot.onWifi) {
+                    Text(
+                        text = stringResource(R.string.net_heatmap_need_wifi),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+                notice?.let { message ->
+                    Text(
+                        text = message,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
 
                 for (row in 0 until rows) {
                     Row(
@@ -306,18 +326,25 @@ fun WifiHeatmapScreen(navController: NavController) {
                                     .background(heatColor(cell?.rssi), RoundedCornerShape(12.dp))
                                     .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(12.dp))
                                     .clickable(enabled = sampling == null) {
-                                        sampling = row to col
-                                        scope.launch {
-                                            val samples = ArrayList<Int>(10)
-                                            repeat(10) {
-                                                WifiSuite.currentRssi(context)?.let { samples += it }
-                                                delay(500)
+                                        if (!NetStatus.snapshot(context).onWifi) {
+                                            notice = context.getString(R.string.net_heatmap_need_wifi)
+                                        } else {
+                                            notice = null
+                                            sampling = row to col
+                                            scope.launch {
+                                                val samples = ArrayList<Int>(10)
+                                                repeat(10) {
+                                                    WifiSuite.currentRssi(context)?.let { samples += it }
+                                                    delay(500)
+                                                }
+                                                if (samples.isNotEmpty()) {
+                                                    val average = samples.average().toInt()
+                                                    cells = cells + (row to col to HeatCell(row, col, average, samples.size))
+                                                } else {
+                                                    notice = context.getString(R.string.net_heatmap_no_samples)
+                                                }
+                                                sampling = null
                                             }
-                                            if (samples.isNotEmpty()) {
-                                                val average = samples.average().toInt()
-                                                cells = cells + (row to col to HeatCell(row, col, average, samples.size))
-                                            }
-                                            sampling = null
                                         }
                                     },
                                 contentAlignment = Alignment.Center,
@@ -347,7 +374,8 @@ fun WifiHeatmapScreen(navController: NavController) {
                             if (cells.isEmpty()) return@Button
                             val session = HeatSession(
                                 id = System.currentTimeMillis(),
-                                ssid = connected?.ssid ?: "-",
+                                ssid = NetStatus.snapshot(context).ssid?.takeIf { it.isNotBlank() }
+                                    ?: context.getString(R.string.net_name_hidden),
                                 createdAt = System.currentTimeMillis(),
                                 rows = rows,
                                 cols = cols,

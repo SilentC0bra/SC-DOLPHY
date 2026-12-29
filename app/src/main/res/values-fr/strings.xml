@@ -1041,4 +1041,9 @@
     <string name="net_audit_five">Un réseau 5 GHz puissant est à portée.</string>
     <string name="net_audit_open_nearby">%1$s réseaux ouverts à proximité.</string>
     <string name="net_name_hidden">Nom du réseau masqué</string>
+    <string name="net_not_on_wifi">Pas en Wi-Fi</string>
+    <string name="net_no_signal">signal illisible</string>
+    <string name="net_heatmap_need_wifi">Vous n\'êtes pas en Wi-Fi : il n\'y a rien à mesurer. Connectez-vous d\'abord à un réseau Wi-Fi.</string>
+    <string name="net_heatmap_no_samples">Aucune mesure de signal reçue. Restez en Wi-Fi et retouchez la case.</string>
+    <string name="net_inventory_need_wifi">Vous n\'êtes pas en Wi-Fi : aucun réseau à analyser. Connectez-vous d\'abord à un réseau Wi-Fi.</string>
 </resources>

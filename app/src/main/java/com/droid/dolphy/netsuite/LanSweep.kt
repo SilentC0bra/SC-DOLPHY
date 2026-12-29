@@ -64,6 +64,15 @@ object LanSweep {
     }
 
     fun gateway(context: Context): String? {
+        val connectivity = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+        val network = connectivity?.activeNetwork
+        val properties = runCatching {
+            network?.let { connectivity?.getLinkProperties(it) }
+        }.getOrNull()
+        val route = properties?.routes?.firstOrNull {
+            it.gateway is java.net.Inet4Address && !it.gateway.isAnyLocalAddress
+        }
+        (route?.gateway as? java.net.Inet4Address)?.hostAddress?.let { return it }
         @Suppress("DEPRECATION")
         val wifi = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
         @Suppress("DEPRECATION")

@@ -14,7 +14,7 @@ enum class WifiSecurity { OPEN, WEP, WPA, WPA2, WPA3, UNKNOWN }
 data class WifiNetwork(
     val ssid: String,
     val bssid: String,
-    val rssi: Int,
+    val rssi: Int?,
     val frequencyMhz: Int,
     val security: WifiSecurity,
     val wps: Boolean,
@@ -99,42 +99,29 @@ object WifiSuite {
     }
 
     /** True when the active network actually reaches the internet. */
-    fun isOnline(context: Context): Boolean {
-        val connectivity = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
-            ?: return false
-        val network = connectivity.activeNetwork ?: return false
-        val capabilities = connectivity.getNetworkCapabilities(network) ?: return false
-        return capabilities.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-            capabilities.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)
-    }
+    fun isOnline(context: Context): Boolean = NetStatus.isOnline(context)
 
-    fun currentRssi(context: Context): Int? = runCatching {
-        manager(context)?.connectionInfo?.rssi
-    }.getOrNull()
+    fun currentRssi(context: Context): Int? = NetStatus.rssi(context)
 
+    /**
+     * The Wi-Fi network the phone is joined to, or null when it is not on Wi-Fi.
+     * The decision comes from ConnectivityManager, so a redacted name or an
+     * unreadable WifiInfo can no longer be mistaken for "not connected".
+     */
     fun connected(context: Context): WifiNetwork? {
-        val wifi = manager(context) ?: return null
-        @Suppress("DEPRECATION")
-        val info = wifi.connectionInfo ?: return null
-        @Suppress("DEPRECATION")
-        val rawSsid = info.ssid?.trim('"')
-        // Android redacts the SSID unless location is granted and switched on, so a
-        // missing name must not be read as "not connected".
-        @Suppress("DEPRECATION")
-        val connected = info.networkId != -1 || (!rawSsid.isNullOrBlank() && rawSsid != "<unknown ssid>")
-        if (!connected) return null
-        val ssid = rawSsid?.takeIf { it.isNotBlank() && it != "<unknown ssid>" } ?: ""
+        val snapshot = NetStatus.snapshot(context)
+        if (!snapshot.onWifi) return null
         // WifiInfo no longer exposes the security string on current SDKs, so the
         // encryption type comes from the scan result for the same access point.
-        val bssid = info.bssid.orEmpty()
+        val bssid = snapshot.bssid.orEmpty()
         val match = runCatching {
-            wifi.scanResults.firstOrNull { it.BSSID.equals(bssid, ignoreCase = true) }
+            manager(context)?.scanResults?.firstOrNull { it.BSSID.equals(bssid, ignoreCase = true) }
         }.getOrNull()
         return WifiNetwork(
-            ssid = ssid,
+            ssid = snapshot.ssid.orEmpty(),
             bssid = bssid,
-            rssi = info.rssi,
-            frequencyMhz = info.frequency,
+            rssi = snapshot.rssi ?: match?.level,
+            frequencyMhz = snapshot.frequencyMhz ?: match?.frequency ?: 0,
             security = match?.let { classify(it.capabilities.orEmpty()) } ?: WifiSecurity.UNKNOWN,
             wps = false,
             channelWidthMhz = null,
@@ -165,17 +152,21 @@ object WifiSuite {
         if (connected.wps) {
             findings += AuditFinding(AuditKind.WPS, 2)
         }
-        if (connected.rssi <= -75) {
-            findings += AuditFinding(AuditKind.WEAK_SIGNAL, 1, connected.rssi.toString())
+        val level = connected.rssi
+        if (level != null && level <= -75) {
+            findings += AuditFinding(AuditKind.WEAK_SIGNAL, 1, level.toString())
         }
         val channel = channelOf(connected.frequencyMhz)
         val sameChannel = neighbours.filter {
-            it.bssid != connected.bssid && channelOf(it.frequencyMhz) == channel && it.rssi > -80
+            it.bssid != connected.bssid && channel != 0 && channelOf(it.frequencyMhz) == channel &&
+                (it.rssi ?: -127) > -80
         }
         if (sameChannel.size >= 3) {
             findings += AuditFinding(AuditKind.CROWDED, 1, sameChannel.size.toString() + "|" + channel.toString())
         }
-        if (connected.frequencyMhz in 2400..2500 && neighbours.any { it.frequencyMhz >= 4900 && it.rssi > -70 }) {
+        if (connected.frequencyMhz in 2400..2500 &&
+            neighbours.any { it.frequencyMhz >= 4900 && (it.rssi ?: -127) > -70 }
+        ) {
             findings += AuditFinding(AuditKind.FIVE_GHZ, 0)
         }
         val open = neighbours.count { it.security == WifiSecurity.OPEN }

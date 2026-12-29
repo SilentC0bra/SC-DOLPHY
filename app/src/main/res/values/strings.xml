@@ -1666,4 +1666,9 @@
     <string name="net_audit_five">A strong 5 GHz network is in range; it is usually less crowded.</string>
     <string name="net_audit_open_nearby">%1$s open network(s) nearby. Avoid joining networks without a password.</string>
     <string name="net_name_hidden">Network name hidden</string>
+    <string name="net_not_on_wifi">Not on Wi-Fi</string>
+    <string name="net_no_signal">signal not readable</string>
+    <string name="net_heatmap_need_wifi">You are not on Wi-Fi, so there is nothing to measure. Join a Wi-Fi network first.</string>
+    <string name="net_heatmap_no_samples">No signal reading came back. Stay on Wi-Fi and tap the cell again.</string>
+    <string name="net_inventory_need_wifi">You are not on Wi-Fi, so there is no network to scan. Join a Wi-Fi network first.</string>
 </resources>
