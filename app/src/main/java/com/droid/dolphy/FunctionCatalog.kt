@@ -83,20 +83,27 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
             FunctionDestination(Icons.Default.Chat, "Dolphy Chat", chatDesc, "other/dolphy_chat_global", OtherSections.BLUETOOTH),
             FunctionDestination(Icons.Default.Keyboard, hidTitle, hidDesc, "hid", OtherSections.BLUETOOTH),
         ) + plugins(OtherSections.BLUETOOTH)
-        sections += OtherSections.OTHER to listOf(
+        val otherBefore = listOf(
             FunctionDestination(Icons.Outlined.Nfc, nfcTitle, nfcDesc, "other/nfc_tools", OtherSections.OTHER),
             FunctionDestination(Icons.Default.QrCodeScanner, qrTitle, qrDesc, "other/qr_tools", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Memory, stringResource(R.string.hardware_report_title), stringResource(R.string.hardware_report_short), "other/hardware_report", OtherSections.OTHER),
             FunctionDestination(Icons.Filled.Wifi, stringResource(R.string.network_diagnostics_title), stringResource(R.string.network_diagnostics_desc), "other/network_diagnostic_hub", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Cast, tvCastTitle, tvCastDesc, "other/smarttv_cast", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Router, lanTitle, lanDesc, "other/lan_scanner", OtherSections.OTHER),
-            if (com.droid.dolphy.FeatureFlags.AI_PLUGIN_GENERATOR) {
-                FunctionDestination(Icons.Default.AutoAwesome, stringResource(R.string.ai_generator_card_title), stringResource(R.string.ai_generator_card_desc), "ai_plugin_generator", OtherSections.OTHER)
-            }
+        )
+        val otherAfter = listOf(
             FunctionDestination(Icons.Default.Wifi, stringResource(R.string.net_suite_title), stringResource(R.string.net_suite_desc), "net_suite", OtherSections.OTHER),
             FunctionDestination(Icons.Default.SwapVert, stringResource(R.string.flipper_card_title), stringResource(R.string.flipper_card_desc), "flipper_files", OtherSections.INFRARED),
             FunctionDestination(Icons.Default.CloudDownload, stringResource(R.string.irdb_card_title), stringResource(R.string.irdb_card_desc), "ir_database", OtherSections.INFRARED),
-        ) + plugins(OtherSections.OTHER)
+        )
+        val otherEntries = if (com.droid.dolphy.FeatureFlags.AI_PLUGIN_GENERATOR) {
+            otherBefore +
+                FunctionDestination(Icons.Default.AutoAwesome, stringResource(R.string.ai_generator_card_title), stringResource(R.string.ai_generator_card_desc), "ai_plugin_generator", OtherSections.OTHER) +
+                otherAfter
+        } else {
+            otherBefore + otherAfter
+        }
+        sections += OtherSections.OTHER to (otherEntries + plugins(OtherSections.OTHER))
 
         val pluginSection = plugins(OtherSections.PLUGINS)
         if (pluginSection.isNotEmpty()) sections += OtherSections.PLUGINS to pluginSection
