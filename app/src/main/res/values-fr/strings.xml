@@ -1012,4 +1012,19 @@
     <string name="flipper_import_failed">Certains fichiers ont échoué.</string>
     <string name="flipper_export_done">Exporté.</string>
     <string name="flipper_close">Fermer</string>
+    <string name="irdb_card_title">Base IR</string>
+    <string name="irdb_card_desc">Télécharger la dernière Flipper-IRDB.</string>
+    <string name="irdb_title">Base IR</string>
+    <string name="irdb_desc">Télécharge la Flipper-IRDB actuelle dans l\'application.</string>
+    <string name="irdb_update">Mettre à jour</string>
+    <string name="irdb_clear">Supprimer</string>
+    <string name="irdb_models">télécommandes</string>
+    <string name="irdb_search">Rechercher</string>
+    <string name="irdb_empty">Base non téléchargée.</string>
+    <string name="irdb_updated">Mise à jour, télécommandes :</string>
+    <string name="irdb_failed">Échec de la mise à jour.</string>
+    <string name="irdb_extracted">extraits</string>
+    <string name="irdb_import">Importer</string>
+    <string name="irdb_imported">Importé, boutons :</string>
+    <string name="irdb_import_failed">Lecture impossible.</string>
 </resources>

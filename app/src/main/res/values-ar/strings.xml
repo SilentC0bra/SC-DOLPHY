@@ -1012,4 +1012,19 @@
     <string name="flipper_import_failed">بعض الملفات ما قدرتش تتستورد.</string>
     <string name="flipper_export_done">تصدّر.</string>
     <string name="flipper_close">سدّ</string>
+    <string name="irdb_card_title">قاعدة الأشعة</string>
+    <string name="irdb_card_desc">نزّل آخر Flipper-IRDB واستورد أي ريموت.</string>
+    <string name="irdb_title">قاعدة الأشعة</string>
+    <string name="irdb_desc">ينزّل Flipper-IRDB الحالية من GitHub للتطبيق، ومن بعد تقدر تقلب فيها وتستورد أي ريموت لقائمتك. ماكانش محزوم في التطبيق وما يتنشرش والو.</string>
+    <string name="irdb_update">حدّث القاعدة</string>
+    <string name="irdb_clear">احذف</string>
+    <string name="irdb_models">ريموت</string>
+    <string name="irdb_search">قلب على الماركة ولا الموديل</string>
+    <string name="irdb_empty">القاعدة مازال ما تنزلتش.</string>
+    <string name="irdb_updated">تحدّثت، الريموتات:</string>
+    <string name="irdb_failed">فشل التحديث. شوف الاتصال وعاود.</string>
+    <string name="irdb_extracted">مستخرج</string>
+    <string name="irdb_import">استورد</string>
+    <string name="irdb_imported">تستورد، الأزرار:</string>
+    <string name="irdb_import_failed">ما قدرتش نقرا هذا الريموت.</string>
 </resources>

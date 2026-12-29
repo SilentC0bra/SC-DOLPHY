@@ -1637,4 +1637,19 @@
     <string name="flipper_import_failed">Some files could not be imported.</string>
     <string name="flipper_export_done">Exported.</string>
     <string name="flipper_close">Close</string>
+    <string name="irdb_card_title">IR database</string>
+    <string name="irdb_card_desc">Download the latest Flipper-IRDB and import any remote.</string>
+    <string name="irdb_title">IR database</string>
+    <string name="irdb_desc">Downloads the current Flipper-IRDB from GitHub into app storage, then you can search it and import any remote into your own list. Nothing is bundled in the app and nothing is uploaded.</string>
+    <string name="irdb_update">Update database</string>
+    <string name="irdb_clear">Remove</string>
+    <string name="irdb_models">remotes</string>
+    <string name="irdb_search">Search brand or model</string>
+    <string name="irdb_empty">The database is not downloaded yet.</string>
+    <string name="irdb_updated">Updated, remotes:</string>
+    <string name="irdb_failed">Update failed. Check the connection and try again.</string>
+    <string name="irdb_extracted">extracted</string>
+    <string name="irdb_import">Import</string>
+    <string name="irdb_imported">Imported, buttons:</string>
+    <string name="irdb_import_failed">Could not read that remote.</string>
 </resources>

@@ -93,6 +93,7 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
             FunctionDestination(Icons.Default.AutoAwesome, stringResource(R.string.ai_generator_card_title), stringResource(R.string.ai_generator_card_desc), "ai_plugin_generator", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Wifi, stringResource(R.string.net_suite_title), stringResource(R.string.net_suite_desc), "net_suite", OtherSections.OTHER),
             FunctionDestination(Icons.Default.SwapVert, stringResource(R.string.flipper_card_title), stringResource(R.string.flipper_card_desc), "flipper_files", OtherSections.INFRARED),
+            FunctionDestination(Icons.Default.CloudDownload, stringResource(R.string.irdb_card_title), stringResource(R.string.irdb_card_desc), "ir_database", OtherSections.INFRARED),
         ) + plugins(OtherSections.OTHER)
 
         val pluginSection = plugins(OtherSections.PLUGINS)

@@ -1555,4 +1555,19 @@
     <string name="flipper_import_failed">Некоторые файлы не импортированы.</string>
     <string name="flipper_export_done">Экспортировано.</string>
     <string name="flipper_close">Закрыть</string>
+    <string name="irdb_card_title">База ИК</string>
+    <string name="irdb_card_desc">Скачать свежую Flipper-IRDB.</string>
+    <string name="irdb_title">База ИК</string>
+    <string name="irdb_desc">Скачивает актуальную Flipper-IRDB в память приложения.</string>
+    <string name="irdb_update">Обновить базу</string>
+    <string name="irdb_clear">Удалить</string>
+    <string name="irdb_models">пультов</string>
+    <string name="irdb_search">Поиск</string>
+    <string name="irdb_empty">База не скачана.</string>
+    <string name="irdb_updated">Обновлено, пультов:</string>
+    <string name="irdb_failed">Ошибка обновления.</string>
+    <string name="irdb_extracted">извлечено</string>
+    <string name="irdb_import">Импорт</string>
+    <string name="irdb_imported">Импортировано, кнопок:</string>
+    <string name="irdb_import_failed">Не удалось прочитать пульт.</string>
 </resources>
