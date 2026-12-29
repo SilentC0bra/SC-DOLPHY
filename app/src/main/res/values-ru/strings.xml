@@ -1471,4 +1471,7 @@
     <string name="uidemu_shizuku_not_running">Shizuku не запущен. Запустите Shizuku и попробуйте снова.</string>
     <string name="uidemu_shizuku_denied">Разрешение Shizuku отклонено. Разрешите это приложение в Shizuku и попробуйте снова.</string>
     <string name="support_development">Поддержать разработку</string>
+    <string name="hub_readiness_title">Готовность устройства</string>
+    <string name="hub_readiness_count">Готово %1$d из %2$d</string>
+    <string name="hub_readiness_details">Подробнее</string>
 </resources>

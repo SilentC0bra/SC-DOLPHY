@@ -928,4 +928,7 @@
     <string name="zero_loader">قائمة المحمّل</string>
     <string name="zero_main_apps">التطبيقات الرئيسية</string>
     <string name="zero_settings">الإعدادات</string>
+    <string name="hub_readiness_title">جاهزية الجهاز</string>
+    <string name="hub_readiness_count">%1$d/%2$d جاهز</string>
+    <string name="hub_readiness_details">التفاصيل</string>
 </resources>

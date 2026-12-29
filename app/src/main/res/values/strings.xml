@@ -1553,4 +1553,7 @@
     <string name="developer_title">Developer</string>
     <string name="developer_github">github.com/SilentC0bra</string>
     <string name="developer_instagram">Instagram</string>
+    <string name="hub_readiness_title">Device readiness</string>
+    <string name="hub_readiness_count">%1$d/%2$d ready</string>
+    <string name="hub_readiness_details">Details</string>
 </resources>
