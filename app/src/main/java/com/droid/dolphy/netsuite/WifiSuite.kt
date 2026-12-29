@@ -82,7 +82,9 @@ object WifiSuite {
                 rssi = result.level,
                 frequencyMhz = result.frequency,
                 security = classify(result.capabilities.orEmpty()),
-                wps = runCatching { result.wpsAvailable }.getOrDefault(false),
+                wps = runCatching {
+                    result.javaClass.getField("wpsAvailable").getBoolean(result)
+                }.getOrDefault(false),
                 channelWidthMhz = runCatching {
                     val field = result.javaClass.getField("channelWidth")
                     field.getInt(result).takeIf { it > 0 }
@@ -97,12 +99,18 @@ object WifiSuite {
         val info = wifi.connectionInfo ?: return null
         @Suppress("DEPRECATION")
         val ssid = info.ssid?.trim('"')?.takeIf { it.isNotBlank() && it != "<unknown ssid>" } ?: return null
+        // WifiInfo no longer exposes the security string on current SDKs, so the
+        // encryption type comes from the scan result for the same access point.
+        val bssid = info.bssid.orEmpty()
+        val match = runCatching {
+            wifi.scanResults.firstOrNull { it.BSSID.equals(bssid, ignoreCase = true) }
+        }.getOrNull()
         return WifiNetwork(
             ssid = ssid,
-            bssid = info.bssid.orEmpty(),
+            bssid = bssid,
             rssi = info.rssi,
             frequencyMhz = info.frequency,
-            security = classify(info.capabilities.orEmpty()),
+            security = match?.let { classify(it.capabilities.orEmpty()) } ?: WifiSecurity.UNKNOWN,
             wps = false,
             channelWidthMhz = null,
         )
