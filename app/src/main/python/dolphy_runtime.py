@@ -18,13 +18,18 @@ _GENERATED_MODULES = (
 )
 
 _GENERATED_BUILTINS = (
-    "abs", "all", "any", "bool", "dict", "divmod", "enumerate", "filter", "float",
-    "format", "frozenset", "int", "isinstance", "issubclass", "iter", "len", "list",
-    "map", "max", "min", "next", "object", "pow", "print", "range", "repr",
-    "reversed", "round", "set", "slice", "sorted", "str", "sum", "tuple", "zip",
-    "Exception", "ArithmeticError", "AttributeError", "IndexError", "KeyError",
-    "NameError", "NotImplementedError", "RuntimeError", "StopIteration", "TypeError",
-    "ValueError", "ZeroDivisionError", "True", "False", "None", "__build_class__",
+    "abs", "all", "any", "ascii", "bin", "bool", "bytearray", "bytes", "callable",
+    "chr", "classmethod", "complex", "dict", "divmod", "enumerate", "filter",
+    "float", "format", "frozenset", "hash", "hex", "id", "int", "isinstance",
+    "issubclass", "iter", "len", "list", "map", "max", "memoryview", "min", "next",
+    "object", "oct", "ord", "pow", "print", "property", "range", "repr", "reversed",
+    "round", "set", "slice", "sorted", "staticmethod", "str", "sum", "super",
+    "tuple", "zip",
+    "Exception", "ArithmeticError", "AssertionError", "AttributeError", "ImportError",
+    "IndexError", "KeyError", "NameError", "NotImplementedError", "OSError",
+    "OverflowError", "RuntimeError", "StopIteration", "TypeError", "UnicodeDecodeError",
+    "UnicodeEncodeError", "ValueError", "ZeroDivisionError",
+    "True", "False", "None", "NotImplemented", "__build_class__",
 )
 
 
