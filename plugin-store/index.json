@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "name": "SC Dolphy plugins",
+  "maintainer": "SilentC0bra",
+  "updated_at": "2026-12-29",
+  "plugins": [
+    {
+      "id": 1,
+      "key": "integration_hooks",
+      "name": "Integration Hooks",
+      "version": "1.0.0",
+      "author": "Dolphy",
+      "description": {
+        "en": "Screen and action hook example: injects a button into IR screens and counts transmissions",
+        "ru": "Пример хуков экранов и действий: кнопка внутри экранов ИК и счётчик передач"
+      },
+      "file": "plugins/integration_hooks.dolphyplugin",
+      "permissions": [],
+      "size": 1894,
+      "sha256": "1dee80df59dc7af46dfdd213dba975a71f63536eaf0a0641b66f4b6427c7e516",
+      "updated_at": "2026-12-29"
+    },
+    {
+      "id": 2,
+      "key": "radio_lab",
+      "name": "Radio Lab",
+      "version": "1.0.0",
+      "author": "Dolphy",
+      "description": {
+        "en": "Bluetooth and Wi-Fi diagnostics",
+        "ru": "Диагностика Bluetooth и Wi-Fi"
+      },
+      "file": "plugins/radio_lab.dolphyplugin",
+      "permissions": [],
+      "size": 2436,
+      "sha256": "6b3dac0fc3ed2c91f31185dc774996e9281e32ee9428c2a34ccd590d508d29ae",
+      "updated_at": "2026-12-29"
+    },
+    {
+      "id": 3,
+      "key": "wifi_scanner_md3e",
+      "name": "Wi-Fi Scanner MD3E",
+      "version": "1.0.0",
+      "author": "Dolphy",
+      "description": {
+        "en": "Material 3 Expressive Wi-Fi scanner with connection, radio, security and channel details",
+        "ru": "Сканер Wi-Fi в стиле Material 3 Expressive: подключение, сети, безопасность, каналы и уровень сигнала"
+      },
+      "file": "plugins/wifi_scanner_md3e.dolphyplugin",
+      "permissions": [
+        "wifi"
+      ],
+      "size": 7800,
+      "sha256": "554b18ef90bd134f328c422f3372d9f20e6c0341e3788509c1904c9e38a52af4",
+      "updated_at": "2026-12-29"
+    }
+  ]
+}

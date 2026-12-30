@@ -37,6 +37,7 @@ fun AccentColorScreen(viewModel: SpamViewModel, onNavigateBack: () -> Unit) {
     val accentColor = MaterialTheme.colorScheme.primary
     val selectedAccentColor by viewModel.accentColor.collectAsState()
     val isAdaptive by viewModel.isAdaptiveColor.collectAsState()
+    val amoledBlack by viewModel.amoledBlack.collectAsState()
     val context = LocalContext.current
 
     var showRgbDialog by remember { mutableStateOf(false) }
@@ -57,6 +58,24 @@ fun AccentColorScreen(viewModel: SpamViewModel, onNavigateBack: () -> Unit) {
         listOf(Theme("Adaptive", MaterialTheme.colorScheme.primary, listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.tertiary), true)) + baseThemes
     } else {
         baseThemes
+    }
+
+    // SC AMOLED preset row
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = "AMOLED black",
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.weight(1f)
+        )
+        Switch(
+            checked = amoledBlack,
+            onCheckedChange = { viewModel.setAmoledBlack(it) }
+        )
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

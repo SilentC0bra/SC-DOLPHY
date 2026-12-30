@@ -21,6 +21,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -51,6 +52,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.navigation.NavController
+import com.droid.dolphy.hub.DeviceReadinessCard
+import com.droid.dolphy.hub.HubGold
 import com.droid.dolphy.plugin.PluginRegistry
 import kotlin.math.hypot
 
@@ -266,6 +269,12 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                             )
                         }
 
+                        item(key = "hub_readiness") {
+                            DeviceReadinessCard(
+                                onOpenDetails = { navController.navigate("other/hardware_report") },
+                            )
+                        }
+
                         if (pinnedCards.isNotEmpty()) {
                             val chunkedPinned = pinnedCards.chunked(2)
                             items(chunkedPinned.size, key = { "pinned_row_$it" }) { rowIndex ->
@@ -434,9 +443,9 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                                             Row(verticalAlignment = Alignment.CenterVertically) {
                                                 if (isPinned) {
                                                     Icon(
-                                                        imageVector = Icons.Default.PushPin,
+                                                        imageVector = Icons.Default.Star,
                                                         contentDescription = "Pinned",
-                                                        tint = accent,
+                                                        tint = HubGold,
                                                         modifier = Modifier.size(16.dp).padding(end = 4.dp)
                                                     )
                                                 }
@@ -507,6 +516,11 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                                                     }
                                                 }
                                             ),
+                                        onLongClick = {
+                                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            vibrate(context)
+                                            menuExpandedKey = itemKey
+                                        },
                                         onClick = { onCardClicked(item) }
                                     )
 
@@ -523,7 +537,7 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                                             },
                                             leadingIcon = {
                                                 Icon(
-                                                    imageVector = Icons.Default.PushPin,
+                                                    imageVector = Icons.Default.Star,
                                                     contentDescription = null
                                                 )
                                             },
@@ -613,6 +627,15 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                                     .height(155.dp)
                                     .padding(vertical = 2.dp)
                                     .clip(RoundedCornerShape(20.dp))
+                            )
+                        }
+
+                        item(
+                            key = "hub_readiness",
+                            span = { GridItemSpan(maxLineSpan) }
+                        ) {
+                            DeviceReadinessCard(
+                                onOpenDetails = { navController.navigate("other/hardware_report") },
                             )
                         }
 
@@ -763,6 +786,49 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(top = 24.dp, bottom = 120.dp),
                 ) {
+                    item(
+                        key = "hub_readiness_grid",
+                        span = { GridItemSpan(maxLineSpan) }
+                    ) {
+                        DeviceReadinessCard(
+                            onOpenDetails = { navController.navigate("other/hardware_report") },
+                        )
+                    }
+
+                    if (pinnedCards.isNotEmpty()) {
+                        items(
+                            count = pinnedCards.size,
+                            key = { "pinned_${pinnedCards[it].route}" }
+                        ) { idx ->
+                            val item = pinnedCards[idx]
+                            val cardKey = "pinned_${item.route}"
+                            RenderTileCard(
+                                item = item,
+                                tileSize = functionsTileSize,
+                                accent = accent,
+                                isPinned = true,
+                                isMenuExpanded = menuExpandedKey == cardKey,
+                                onMenuDismiss = { menuExpandedKey = null },
+                                onCardClick = { onCardClicked(item) },
+                                onCardLongPress = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    vibrate(context)
+                                    menuExpandedKey = cardKey
+                                },
+                                onPinToggle = {
+                                    vibrate(context)
+                                    spamViewModel.unpinCard(item.route)
+                                    menuExpandedKey = null
+                                },
+                                onInfoClick = {
+                                    vibrate(context)
+                                    infoDialogDestination = item
+                                    menuExpandedKey = null
+                                }
+                            )
+                        }
+                    }
+
                     currentSections.forEach { (section, destinations) ->
                         item(
                             key = "header_$section",
@@ -980,9 +1046,9 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             if (isPinned) {
                                                 Icon(
-                                                    imageVector = Icons.Default.PushPin,
+                                                    imageVector = Icons.Default.Star,
                                                     contentDescription = "Pinned",
-                                                    tint = accent,
+                                                    tint = HubGold,
                                                     modifier = Modifier.size(16.dp).padding(end = 4.dp)
                                                 )
                                             }
@@ -1058,6 +1124,11 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                                                 Modifier.border(2.dp, accent, RoundedCornerShape(16.dp))
                                             } else Modifier
                                         ),
+                                    onLongClick = {
+                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        vibrate(context)
+                                        menuExpandedKey = itemKey
+                                    },
                                     onClick = {
                                         onCardClicked(item)
                                     },
@@ -1080,9 +1151,9 @@ fun OtherScreen(navController: NavController, spamViewModel: SpamViewModel) {
                                         },
                                         leadingIcon = {
                                             Icon(
-                                                imageVector = Icons.Default.PushPin,
+                                                imageVector = Icons.Default.Star,
                                                 contentDescription = null,
-                                                tint = accent
+                                                tint = HubGold
                                             )
                                         },
                                         onClick = {
@@ -1314,15 +1385,16 @@ private fun RenderTileCard(
                         if (isPinned) {
                             Surface(
                                 shape = CircleShape,
-                                color = accent.copy(alpha = 0.15f),
-                                modifier = Modifier.size(24.dp)
+                                color = HubGold.copy(alpha = 0.22f),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, HubGold.copy(alpha = 0.85f)),
+                                modifier = Modifier.size(30.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
-                                        imageVector = Icons.Default.PushPin,
+                                        imageVector = Icons.Default.Star,
                                         contentDescription = "Pinned",
-                                        tint = accent,
-                                        modifier = Modifier.size(13.dp)
+                                        tint = HubGold,
+                                        modifier = Modifier.size(18.dp)
                                     )
                                 }
                             }
@@ -1400,9 +1472,9 @@ private fun RenderTileCard(
                     },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Default.PushPin,
+                            imageVector = Icons.Default.Star,
                             contentDescription = null,
-                            tint = accent
+                            tint = HubGold
                         )
                     },
                     onClick = onPinToggle
@@ -1467,9 +1539,9 @@ private fun OtherFunctionListRow(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (isPinned) {
                         Icon(
-                            imageVector = Icons.Default.PushPin,
+                            imageVector = Icons.Default.Star,
                             contentDescription = "Pinned",
-                            tint = accent,
+                            tint = HubGold,
                             modifier = Modifier.size(16.dp).padding(end = 4.dp),
                         )
                     }
@@ -1531,6 +1603,7 @@ private fun OtherFunctionListRow(
                     }
                 ),
             onClick = onClick,
+            onLongClick = { onLongPressMenu(itemKey) },
         )
 
         DropdownMenu(
@@ -1549,7 +1622,7 @@ private fun OtherFunctionListRow(
                     )
                 },
                 leadingIcon = {
-                    Icon(imageVector = Icons.Default.PushPin, contentDescription = null, tint = accent)
+                    Icon(imageVector = Icons.Default.Star, contentDescription = null, tint = HubGold)
                 },
                 onClick = { onTogglePin(isPinned) },
             )

@@ -119,6 +119,12 @@ class PluginAndroidApis(
         }
     }
 
+    /** Alias kept for plugins written against the older plugin API. */
+    fun copyToClipboard(text: String): Boolean = clipboardSet(text)
+
+    /** Alias kept for plugins written against the older plugin API. */
+    fun getClipboard(): String = clipboardGet()
+
     fun clipboardSet(text: String): Boolean = try {
         val cm = appCtx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         cm.setPrimaryClip(ClipData.newPlainText("dolphy", text))

@@ -92,16 +92,30 @@ object PluginStoreRepository {
     private const val MAX_INDEX_BYTES = 4 * 1024 * 1024
     private const val MAX_PLUGIN_BYTES = 48 * 1024 * 1024
 
-    private val DEFAULT_SOURCE = StoreSource(
-        id = "official",
-        label = "Dolphy Plugins",
-        indexUrl = "https://raw.githubusercontent.com/unvoiddd/Dolphy-app-Plugins/HEAD/index.json",
+    // SC Dolphy runs its own catalog so the store does not depend on a third-party
+    // repository: index.json plus the plugin files live in the app's own repo.
+    private val SC_SOURCE = StoreSource(
+        id = "sc",
+        label = "SC Dolphy plugins",
+        indexUrl = "https://raw.githubusercontent.com/SilentC0bra/SC-DOLPHY/main/plugin-store/index.json",
         builtIn = true,
     )
 
+    // The community catalog stays available as an optional source, not the default.
+    private val COMMUNITY_SOURCE = StoreSource(
+        id = "community",
+        label = "Dolphy community catalog",
+        indexUrl = "https://raw.githubusercontent.com/krishna3163/Dolphy-app-Plugins/main/index.json",
+        builtIn = true,
+    )
+
+    private val BUILT_IN_SOURCES = listOf(SC_SOURCE, COMMUNITY_SOURCE)
+
+    private val DEFAULT_SOURCE = SC_SOURCE
+
     private lateinit var appContext: Context
 
-    private val _sources = MutableStateFlow(listOf(DEFAULT_SOURCE))
+    private val _sources = MutableStateFlow(BUILT_IN_SOURCES)
     val sources: StateFlow<List<StoreSource>> = _sources.asStateFlow()
 
     private val _activeSourceId = MutableStateFlow(DEFAULT_SOURCE.id)
@@ -404,14 +418,15 @@ object PluginStoreRepository {
     private fun loadSources() {
         val prefs = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val stored = prefs.getString(KEY_SOURCES, null)
-        val list = linkedMapOf(DEFAULT_SOURCE.id to DEFAULT_SOURCE)
+        val list = linkedMapOf<String, StoreSource>()
+        BUILT_IN_SOURCES.forEach { list[it.id] = it }
         if (!stored.isNullOrBlank()) {
             runCatching {
                 val arr = JSONArray(stored)
                 for (i in 0 until arr.length()) {
                     val o = arr.optJSONObject(i) ?: continue
                     val id = o.optString("id")
-                    if (id.isBlank() || id == DEFAULT_SOURCE.id) continue
+                    if (id.isBlank() || BUILT_IN_SOURCES.any { it.id == id }) continue
                     list[id] = StoreSource(
                         id = id,
                         label = o.optString("label").ifBlank { appContext.getString(R.string.store_source) },

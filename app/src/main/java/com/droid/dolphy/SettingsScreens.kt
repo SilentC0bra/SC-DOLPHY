@@ -22,7 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import com.droid.dolphy.backup.BackupManager
 import androidx.compose.ui.platform.LocalContext
+import com.droid.dolphy.update.UpdateChecker
+import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -145,6 +150,223 @@ private fun SettingsScreenContent(spamViewModel: SpamViewModel, dolphyViewModel:
 
 
             item {
+                val devContext = LocalContext.current
+                Column(verticalArrangement = Arrangement.spacedBy(M3SegmentedListItemSpacing)) {
+                    M3SegmentedListSectionHeader(title = stringResource(R.string.developer_title).uppercase())
+                    MaterialCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        accentColor = accentColor,
+                        shape = RoundedCornerShape(28.dp),
+                        contentPadding = 0.dp
+                    ) {
+                        Column {
+                            SettingsItem(onClick = {
+                                runCatching {
+                                    devContext.startActivity(
+                                        android.content.Intent(
+                                            android.content.Intent.ACTION_VIEW,
+                                            android.net.Uri.parse("https://github.com/SilentC0bra")
+                                        )
+                                    )
+                                }
+                            }) {
+                                Icon(Icons.Default.Code, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                                Spacer(Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text("SilentCobra", style = MaterialTheme.typography.bodyLarge)
+                                    Text(
+                                        stringResource(R.string.developer_github),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Icon(
+                                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            MaterialDivider()
+                            SettingsItem(onClick = {
+                                runCatching {
+                                    devContext.startActivity(
+                                        android.content.Intent(
+                                            android.content.Intent.ACTION_VIEW,
+                                            android.net.Uri.parse("https://www.instagram.com/silentc0bra")
+                                        )
+                                    )
+                                }
+                            }) {
+                                Icon(Icons.Default.CameraAlt, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                                Spacer(Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(stringResource(R.string.developer_instagram), style = MaterialTheme.typography.bodyLarge)
+                                    Text(
+                                        "@silentc0bra",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Icon(
+                                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            item {
+                val scope = rememberCoroutineScope()
+                val backupContext = LocalContext.current
+                var busy by remember { mutableStateOf(false) }
+                var restorePending by remember { mutableStateOf<android.net.Uri?>(null) }
+
+                val createDoc = rememberLauncherForActivityResult(
+                    ActivityResultContracts.CreateDocument("application/json")
+                ) { uri ->
+                    if (uri != null) {
+                        busy = true
+                        scope.launch {
+                            val result = BackupManager.export(backupContext, uri)
+                            busy = false
+                            android.widget.Toast.makeText(backupContext, result.message, android.widget.Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+                val openDoc = rememberLauncherForActivityResult(
+                    ActivityResultContracts.OpenDocument()
+                ) { uri -> if (uri != null) restorePending = uri }
+
+                MaterialCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    accentColor = accentColor,
+                    shape = RoundedCornerShape(28.dp),
+                    contentPadding = 0.dp
+                ) {
+                    Column {
+                        SettingsItem(onClick = {
+                            if (!busy) createDoc.launch("sc-dolphy-backup.json")
+                        }) {
+                            Icon(Icons.Default.Save, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(stringResource(R.string.backup_export), style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    stringResource(R.string.backup_export_summary),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            if (busy) CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                        }
+                        MaterialDivider()
+                        SettingsItem(onClick = {
+                            if (!busy) openDoc.launch(arrayOf("application/json", "text/plain", "*/*"))
+                        }) {
+                            Icon(Icons.Default.Restore, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(stringResource(R.string.backup_restore), style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    stringResource(R.string.backup_restore_summary),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+
+                restorePending?.let { uri ->
+                    AlertDialog(
+                        onDismissRequest = { restorePending = null },
+                        title = { Text(stringResource(R.string.backup_restore)) },
+                        text = { Text(stringResource(R.string.backup_restore_confirm)) },
+                        confirmButton = {
+                            TextButton(onClick = {
+                                restorePending = null
+                                busy = true
+                                scope.launch {
+                                    val result = BackupManager.restore(backupContext, uri)
+                                    busy = false
+                                    android.widget.Toast.makeText(backupContext, result.message, android.widget.Toast.LENGTH_LONG).show()
+                                }
+                            }) { Text(stringResource(R.string.backup_restore_do)) }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { restorePending = null }) { Text(stringResource(R.string.btn_cancel)) }
+                        }
+                    )
+                }
+            }
+
+            item {
+                val scope = rememberCoroutineScope()
+                var checking by remember { mutableStateOf(false) }
+                var status by remember { mutableStateOf<String?>(null) }
+                var available by remember { mutableStateOf<com.droid.dolphy.update.UpdateInfo?>(null) }
+
+                MaterialCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    accentColor = accentColor,
+                    shape = RoundedCornerShape(28.dp),
+                    contentPadding = 0.dp
+                ) {
+                    SettingsItem(onClick = {
+                        if (!checking) {
+                            checking = true
+                            status = null
+                            scope.launch {
+                                val info = UpdateChecker.latest()
+                                checking = false
+                                when {
+                                    info == null -> status = context.getString(R.string.update_check_failed)
+                                    UpdateChecker.isNewer(info.latestTag, appVersion) -> available = info
+                                    else -> status = context.getString(R.string.update_up_to_date, appVersion)
+                                }
+                            }
+                        }
+                    }) {
+                        Icon(Icons.Default.Refresh, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                        Spacer(Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.settings_updates), style = MaterialTheme.typography.bodyLarge)
+                            status?.let {
+                                Text(
+                                    it,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        if (checking) {
+                            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                        }
+                    }
+                }
+
+                available?.let { info ->
+                    AlertDialog(
+                        onDismissRequest = { available = null },
+                        title = { Text(stringResource(R.string.update_available_title, info.latestTag)) },
+                        text = { Text(stringResource(R.string.update_available_body, appVersion)) },
+                        confirmButton = {
+                            TextButton(onClick = {
+                                UpdateChecker.openRelease(context, info.htmlUrl)
+                                available = null
+                            }) { Text(stringResource(R.string.update_open)) }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { available = null }) { Text(stringResource(R.string.btn_cancel)) }
+                        }
+                    )
+                }
+            }
+
+            item {
                 Column(verticalArrangement = Arrangement.spacedBy(M3SegmentedListItemSpacing)) {
                     M3SegmentedListSectionHeader(title = stringResource(R.string.settings_general).uppercase())
 
@@ -152,8 +374,11 @@ private fun SettingsScreenContent(spamViewModel: SpamViewModel, dolphyViewModel:
                     val performanceModeEnabled by spamViewModel.performanceModeEnabled.collectAsState()
                     val autoRadioEnabled by spamViewModel.autoRadioEnabled.collectAsState()
                     val languageOptions = listOf(
-                        stringResource(R.string.language_russian) to "ru",
+                        "System" to "system",
+                        "العربية" to "ar",
+                        "Français" to "fr",
                         "English" to "en",
+                        stringResource(R.string.language_russian) to "ru",
                     )
                     val selectedLangIdx = languageOptions.indexOfFirst { it.second == appLanguage }.coerceAtLeast(0)
 
@@ -1250,88 +1475,6 @@ private fun SettingsScreenContent(spamViewModel: SpamViewModel, dolphyViewModel:
 
             item {
                 NavigationCustomizationSections(spamViewModel)
-            }
-
-
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(M3SegmentedListItemSpacing)) {
-                    M3SegmentedListSectionHeader(title = "ABOUT")
-                    if (isColorUi) {
-                        ColorUiCardGroup(modifier = Modifier.fillMaxWidth()) {
-                            item(key = "about_tg") {
-                                ColorUiArrowPreference(
-                                    title = "Dolphy dev",
-                                    startAction = {
-                                        Icon(Icons.AutoMirrored.Filled.Send, null, tint = accentColor, modifier = Modifier.size(22.dp))
-                                    },
-                                    onClick = { uriHandler.openUri("https://t.me/Dolphy_app_official") },
-                                )
-                            }
-                            item(key = "about_gh") {
-                                ColorUiArrowPreference(
-                                    title = "Github",
-                                    startAction = {
-                                        Icon(Icons.Default.Circle, null, tint = accentColor, modifier = Modifier.size(22.dp))
-                                    },
-                                    onClick = { uriHandler.openUri("https://github.com/unvoiddd/Dolphy-App") },
-                                )
-                            }
-                            item(key = "about_support") {
-                                ColorUiArrowPreference(
-                                    title = stringResource(R.string.support_development),
-                                    startAction = {
-                                        Icon(Icons.Default.Payment, null, tint = accentColor, modifier = Modifier.size(22.dp))
-                                    },
-                                    onClick = { uriHandler.openUri("https://yoomoney.ru/fundraise/1GT6KC59M2D.260402") },
-                                )
-                            }
-                        }
-                    } else {
-                        MaterialCard(
-                            modifier = Modifier.fillMaxWidth(),
-                            accentColor = accentColor,
-                            shape = RoundedCornerShape(28.dp),
-                            contentPadding = 0.dp
-                        ) {
-                            Column {
-                                SettingsItem(onClick = { uriHandler.openUri("https://t.me/Dolphy_app_official") }) {
-                                    Icon(Icons.AutoMirrored.Filled.Send, null, tint = accentColor, modifier = Modifier.size(24.dp))
-                                    Spacer(Modifier.width(12.dp))
-                                    Text("Dolphy dev", style = MaterialTheme.typography.bodyLarge)
-                                    Spacer(Modifier.weight(1f))
-                                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                                MaterialDivider()
-                                SettingsItem(onClick = { uriHandler.openUri("https://github.com/unvoiddd/Dolphy-App") }) {
-                                    Icon(Icons.Default.Circle, null, tint = accentColor, modifier = Modifier.size(24.dp))
-                                    Spacer(Modifier.width(12.dp))
-                                    Text("Github", style = MaterialTheme.typography.bodyLarge)
-                                    Spacer(Modifier.weight(1f))
-                                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                                MaterialDivider()
-                                SettingsItem(onClick = { uriHandler.openUri("https://yoomoney.ru/fundraise/1GT6KC59M2D.260402") }) {
-                                    Icon(Icons.Default.Payment, null, tint = accentColor, modifier = Modifier.size(24.dp))
-                                    Spacer(Modifier.width(12.dp))
-                                    Text(stringResource(R.string.support_development), style = MaterialTheme.typography.bodyLarge)
-                                    Spacer(Modifier.weight(1f))
-                                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            item {
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "Dolphy ($appVersion)\nLicensed under GNU GPL",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center
-                )
             }
 
 

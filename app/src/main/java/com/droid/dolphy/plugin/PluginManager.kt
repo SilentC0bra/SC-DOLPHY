@@ -82,6 +82,17 @@ object PluginManager {
         }
     }
 
+    /**
+     * A build without the AI generator must not run plugins the generator made.
+     *
+     * The files stay on disk (an update never deletes them), but they are not
+     * loaded, so no session starts, no card is registered, no screen can be
+     * opened and no hook, service or action they contributed can fire. Turning
+     * the flag back on in a later build brings them back exactly as they were.
+     */
+    private fun generatedPluginBlocked(pluginId: String): Boolean =
+        GeneratedPluginPolicy.isBlocked(pluginId)
+
     fun getSession(pluginId: String): PluginSession? = sessions[pluginId]
 
     fun getPluginSetting(pluginId: String, key: String, fallbackJson: String): String {
@@ -158,6 +169,9 @@ object PluginManager {
     fun sharePlugin(context: Context, pluginId: String): Result<Unit> {
         return runCatching {
             val entry = loaded[pluginId] ?: error("Plugin not found")
+            if (entry.manifest.id.startsWith("gen_")) {
+                error("Generated plugins stay on the device that made them and cannot be shared.")
+            }
             val shareDir = File(appContext.cacheDir, "shared_plugins").apply { mkdirs() }
             val file = File(shareDir, "${entry.manifest.id}.dolphyplugin")
             file.writeText(entry.sourceCode, Charsets.UTF_8)
@@ -338,6 +352,19 @@ object PluginManager {
                 .ifBlank { "plugin_${System.currentTimeMillis() % 100000}" }
             val runtime = if (sourceFile.extension.equals("dolphyplugin", true) || looksLikePython(raw)) "python" else "javascript"
             val manifest = parseManifest(runtime, raw, fallbackId, sourceFile.nameWithoutExtension)
+            // A generated plugin keeps its promise only if the same check runs on
+            // the way in, whichever path the file arrives through.
+            if (manifest.id.startsWith("gen_")) {
+                val report = com.droid.dolphy.ai.PluginGenerator.validate(raw)
+                if (!report.ok) {
+                    return Result.failure(
+                        IllegalArgumentException(
+                            "Generated plugin failed validation: " +
+                                report.errors.firstOrNull().orEmpty(),
+                        ),
+                    )
+                }
+            }
             installSource(manifest, raw, runtime)
         } catch (t: Throwable) {
             Log.e(TAG, "installFromFile", t)
@@ -346,6 +373,11 @@ object PluginManager {
     }
 
     private fun installSource(manifest: PluginManifest, raw: String, runtime: String): Result<PluginManifest> {
+        if (generatedPluginBlocked(manifest.id)) {
+            return Result.failure(
+                IllegalStateException("This build does not run generated plugins."),
+            )
+        }
 
         if (permanentlyDeleted.remove(manifest.id)) {
             saveDeletedIds()
@@ -458,6 +490,10 @@ object PluginManager {
     }
 
     fun setEnabled(pluginId: String, enabled: Boolean) {
+        if (enabled && generatedPluginBlocked(pluginId)) {
+            Log.w(TAG, "Generated plugin $pluginId cannot be enabled in this build")
+            return
+        }
         val entry = loaded[pluginId] ?: return
         if (enabled && _safeMode.value) return
         if (enabled) {
@@ -595,6 +631,11 @@ object PluginManager {
         for (item in ordered) {
             try {
                 val (src, raw, manifest, enabled, runtime, pinned) = item
+                if (generatedPluginBlocked(manifest.id)) {
+                    // kept on disk, never started: no session, no card, no route
+                    Log.i(TAG, "Generated plugin ${manifest.id} not started in this build")
+                    continue
+                }
                 if (enabled) {
                     val missingDependencies = manifest.dependencies.filterNot { sessions.containsKey(it) }
                     if (missingDependencies.isNotEmpty()) {

@@ -131,6 +131,14 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
     val animatedBackgroundEnabled: StateFlow<Boolean> = _animatedBackgroundEnabled
     private val _dynamicBackgroundEnabled = MutableStateFlow(prefs.getBoolean("dynamic_background_enabled", false))
     val dynamicBackgroundEnabled: StateFlow<Boolean> = _dynamicBackgroundEnabled
+    private val _amoledBlack = MutableStateFlow(prefs.getBoolean("amoled_black", false))
+    val amoledBlack: StateFlow<Boolean> = _amoledBlack
+
+    fun setAmoledBlack(enabled: Boolean) {
+        prefs.edit { putBoolean("amoled_black", enabled) }
+        _amoledBlack.value = enabled
+    }
+
     private val _snowEnabled = MutableStateFlow(prefs.getBoolean("snow_enabled", true))
     val snowEnabled: StateFlow<Boolean> = _snowEnabled
     private val _snowIntensity = MutableStateFlow(prefs.getFloat("snow_intensity", 0.55f).coerceIn(0f, 1f))
@@ -139,7 +147,7 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
     val autoRadioEnabled: StateFlow<Boolean> = _autoRadioEnabled
     private val _expressiveEnabled = MutableStateFlow(prefs.getBoolean("md3_expressive", false))
     val expressiveEnabled: StateFlow<Boolean> = _expressiveEnabled
-    private val _appLanguage = MutableStateFlow(prefs.getString("app_language", "ru") ?: "ru")
+    private val _appLanguage = MutableStateFlow(prefs.getString("app_language", "system") ?: "system")
     val appLanguage: StateFlow<String> = _appLanguage
     private val _cyclicDolphinAnimationEnabled = MutableStateFlow(prefs.getBoolean("cyclic_dolphin_animation_enabled", false))
     val cyclicDolphinAnimationEnabled: StateFlow<Boolean> = _cyclicDolphinAnimationEnabled
@@ -391,7 +399,8 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
     }
 
     fun setAppLanguage(language: String) {
-        val normalized = if (language == "en") "en" else "ru"
+        val tag = language.trim().lowercase().substringBefore('-')
+        val normalized = if (tag in setOf("ar", "fr", "en", "ru")) tag else "system"
         prefs.edit { putString("app_language", normalized) }
         _appLanguage.value = normalized
     }

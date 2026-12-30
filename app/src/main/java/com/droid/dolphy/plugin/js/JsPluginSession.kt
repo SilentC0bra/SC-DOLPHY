@@ -2093,6 +2093,8 @@ class JsPluginSession(
         })
 
         ScriptableObject.putProperty(api, "device", module(cx, sc) { put ->
+            put("toggleStorm") { device.irToggleStorm() }
+            put("toggleJammer") { device.irToggleJammer() }
             put("info") { androidApis.deviceInfoExtendedJson() }
             put("infoBasic") { device.deviceInfoJson() }
             put("battery") { androidApis.batteryJson() }
@@ -2169,6 +2171,21 @@ class JsPluginSession(
             c.newArray(s, PluginLibraryRegistry.list(PluginLibraryRegistry.Kind.DESIGN).toTypedArray())
         }
 
+
+        // Compatibility shim: the disruption modules were removed from SC Dolphy.
+        // Plugins written for upstream Dolphy keep loading; these calls report "unavailable"
+        // instead of throwing, so a plugin that guards on the result degrades gracefully.
+        ScriptableObject.putProperty(api, "bleSpam", module(cx, sc) { put ->
+            put("start") { _ -> false }
+            put("stop") { _ -> true }
+            put("toggle") { _ -> false }
+            put("stopAll") { _ -> null }
+            put("isActive") { _ -> false }
+            put("setDelay") { _ -> null }
+            put("getDelay") { 0 }
+            put("sections") { "[]" }
+            put("available") { false }
+        })
 
         ScriptableObject.putProperty(api, "pluginId", manifest.id)
         ScriptableObject.putProperty(api, "pluginName", manifest.name)
@@ -2346,6 +2363,8 @@ class JsPluginSession(
         })
 
         ScriptableObject.putProperty(root, "toggle", ns { o ->
+            putFn(o, "irStorm") { callApi("ir", "toggleStorm", it) }
+            putFn(o, "irJammer") { callApi("ir", "toggleJammer", it) }
             putFn(o, "bleSpam") { callApi("bleSpam", "toggle", it) }
         })
 

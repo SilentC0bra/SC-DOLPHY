@@ -41,6 +41,7 @@ fun DolphyTheme(
     animatedBackgroundEnabled: Boolean = false,
     dynamicBackgroundEnabled: Boolean = false,
     snowEnabled: Boolean = true,
+    amoledBlack: Boolean = false,
     expressiveEnabled: Boolean = false,
     colorUiEnabled: Boolean = false,
     content: @Composable () -> Unit
@@ -51,9 +52,22 @@ fun DolphyTheme(
         if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     } else null
 
-    val resolvedScheme = adaptiveBaseScheme ?: remember(accentColor, darkTheme) {
+    val baseScheme = adaptiveBaseScheme ?: remember(accentColor, darkTheme) {
         googleExpressiveColorScheme(accentColor, darkTheme)
     }
+    // SC AMOLED: pure black background and surfaces, accent untouched.
+    val resolvedScheme = if (darkTheme && amoledBlack) {
+        baseScheme.copy(
+            background = Color(0xFF000000),
+            surface = Color(0xFF000000),
+            surfaceVariant = Color(0xFF0B0B0B),
+            surfaceContainerLowest = Color(0xFF000000),
+            surfaceContainerLow = Color(0xFF050505),
+            surfaceContainer = Color(0xFF0A0A0A),
+            surfaceContainerHigh = Color(0xFF101010),
+            surfaceContainerHighest = Color(0xFF151515),
+        )
+    } else baseScheme
 
     val couiColors = if (colorUiEnabled) {
         remember(resolvedScheme, darkTheme) {

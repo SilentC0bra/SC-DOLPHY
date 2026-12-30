@@ -84,6 +84,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
@@ -101,15 +102,13 @@ import androidx.navigation.NavController
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
-import com.droid.dolphy.bluetooth.audio.AudioScannerScreen
-import com.droid.dolphy.bluetooth.audio.BtAudioStressRunScreen
-import com.droid.dolphy.bluetooth.audio.BtAudioStressScanScreen
 import com.droid.dolphy.network.CameraNetworkResultsScreen
 import com.droid.dolphy.network.CameraNetworkScanScreen
 import com.droid.dolphy.network.LanScannerScreen
 import com.droid.dolphy.network.LanToolsScreen
 import com.droid.dolphy.network.MyCamScreen
-import com.droid.dolphy.network.NetworkDiagnosticHubScreen
+import com.droid.dolphy.network.NetworkDiagnosticsScreen
+import com.droid.dolphy.hardware.HardwareReportScreen
 import com.droid.dolphy.nfc.NfcViewModel
 import com.droid.dolphy.nfc.NfcViewModelFactory
 import com.droid.dolphy.nfc.ui.*
@@ -160,6 +159,10 @@ fun applyInAppLocale(context: Context) {
 }
 
 class MainActivity : FragmentActivity() {
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
     companion object {
         const val EXTRA_NAV_ROUTE = "com.droid.dolphy.extra.NAV_ROUTE"
     }
@@ -237,6 +240,7 @@ class MainActivity : FragmentActivity() {
             val performanceModeEnabled by spamViewModel.performanceModeEnabled.collectAsState()
             val designStyle by spamViewModel.designStyle.collectAsState()
             val snowEnabled by spamViewModel.snowEnabled.collectAsState()
+            val amoledBlack by spamViewModel.amoledBlack.collectAsState()
 
             DolphyTheme(
                 darkTheme = isDarkTheme,
@@ -248,6 +252,7 @@ class MainActivity : FragmentActivity() {
                 animatedBackgroundEnabled = animatedBackgroundEnabled && !performanceModeEnabled,
                 dynamicBackgroundEnabled = dynamicBackgroundEnabled && !performanceModeEnabled,
                 snowEnabled = snowEnabled,
+                amoledBlack = amoledBlack,
                 expressiveEnabled = expressiveEnabled && !performanceModeEnabled,
                 colorUiEnabled = designStyle == 1,
             ) {
@@ -348,12 +353,10 @@ fun MainScreen(
             PluginSystemWarningDialog(onConfirm = { spamViewModel.completeWelcomeDialog() })
         } else {
             WelcomeDialog(
+                version = currentVersion,
                 onDismiss = { spamViewModel.completeWelcomeDialog() },
-                onSubscribe = {
-                    runCatching { uriHandler.openUri("https://t.me/Dolphy_app_official") }
-                },
-                onSupport = {
-                    runCatching { uriHandler.openUri("https://yoomoney.ru/fundraise/1GT6KC59M2D.260402") }
+                onGithub = {
+                    runCatching { uriHandler.openUri("https://github.com/SilentC0bra/SC-DOLPHY") }
                 }
             )
         }
@@ -520,6 +523,7 @@ fun MainScaffold(
     }
 
     CompositionLocalProvider(
+        LocalBottomBarHeight provides bottomBarSpace,
         LocalLiquidGlassEnabled provides liquidGlassEnabled,
         LocalLiquidGlassButtons provides liquidGlassButtons,
         LocalLiquidGlassTopBars provides liquidGlassTopBars,
@@ -620,22 +624,25 @@ fun MainScaffold(
                 "other"
             ) { OtherScreen(screenNavController, spamViewModel) }
 
-            composable("bluetooth_whisperpair") {
-                com.droid.dolphy.bluetooth.whisperpair.WhisperPairBluetoothScreen(
-                    navController = screenNavController
-                )
-            }
-            composable("other/bluetooth_whisperpair") {
-                com.droid.dolphy.bluetooth.whisperpair.WhisperPairBluetoothScreen(
-                    navController = screenNavController
-                )
-            }
             composable("customize_animations") {
                 CustomizeAnimationsScreen(onBack = { screenNavController.popBackStack() })
             }
 
-            composable("network_diagnostic_hub") { NetworkDiagnosticHubScreen(screenNavController) }
-            composable("other/network_diagnostic_hub") { NetworkDiagnosticHubScreen(screenNavController) }
+            composable("network_diagnostic_hub") { NetworkDiagnosticsScreen(screenNavController) }
+            composable("other/network_diagnostic_hub") { NetworkDiagnosticsScreen(screenNavController) }
+            composable("hardware_report") { HardwareReportScreen(screenNavController) }
+            composable("other/hardware_report") { HardwareReportScreen(screenNavController) }
+            if (com.droid.dolphy.FeatureFlags.AI_PLUGIN_GENERATOR) {
+                composable("ai_plugin_generator") { com.droid.dolphy.ai.PluginGeneratorScreen(screenNavController) }
+            }
+            composable("net_suite") { com.droid.dolphy.netsuite.NetworkSuiteScreen(screenNavController) }
+            composable("net_wifi_audit") { com.droid.dolphy.netsuite.WifiSecurityScreen(screenNavController) }
+            composable("net_heatmap") { com.droid.dolphy.netsuite.WifiHeatmapScreen(screenNavController) }
+            composable("net_inventory") { com.droid.dolphy.netsuite.NetworkInventoryScreen(screenNavController) }
+            composable("net_trackers") { com.droid.dolphy.netsuite.TrackerFinderScreen(screenNavController) }
+            composable("net_cameras") { com.droid.dolphy.netsuite.HiddenCameraScreen(screenNavController) }
+            composable("flipper_files") { com.droid.dolphy.flipper.FlipperFilesScreen(screenNavController) }
+            composable("ir_database") { com.droid.dolphy.ir.IrDatabaseScreen(screenNavController) }
             composable("lan_scanner") { LanToolsScreen(screenNavController) }
             composable("other/lan_scanner") { LanToolsScreen(screenNavController) }
             composable("lan_scanner_run") { LanScannerScreen(screenNavController) }
@@ -812,8 +819,6 @@ fun MainScaffold(
                 val qrId = backStackEntry.arguments?.getString("qrId") ?: ""
                 QrDetailScreen(qrId, screenNavController)
             }
-            composable("audio_scanner") { AudioScannerScreen(screenNavController) }
-            composable("other/audio_scanner") { AudioScannerScreen(screenNavController) }
             composable("other/scooter_hack") {
                 com.droid.dolphy.scooter.ScooterHackScreen(screenNavController)
             }
@@ -824,38 +829,6 @@ fun MainScaffold(
             composable("other/nrf_scanner") {
                 val context = LocalContext.current
                 com.droid.dolphy.nrf.NrfScannerScreen(context, screenNavController)
-            }
-            composable("bt_audio_stress_scan") { BtAudioStressScanScreen(screenNavController) }
-            composable("other/bt_audio_stress_scan") { BtAudioStressScanScreen(screenNavController) }
-            composable(
-                "bt_audio_stress_run/{name}/{address}/{rssi}",
-                arguments = listOf(
-                    navArgument("name") { type = NavType.StringType },
-                    navArgument("address") { type = NavType.StringType },
-                    navArgument("rssi") { type = NavType.IntType }
-                )
-            ) { backStackEntry ->
-                BtAudioStressRunScreen(
-                    navController = screenNavController,
-                    deviceName = backStackEntry.arguments?.getString("name") ?: "",
-                    deviceAddress = backStackEntry.arguments?.getString("address") ?: "",
-                    initialRssi = backStackEntry.arguments?.getInt("rssi") ?: 0
-                )
-            }
-            composable(
-                "other/bt_audio_stress_run/{name}/{address}/{rssi}",
-                arguments = listOf(
-                    navArgument("name") { type = NavType.StringType },
-                    navArgument("address") { type = NavType.StringType },
-                    navArgument("rssi") { type = NavType.IntType }
-                )
-            ) { backStackEntry ->
-                BtAudioStressRunScreen(
-                    navController = screenNavController,
-                    deviceName = backStackEntry.arguments?.getString("name") ?: "",
-                    deviceAddress = backStackEntry.arguments?.getString("address") ?: "",
-                    initialRssi = backStackEntry.arguments?.getInt("rssi") ?: 0
-                )
             }
 
             composable(
@@ -1361,11 +1334,9 @@ private val OTHER_ROUTE_PREFIXES = setOf(
     "nfc_uid_emulator",
     "nfc_result/",
     "nfc_trolls",
-    "audio_scanner",
     "bt_audio_stress_scan",
     "bt_audio_stress_run",
     "network_diagnostic_hub",
-    "bluetooth_whisperpair",
     "qr_tools",
     "qr_audio_spoofer",
     "ir_tv_home",
@@ -1843,30 +1814,37 @@ fun LevelUpAnimation(modifier: Modifier = Modifier) {
 
 @Composable
 fun WelcomeDialog(
+    version: String,
     onDismiss: () -> Unit,
-    onSubscribe: () -> Unit,
-    onSupport: () -> Unit
+    onGithub: () -> Unit
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(
-                stringResource(R.string.welcome_dialog_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold
-            )
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    "SC Dolphy",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    "v$version",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         },
         text = {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                LevelUpAnimation(modifier = Modifier.size(128.dp, 64.dp))
-                Spacer(Modifier.height(16.dp))
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(R.string.welcome_dialog_text),
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Start
+                    stringResource(R.string.sc_welcome_body),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    stringResource(R.string.sc_welcome_credit),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp, lineHeight = 13.sp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
                 )
             }
         },
@@ -1876,20 +1854,11 @@ fun WelcomeDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 AccentButton(
-                    onClick = onSubscribe,
+                    onClick = onGithub,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text(stringResource(R.string.welcome_dialog_btn_tg))
-                }
-                AccentButton(
-                    onClick = onSupport,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Icon(Icons.Default.AttachMoney, null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.welcome_dialog_btn_support))
+                    Text(stringResource(R.string.sc_welcome_github))
                 }
                 AccentButton(
                     onClick = onDismiss,
@@ -1897,7 +1866,7 @@ fun WelcomeDialog(
                     shape = RoundedCornerShape(12.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
                 ) {
-                    Text(stringResource(R.string.welcome_dialog_btn_ok))
+                    Text(stringResource(R.string.sc_welcome_start))
                 }
             }
         },
