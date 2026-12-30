@@ -95,6 +95,11 @@ fun PluginGeneratorScreen(navController: NavController) {
                 style = MaterialTheme.typography.bodySmall,
                 color = HubGold,
             )
+            Text(
+                text = stringResourceSafe(R.string.ai_generator_disclaimer),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
 
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),

@@ -108,11 +108,13 @@ English, pick a provider and generate.
   until you read the code and the validation report and tap **Approve and install**.
 - **Local only:** a generated plugin runs on the device that generated it. It cannot be published to the
   store and cannot be shared off the device; both paths are blocked in code.
-- **What it refuses:** imports outside `json, math, time, threading, random, re, datetime, string,
-  collections`; `os`, `subprocess`, `socket`, `shutil`, `ctypes`, `urllib`, `requests`; `eval`, `exec`,
-  `compile`, `getattr`, `open()`; dynamic imports, DEX loading, root/shell/shizuku bridges, screen hooks,
-  radio transmission and BLE advertising. Permissions are limited to at most one of `wifi`, `bluetooth`,
-  `infrared`, `files`.
+- **A small runtime, not a word list:** a generated plugin runs with a reduced Python builtin set and can
+  import only `json, math, time, random, re, datetime, string, collections, itertools, functools`. It is
+  handed a limited API object that can draw its own screen, keep settings and show a toast, and nothing
+  else: there is no shell, root, Shizuku, Java reflection, file or HTTP method on it. `os`, `subprocess`,
+  `socket`, `eval`, `exec`, `compile`, `getattr` and `open()` are refused by the validator and absent at
+  runtime. A generated plugin asks for no device permission at all.
+- **Disclaimer:** the developer is not responsible for any illegal use of generated plugins.
 
 ## Flipper files and the IR database
 
@@ -269,10 +271,12 @@ Integration Hooks (بدون صلاحيات حساسة). كل عنصر في ال�
   الفحص وتضغط **موافق وثبّت**.
 - **محلي فقط:** الإضافة المولدة تخدم في الجهاز اللي ولّدها. ما تتنشرش في المتجر وما تتشاركش خارج الجهاز؛
   الطريقين مسدودين في الكود.
-- **شنو يرفض:** استيراد خارج `json, math, time, threading, random, re, datetime, string, collections`؛
-  `os`، `subprocess`، `socket`، `shutil`، `ctypes`، `urllib`، `requests`؛ `eval`، `exec`، `compile`،
-  `getattr`، `open()`؛ الاستيراد الديناميكي، تحميل DEX، جسور الروت/الشل/Shizuku، وصلات الشاشات، الإرسال
-  الراديوي، وإعلانات BLE. الصلاحيات محدودة بوحدة على الأكثر من `wifi`، `bluetooth`، `infrared`، `files`.
+- **بيئة صغيرة، ماشي قائمة كلمات ممنوعة:** الإضافة المولدة تخدم بمجموعة builtins مخفّضة في Python،
+  وما تقدر تستورد غير `json, math, time, random, re, datetime, string, collections, itertools, functools`.
+  وتعطى كائن API محدود يرسم شاشتها ويحفظ إعداداتها ويطلّع toast، وما عندو شيل ولا روت ولا Shizuku ولا
+  انعكاس Java ولا ملفات ولا HTTP. `os`، `subprocess`، `socket`، `eval`، `exec`، `compile`، `getattr` و
+  `open()` مرفوضين في الفحص وغائبين في وقت التشغيل. الإضافة المولدة ما تطلبش حتى صلاحية جهاز.
+- **إخلاء المسؤولية:** المطوّر غير مسؤول عن أي استخدام غير قانوني للإضافات المولّدة.
 
 ## ملفات Flipper وقاعدة الأشعة
 

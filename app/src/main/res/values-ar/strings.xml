@@ -935,6 +935,7 @@
     <string name="ai_generator_card_desc">وصف أداة بالعربية وهو يكتبلك الإضافة. تخدم في جهازك برك.</string>
     <string name="ai_generator_title">مولد الإضافات</string>
     <string name="ai_generator_local_only">الإضافة المولدة تخدم في جهازك برك، ما تتنشرش في المتجر وما تتشاركش.</string>
+    <string name="ai_generator_disclaimer">المطوّر غير مسؤول عن أي استخدام غير قانوني للإضافات المولّدة.</string>
     <string name="ai_generator_provider">المزود</string>
     <string name="ai_generator_model">الموديل</string>
     <string name="ai_generator_key">المفتاح</string>

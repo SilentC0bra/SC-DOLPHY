@@ -1560,6 +1560,7 @@
     <string name="ai_generator_card_desc">Describe a tool in Arabic; it writes the plugin. Runs on your device only.</string>
     <string name="ai_generator_title">AI plugin generator</string>
     <string name="ai_generator_local_only">Generated plugins run only on this device and cannot be published to the store or shared.</string>
+    <string name="ai_generator_disclaimer">The developer is not responsible for any illegal use of generated plugins.</string>
     <string name="ai_generator_provider">Provider</string>
     <string name="ai_generator_model">Model</string>
     <string name="ai_generator_key">API key</string>

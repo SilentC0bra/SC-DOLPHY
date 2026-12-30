@@ -935,6 +935,7 @@
     <string name="ai_generator_card_desc">Décrivez un outil, l\'IA écrit l\'extension. Sur votre appareil uniquement.</string>
     <string name="ai_generator_title">Générateur d\'extensions</string>
     <string name="ai_generator_local_only">Les extensions générées restent sur cet appareil, sans publication ni partage.</string>
+    <string name="ai_generator_disclaimer">Le développeur n\'est pas responsable de tout usage illégal des plugins générés.</string>
     <string name="ai_generator_provider">Fournisseur</string>
     <string name="ai_generator_model">Modèle</string>
     <string name="ai_generator_key">Clé API</string>

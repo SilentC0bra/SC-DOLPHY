@@ -1478,6 +1478,7 @@
     <string name="ai_generator_card_desc">Опишите инструмент — плагин пишется для вашего устройства.</string>
     <string name="ai_generator_title">ИИ-генератор</string>
     <string name="ai_generator_local_only">Созданные плагины работают только на этом устройстве.</string>
+    <string name="ai_generator_disclaimer">Разработчик не несёт ответственности за любое незаконное использование сгенерированных плагинов.</string>
     <string name="ai_generator_provider">Провайдер</string>
     <string name="ai_generator_model">Модель</string>
     <string name="ai_generator_key">Ключ API</string>
