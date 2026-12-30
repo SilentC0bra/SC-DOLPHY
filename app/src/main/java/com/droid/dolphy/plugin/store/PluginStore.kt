@@ -97,7 +97,7 @@ object PluginStoreRepository {
     private val SC_SOURCE = StoreSource(
         id = "sc",
         label = "SC Dolphy plugins",
-        indexUrl = "https://raw.githubusercontent.com/SilentC0bra/SC-DOLPHY/stage1/plugin-store/index.json",
+        indexUrl = "https://raw.githubusercontent.com/SilentC0bra/SC-DOLPHY/main/plugin-store/index.json",
         builtIn = true,
     )
 
