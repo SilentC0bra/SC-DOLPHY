@@ -1,0 +1,189 @@
+__id__ = "module_checker"
+__name__ = "Module Checker"
+__version__ = "1.0.0"
+__author__ = "Topzi"
+__description__ = "Shows which hardware modules and features are available on this phone"
+__icon__ = "rounded:fact_check"
+__library__ = False
+__design_library__ = False
+__dependencies__ = []
+__permissions__ = []
+
+import json
+
+OMNISHIZUKU_PERMISSION = "com.krishna.omnishizuku.permission.API_V23"
+
+
+class ModuleChecker(BasePlugin):
+
+    def on_plugin_load(self):
+        self.add_module(
+            title="Module Checker",
+            description="Check available device modules",
+            icon="fact_check",
+            screen="main",
+            section="PLUGINS"
+        )
+
+    # ---------- helpers ----------
+
+    def _safe(self, fn, default=False):
+        """Calls fn() and returns default if anything goes wrong
+        (method missing in this Dolphy build, raised an exception, etc.)."""
+        try:
+            result = fn()
+            if result is None:
+                return default
+            return result
+        except Exception:
+            return default
+
+    def _has_service(self, service_id):
+        """Best-effort check: there is no public API to list active
+        provide_service(...) registrations from other plugins, so this uses
+        java_exports() as an indirect signal — provider libraries often export
+        an object with a matching name. If a future Dolphy version adds
+        api.listServices() or similar, replace this with a direct call."""
+        try:
+            exports = self.java_exports()
+            if exports and service_id.split(".")[0] in str(exports):
+                return True
+        except Exception:
+            pass
+        return False
+
+    def _row(self, title, available, extra=""):
+        """Builds one section row: when available == False,
+        shows 'Module unavailable' at the top left."""
+        children = []
+        if not available:
+            children.append(
+                self.ui.text("Module unavailable", "labelSmall", color="error")
+            )
+        children.append(self.ui.text(title, "titleMedium"))
+        if extra:
+            children.append(self.ui.text(extra, "bodySmall", color="muted"))
+        return self.ui.card(
+            self.ui.column(children, spacing=4),
+            padding=12
+        )
+
+    # ---------- capability checks ----------
+
+    def check_nfc(self):
+        device = self.api.getDevice()
+        available = self._safe(lambda: json.loads(device.nfcCapabilitiesJson()).get("available"))
+        if available is None:
+            available = self._safe(lambda: self.api.getAndroid().hasFeature("android.hardware.nfc"))
+        return available
+
+    def check_ble(self):
+        android = self.api.getAndroid()
+        scanner = self._safe(lambda: android.btLeScannerAvailable())
+        adv = self._safe(lambda: android.btLeAdvertiserAvailable())
+        return bool(scanner or adv)
+
+    def check_bt_classic(self):
+        android = self.api.getAndroid()
+        return self._safe(lambda: android.btIsEnabled() is not None) and self._safe(
+            lambda: self.api.getAndroid().hasFeature("android.hardware.bluetooth")
+        )
+
+    def check_wifi(self):
+        android = self.api.getAndroid()
+        return self._safe(lambda: android.wifiIsEnabled() is not None) or self._safe(
+            lambda: android.hasFeature("android.hardware.wifi")
+        )
+
+    def check_wifi_p2p(self):
+        android = self.api.getAndroid()
+        return self._safe(lambda: android.wifiIsP2pSupported())
+
+    def check_ir(self):
+        android = self.api.getAndroid()
+        has_emitter = self._safe(lambda: android.irHasEmitter())
+        # if there is no built-in IR blaster, check whether a plugin
+        # provides one via provide_service("infrared.transmitter", ...)
+        if not has_emitter:
+            has_emitter = self._has_service("infrared.transmitter")
+        return bool(has_emitter)
+
+    def check_usb(self):
+        android = self.api.getAndroid()
+        devices_json = self._safe(lambda: android.usbDevicesJson(), default=None)
+        if devices_json is None:
+            return False
+        return True  # method exists and returned — USB host API is available
+
+    def check_camera(self):
+        android = self.api.getAndroid()
+        return self._safe(lambda: android.hasCamera())
+
+    def check_location(self):
+        android = self.api.getAndroid()
+        return self._safe(lambda: android.locationIsEnabled() is not None)
+
+    def check_sensors(self):
+        android = self.api.getAndroid()
+        sensors_json = self._safe(lambda: android.sensorsListJson(), default=None)
+        if not sensors_json:
+            return False
+        try:
+            data = json.loads(sensors_json)
+            return bool(data)
+        except Exception:
+            return False
+
+    def check_root(self):
+        device = self.api.getDevice()
+        return self._safe(lambda: device.rootAvailable())
+
+    def check_shizuku(self):
+        device = self.api.getDevice()
+        if self._safe(lambda: device.shizukuAvailable()):
+            return True
+        android = self.api.getAndroid()
+        return self._safe(lambda: bool(android.hasPermission(OMNISHIZUKU_PERMISSION)))
+
+    def check_nsd(self):
+        # check network service discovery indirectly via Wi-Fi availability
+        return self.check_wifi()
+
+    # ---------- screen ----------
+
+    def screen_main(self, ui, api, state):
+        sections = [
+            ("NFC", self.check_nfc, "Tag read/write and emulation"),
+            ("Bluetooth LE", self.check_ble, "BLE scanning and advertising"),
+            ("Bluetooth Classic", self.check_bt_classic, "Classic BT, RFCOMM"),
+            ("Wi-Fi", self.check_wifi, "Network scanning and connection"),
+            ("Wi-Fi Direct (P2P)", self.check_wifi_p2p, "Direct device-to-device connection"),
+            ("Infrared (IR)", self.check_ir, "IR signal transmission (built-in or plugin)"),
+            ("USB", self.check_usb, "Host mode, external devices"),
+            ("Camera", self.check_camera, "Photo/video capture"),
+            ("Location", self.check_location, "GPS/network location"),
+            ("Sensors", self.check_sensors, "Accelerometer, gyroscope, etc."),
+            ("Root", self.check_root, "Root access (Magisk, etc.)"),
+            ("Shizuku / OmniShizuku", self.check_shizuku, "Privileged access via Shizuku or OmniShizuku"),
+        ]
+
+        rows = []
+        for title, check_fn, extra in sections:
+            available = self._safe(check_fn, default=False)
+            rows.append(self._row(title, available, extra))
+
+        return ui.scaffold(
+            title="Module Checker",
+            content=ui.lazy_column(
+                [
+                    ui.text(
+                        "Hardware and system capability status for this phone",
+                        "bodyMedium",
+                        color="muted"
+                    ),
+                    ui.spacer(height=8),
+                ] + rows,
+                padding=16,
+                spacing=10
+            )
+        )

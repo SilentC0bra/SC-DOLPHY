@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "SC Dolphy plugins",
   "maintainer": "SilentC0bra",
-  "updated_at": "2026-12-29",
+  "updated_at": "2027-01-01",
   "plugins": [
     {
       "id": 1,
@@ -53,6 +53,664 @@
       "size": 7800,
       "sha256": "554b18ef90bd134f328c422f3372d9f20e6c0341e3788509c1904c9e38a52af4",
       "updated_at": "2026-12-29"
+    },
+    {
+      "id": 4,
+      "key": "anti_device_detector",
+      "name": "Anti Device Detector",
+      "version": "1.1.0",
+      "author": "(Dolphy User) L1tWin",
+      "description": {
+        "en": "About the plugin:\nDevice Visibility Reduction Mode:\nA feature designed to reduce the ability to detect the device. When activated, Bluetooth, Wi-Fi, NFC, and location services are disabled, making the device less visible to other devices and services that use these connections to detect it.",
+        "ru": "О плагине:\nРежим снижения заметности устройства:\nФункция, предназначенная для уменьшения возможности обнаружения устройства. При активации, Bluetooth, Wi-Fi, NFC и геолокация, устройство становится менее заметным для других устройств и сервисов, которые используют эти соединения для его обнаружения."
+      },
+      "file": "plugins/anti_device_detector.dolphyplugin",
+      "permissions": [
+        "wifi",
+        "bluetooth",
+        "shizuku"
+      ],
+      "size": 5157,
+      "sha256": "13bebb1a35cca73f0d9ae6c9b0cf539e9a096653670a9743797cda455677ef98",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 5,
+      "key": "asciitext",
+      "name": "ASCII Text Generator",
+      "version": "1.2.0",
+      "author": "@Maratichka",
+      "description": {
+        "en": "ASCII Text Generator – Create a wide variety of ASCII text in a split second! The most popular and iconic ASCII fonts are already built into the plugin. Enjoy!",
+        "ru": "ASCII Text Generator - Позволяет вам в долю секунды делать самые разные ASCII текста! Самые популярные и самые легендарные ASCII шрифты уже вшиты в плагин. Наслаждайтесь!"
+      },
+      "file": "plugins/asciitext.dolphyplugin",
+      "permissions": [],
+      "size": 7741534,
+      "sha256": "5b7a3123e5392ffa074817924036e42518190cae8446c52a0a30dfb65ba09766",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 6,
+      "key": "gps_spoofer_shizuku_v2",
+      "name": "Battery Level Changer + GPS Spoofer",
+      "version": "3.2.0",
+      "author": "Artpart_13",
+      "description": {
+        "en": "Changes GPS location and battery level (visual) using Shizuku (does not work on Google Maps).",
+        "ru": "Меняет местоположение GPS и уровень батареи(визуал) при помощи Shizuku (на гугл картах не работоет)"
+      },
+      "file": "plugins/gps_spoofer_shizuku_v2.dolphyplugin",
+      "permissions": [
+        "shizuku",
+        "location",
+        "shell"
+      ],
+      "size": 14387,
+      "sha256": "c2396a76e96e73ab826d769257f37b65ea3b8d970b09e220f8ee5684b393461e",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 7,
+      "key": "battery_visual",
+      "name": "Battery Visual",
+      "version": "1.1",
+      "author": "DCA",
+      "description": {
+        "en": "Battery Visual – is a plugin for DOLPHY that allows you to visually set the battery percentage (from 0% to 100%) via Shizuku and revert to the actual value.",
+        "ru": "Battery Visual — плагин для DOLPHY, позволяющий через Shizuku визуально устанавливать процент батареи от 0% до 100% и возвращать реальное значение."
+      },
+      "file": "plugins/battery_visual.dolphyplugin",
+      "permissions": [
+        "shizuku"
+      ],
+      "size": 7055,
+      "sha256": "cf3d45b757226f7d3af87ba14dbc2069a2b942f71bdbb62dc37c29abdd011a4a",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 8,
+      "key": "ble_guard",
+      "name": "BLE Guard",
+      "version": "1.0",
+      "author": "WinterBalls",
+      "description": {
+        "en": "Protects the phone from BLE spam by modifying the flags for background device scanning.",
+        "ru": "Защищает телефон от BLE-спама, изменяя флаги фонового сканирования устройств."
+      },
+      "file": "plugins/ble_guard.dolphyplugin",
+      "permissions": [
+        "shizuku"
+      ],
+      "size": 8516,
+      "sha256": "b964e6f946d4b1d63660128cc0a49fa7bb053ef502024164e4f990548bcde16a",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 9,
+      "key": "ble_radar_locator",
+      "name": "BLE Radar Locator",
+      "version": "3.0.4",
+      "author": "Security Researcher",
+      "description": {
+        "en": "BLE Radar Locator 1.5.3\nWhat's new:\n- compass: dots and rose spin with your phone\n- sweep no longer jerks on refresh\n- filters, sorting, CSV, logs\nUsed to be just a list, now an actual radar",
+        "ru": "BLE Radar Locator 1.5.3\nЧто нового:\n- компас: точки и роза крутятся вместе с телефоном\n- свип больше не дёргается при обновлении\n- фильтры, сортировка, CSV, логи\nРаньше был просто список, теперь реальный радар"
+      },
+      "file": "plugins/ble_radar_locator.dolphyplugin",
+      "permissions": [
+        "bluetooth",
+        "files"
+      ],
+      "size": 94934,
+      "sha256": "db03470dc2b88d810a67387b92e8bcdc39e8d2656802e733b30424fac014ca6a",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 10,
+      "key": "ble_scanner_dex_md3e",
+      "name": "BLE Scanner DEX MD3E",
+      "version": "1.0.0",
+      "author": "Dolphy",
+      "description": {
+        "en": "A test plugin with a BL scanner and detailed information about found devices.",
+        "ru": "Тестовый плагин с ble сканером и подробной информацией о найденных устройствах"
+      },
+      "file": "plugins/ble_scanner_dex_md3e.dolphyplugin",
+      "permissions": [
+        "bluetooth",
+        "dex"
+      ],
+      "size": 12075,
+      "sha256": "fab2cbdf91f6a7aa12f22811f98c9d1c59fb4dbcb99e9bc4074db4adda871996",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 11,
+      "key": "cortex",
+      "name": "Cortex",
+      "version": "1.0.0",
+      "author": "h3rovnik",
+      "description": {
+        "en": "A plugin for converting text into decorative fonts. It supports nine styles and allows you to copy the result to the clipboard and clear the input.",
+        "ru": "Плагин для преобразования текста в декоративные шриты. Поддерживает девять стилей. Позволяет копировать результат в буфер обмена и очищать ввод."
+      },
+      "file": "plugins/cortex.dolphyplugin",
+      "permissions": [],
+      "size": 9846,
+      "sha256": "885aa9820d6195e1f8bdb9b08319927333c2f5a5af02b32efdb1a2213639d3f4",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 12,
+      "key": "dolphy_ai_assistant",
+      "name": "Dolphy AI Assistant",
+      "version": "1.0.0",
+      "author": "Create Plugin Dolphy",
+      "description": {
+        "en": "Ai creator of plugins❤️ (writer - me and chatgpt)",
+        "ru": "Ии создатель плагинов. (Написано с помощью специального промта канала и мной)."
+      },
+      "file": "plugins/dolphy_ai_assistant.dolphyplugin",
+      "permissions": [
+        "files"
+      ],
+      "size": 19705,
+      "sha256": "eeb3122af8326dd92f3b6cf0246fdd15e03547fb4bc61bc3e4cd034a21d4605f",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 13,
+      "key": "dolphy_doom",
+      "name": "Dolphy DOOM",
+      "version": "1.1.1",
+      "author": "@CMEPTOHOCTNbIY",
+      "description": {
+        "en": "Homemade DOOM. The game is endless. After completing three levels, the next floor follows, and it gets more difficult to play with each floor.",
+        "ru": "Самодельный DOOM. Игра бесконечна. после окончания трех уровней следует следующий этаж, с каждым этажом играть все сложнее."
+      },
+      "file": "plugins/dolphy_doom.dolphyplugin",
+      "permissions": [],
+      "size": 26076,
+      "sha256": "2737d0f289104645a075513f2c7209993c9ef172c359dac422646aeb20122afb",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 14,
+      "key": "dolphy_es",
+      "name": "Dolphy en Español",
+      "version": "1.2.0",
+      "author": "Claude",
+      "description": {
+        "en": "Translate English and Russian into Spanish",
+        "ru": "переводить английский и русский на испанский"
+      },
+      "file": "plugins/dolphy_es.dolphyplugin",
+      "permissions": [],
+      "size": 158228,
+      "sha256": "b572e935dc1e133bde8ecf6b15fb7931dc3e7c134ab86dc0defff83d20b00c5f",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 15,
+      "key": "dolphy_lang",
+      "name": "Dolphy Language",
+      "version": "2.1.0",
+      "author": "@Maratichka",
+      "description": {
+        "en": "TRANSLATOR plugin: helps translate all the text in an application into a selected language. 30 languages available.",
+        "ru": "Плагин, который позволяет переводить приложение на 30 разных языков мира!"
+      },
+      "file": "plugins/dolphy_lang.dolphyplugin",
+      "permissions": [
+        "network"
+      ],
+      "size": 88392,
+      "sha256": "ac96b6d5fd4c87963fdda688594e25460543c2791f10da3b2ea1988fc1a3513a",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 16,
+      "key": "import_boost",
+      "name": "Dolphy Performance Booster",
+      "version": "1.0.0",
+      "author": "Developer",
+      "description": {
+        "en": "Essentially, Dolphy is supposed to optimize things—it's a \"vibe code,\" so if you're bored, you can install it (test)",
+        "ru": "По факту должен оптимизировать dolphy это вайбкод так что если вам скучно можете установить (тест)"
+      },
+      "file": "plugins/import_boost.dolphyplugin",
+      "permissions": [
+        "shizuku",
+        "shell"
+      ],
+      "size": 3311,
+      "sha256": "2fc94407493baea77fb07f04827633bd352d40b1651f96b1c5dfe7c78b2457e2",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 17,
+      "key": "dolphy_snake",
+      "name": "Dolphy Snake",
+      "version": "1.0.2",
+      "author": "@CMEPTOHOCTNbIY",
+      "description": {
+        "en": "the classic snake in Dolphy",
+        "ru": "классическая змейка в Dolphy"
+      },
+      "file": "plugins/dolphy_snake.dolphyplugin",
+      "permissions": [],
+      "size": 11550,
+      "sha256": "627b1e55db60c3617f2208f02233437d5f4d6025359d566c70bc268a0bf14b10",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 18,
+      "key": "dolphy_tr",
+      "name": "Dolphy Türkçe",
+      "version": "1.2.1",
+      "author": "Claude",
+      "description": {
+        "en": "A plugin that translates the Dolphy app into Turkish.",
+        "ru": "Плагин, переводящий приложение Dolphy на турецкий язык."
+      },
+      "file": "plugins/dolphy_tr.dolphyplugin",
+      "permissions": [],
+      "size": 154665,
+      "sha256": "9ded82708425078fd33163517e3d10b51f7b5670b722c7f879c58d4141037011",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 19,
+      "key": "droid_monitor",
+      "name": "DroidMonitor",
+      "version": "1.2.1",
+      "author": "OpenAI",
+      "description": {
+        "en": "DroidMonitor — Android System Monitor for Dolphy\n\nIntroducing DroidMonitor, a Dolphy plugin for monitoring Android system metrics, including CPU, RAM, storage, battery, and network status. It also includes diagnostic logs to help identify issues. Feedback and suggestions are welcome!",
+        "ru": "DroidMonitor — мониторинг Android в Dolphy\n\nПредставляю DroidMonitor — плагин для мониторинга системы Android с показателями CPU, RAM, накопителя, батареи и сети. Есть журнал диагностики для поиска ошибок. Буду рад отзывам и предложениям по улучшению!"
+      },
+      "file": "plugins/droid_monitor.dolphyplugin",
+      "permissions": [],
+      "size": 25487,
+      "sha256": "48145c96055691d99f2d1a8c3e18fecb666b8f6ef0730062879a5f85cb6904bc",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 20,
+      "key": "fake_battery",
+      "name": "Fake Battery",
+      "version": "1.0.0",
+      "author": "Dolphy User",
+      "description": {
+        "en": "My plugin can be used to fake your Phone battery level",
+        "ru": "плагин может использоваться для подделки уровня заряда батареи"
+      },
+      "file": "plugins/fake_battery.dolphyplugin",
+      "permissions": [
+        "shizuku",
+        "root"
+      ],
+      "size": 12165,
+      "sha256": "508dec4303e22c7b8eca86469894fb4324cd6c69fe943f5ed0b0708f6a1ab249",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 21,
+      "key": "flappy_bird_3d",
+      "name": "Flappy 3D",
+      "version": "1.1.0",
+      "author": "Dolphy",
+      "description": {
+        "en": "**What?.. FLAPPY BIRD in 3D?! The classic just got a new dimension!\n🐤 Flappy 3D — a 3D arcade game with a dynamic day, sunset and night cycle, smooth physics, sound effects and saved high scores.\n🌤️ Fly high and beat your records!",
+        "ru": "**Что?.. FLAPPY BIRD в 3D?! Да, теперь классика стала объёмной!\n🐤 Flappy 3D — 3D-аркада с динамической сменой дня, заката и ночи, плавной физикой, звуковыми эффектами и сохранением рекордов.\n🌤️ Полетели навстречу новым рекордам!"
+      },
+      "file": "plugins/flappy_bird_3d.dolphyplugin",
+      "permissions": [],
+      "size": 38532,
+      "sha256": "77c199ff205112a956e71bb2e5a4d826cf149272319a39a300403d0d0ade9dbe",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 22,
+      "key": "glass_bar",
+      "name": "Glass Bar",
+      "version": "3.66.0",
+      "author": "@Da_koroche",
+      "description": {
+        "en": "Glass Bar — a Liquid Glass navigation bar with realistic refraction, blur, glow and rainbow dispersion. Smooth animations and customizable effects. Not working? Restart or toggle the plugin.",
+        "ru": "Glass Bar — нижняя панель навигации в стиле Liquid Glass с реалистичным преломлением, размытием, свечением и радужной дисперсией. Плавная анимация и гибкая настройка эффектов. Не работает? Перезапустите или переключите плагин."
+      },
+      "file": "plugins/glass_bar.dolphyplugin",
+      "permissions": [],
+      "size": 177244,
+      "sha256": "064ddf9e3074ac408b503c626629c400f09a09f3ad91f4670788be027b876cd0",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 23,
+      "key": "gpt_agent",
+      "name": "GPT Agent",
+      "version": "2.0.0",
+      "author": "Claude",
+      "description": {
+        "en": "GPT Agent is a ChatGPT chat inside Dolphy using your own API key. Streaming replies, personas, reasoning. The agent can run shell and root commands, read and write files, check battery, Wi-Fi, Bluetooth, clipboard. It can also build Dolphy plugins. Includes commands, history and settings.",
+        "ru": "GPT Agent — чат с ChatGPT прямо в Dolphy по вашему API-ключу. Стриминг ответов, персоны, рассуждения. Агент умеет выполнять shell и root-команды, читать и писать файлы, смотреть батарею, Wi-Fi, Bluetooth, буфер обмена. Может создавать плагины Dolphy. Есть команды, история и настройки."
+      },
+      "file": "plugins/gpt_agent.dolphyplugin",
+      "permissions": [],
+      "size": 54700,
+      "sha256": "abe44e8b3617db182f8a6acddc2cc24cbaed4cd3fa8bf64de0fb71ffc3a77918",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 24,
+      "key": "hw_status_checker",
+      "name": "Hardware Status",
+      "version": "1.4",
+      "author": "Bluemod",
+      "description": {
+        "en": "NFC ble IR  GPS check",
+        "ru": "Проверка  NFC ble ик gps"
+      },
+      "file": "plugins/hw_status_checker.dolphyplugin",
+      "permissions": [
+        "nfc",
+        "location",
+        "bluetooth",
+        "wifi",
+        "usb",
+        "camera",
+        "root",
+        "infrared"
+      ],
+      "size": 8328,
+      "sha256": "8abfe4eb2f91cae614947cc0329096394aba8304a2e1124cfc7c37d335a4a6ac",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 25,
+      "key": "html_css_previewer",
+      "name": "HTML & CSS Preview",
+      "version": "1.1.0",
+      "author": "ROCKET",
+      "description": {
+        "en": "Real-time interactive preview of HTML and CSS code or files. Built-in WebView with scrolling support, tab switching, and a convenient editor.",
+        "ru": "Интерактивный предпросмотр HTML и CSS кода или файлов в реальном времени. Встроенный WebView с поддержкой прокрутки, переключение вкладок и удобный редактор."
+      },
+      "file": "plugins/html_css_previewer.dolphyplugin",
+      "permissions": [
+        "files"
+      ],
+      "size": 5537,
+      "sha256": "6cef419d2a20acc199b14cea46ae164ff773fb2123a37bc042c640edce6ea60d",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 26,
+      "key": "ir_transceiver",
+      "name": "IR Transceiver",
+      "version": "3.0.0",
+      "author": "RamboDonaT (@Abamazanat)",
+      "description": {
+        "en": "Fork of Pinaplast's USB-C IR Backend. Spent a lot of time fixing bugs and polishing it. Transmits and learns IR via USB dongles and 3.5mm audio. Supports Flipper .ir files, all protocols, and code bruteforce. Not tested on real hardware yet — please report any bugs to me",
+        "ru": "Форк USB-C IR Backend от Pinaplast. Долго допиливал и исправлял ошибки. Умеет отправлять и записывать ИК-сигналы через USB-донглы и 3.5мм джек. Поддерживает файлы Flipper .ir, все протоколы и перебор кодов. На реальном железе ещё не тестировал — обо всех багах обязательно пишите мне"
+      },
+      "file": "plugins/ir_transceiver.dolphyplugin",
+      "permissions": [
+        "usb",
+        "infrared",
+        "hooks",
+        "files"
+      ],
+      "size": 208722,
+      "sha256": "e50ea2efbbe277b114edd24263d02d3ee49eefd04a3bea31d38a320043b88505",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 27,
+      "key": "minesweeper",
+      "name": "MineSweeper",
+      "version": "1.1.0",
+      "author": "@maratichka",
+      "description": {
+        "en": "Minesweeper! - a simple game that’s now available right inside your Dolphy app! There are several difficulty levels to put your skills to the test.",
+        "ru": "Сапёр! - простенькая игра, которая теперь будет прямо в вашем приложении Dolphy! Есть несколько видов сложности для проверки ваших умений."
+      },
+      "file": "plugins/minesweeper.dolphyplugin",
+      "permissions": [],
+      "size": 11701,
+      "sha256": "5f864ce26e1bcc7f9030189e375c08252422d555d1a2cfa65ca25b10136b8333",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 28,
+      "key": "module_checker",
+      "name": "Module Checker",
+      "version": "1.0.0",
+      "author": "Topzi",
+      "description": {
+        "en": "Your device's capabilities checker. Check the functionality of its functions.",
+        "ru": "Чекер возможностей вашего устройства. Проверка работоспособности функций."
+      },
+      "file": "plugins/module_checker.dolphyplugin",
+      "permissions": [],
+      "size": 7080,
+      "sha256": "b15d26bad6736050c9ca7d63b8697e91d8dd5967ad4f70e7c4ba66b9f8a42580",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 29,
+      "key": "morse_code",
+      "name": "Morse Code",
+      "version": "1.2.0",
+      "author": "Create Plugin Dolphy",
+      "description": {
+        "en": "Send messages in Morse code: via tone, vibration, or visual display. Send SOS, HELLO, and your own custom text.",
+        "ru": "Передавай сообщения азбукой Морзе: тон, вибро или показ. SOS, HELLO и свои тексты."
+      },
+      "file": "plugins/morse_code.dolphyplugin",
+      "permissions": [
+        "files"
+      ],
+      "size": 8049,
+      "sha256": "307368a8c50452d1ae694dc50b90213d2f7e72cbf32199f67aee1755b0a011b1",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 30,
+      "key": "smart_terminal",
+      "name": "Smart Terminal",
+      "version": "1.12.2",
+      "author": "dzemikreal",
+      "description": {
+        "en": "A smart terminal for executing Android commands directly in Dolphy. Supports Root and Shizuku, multiple terminals, live command output, and running process management.\n\nUp to 8 terminals simultaneously, command history, working directory persistence, Root/Shizuku switching, and process stopping and management.",
+        "ru": "Умный терминал для выполнения команд Android прямо в Dolphy. Поддержка Root и Shizuku, несколько терминалов, живой вывод команд и управление запущенными процессами.\nДо 8 терминалов одновременно, история команд, сохранение рабочей директории, переключение Root/Shizuku, остановка и управление процессами."
+      },
+      "file": "plugins/smart_terminal.dolphyplugin",
+      "permissions": [
+        "root",
+        "shizuku"
+      ],
+      "size": 49376,
+      "sha256": "a5a45799b48a75d8554bf78b06b46d6f85e47cac193a5fe587df665bf32dc805",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 31,
+      "key": "dolphy_tv5a_remote",
+      "name": "TV5A Remote",
+      "version": "2.1.0",
+      "author": "Create Plugin Dolphy",
+      "description": {
+        "en": "IR remote for the INEXT TV5A (Alma TV) TV box using the phone's IR blaster. RC5 protocol, 36 kHz frequency. Buttons: power, volume, mute, channels, arrow keys, OK, menu, back, home. Includes address verification RC5 (0/5 / 26 / 1). Works without Wi-Fi or ADB. Requires a phone with an IR blaster (e.g., Vivo V70).",
+        "ru": "ИК-пульт для ТВ-бокса INEXT TV5A (Alma TV) через ИК-порт телефона.\nПротокол RC5, частота 36 кГц. Кнопки: питание, громкость, mute,\nканалы, стрелки, OK, меню, назад, домой. Есть проверка адресов\nRC5 (0 / 5 / 26 / 1). Работает без Wi-Fi и ADB.\nТребуется телефон с ИК-портом (например, Vivo V70)."
+      },
+      "file": "plugins/dolphy_tv5a_remote.dolphyplugin",
+      "permissions": [
+        "files"
+      ],
+      "size": 17514,
+      "sha256": "d70a467e5887eb3e64ed66925d7e7d2ee6de9267f92478291a1568658c9061f2",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 32,
+      "key": "manual-ir",
+      "name": "USB-C & BUILD-IN IR",
+      "version": "1.0.0",
+      "author": "CLAUDE & bsfwl",
+      "description": {
+        "en": "Fork of the @Squeeze21 plugin \nAdded: manual brute force, built-in IR support.",
+        "ru": "Форк плагина   @Squezze21 \nДобавлено: ручной перебор, поддержка встроенного ИК."
+      },
+      "file": "plugins/manual-ir.dolphyplugin",
+      "permissions": [
+        "usb",
+        "ir"
+      ],
+      "size": 62762,
+      "sha256": "57481d78b28d00625b17f41a08e1b0d75b0ea77b17721d2cd834fc9b7f3abc2d",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 33,
+      "key": "usb_c_ir_backend",
+      "name": "USB-C IR Backend",
+      "version": "1.0.4",
+      "author": "Pinaplast",
+      "description": {
+        "en": "Sends standard IR signals via an external USB-C IR dongle if connected. The plugin works, but requires testing on different devices. If you've tested it on your device, please let me know @Pinaplast457",
+        "ru": "Отправляет штатные IR-сигналы через внешний USB-C IR-донгл, если он подключен. Плагин работает, но требует теста на разных устройствах; если вы смогли протестить его на своем устройстве, просьба отписать мне @Pinaplast457"
+      },
+      "file": "plugins/usb_c_ir_backend.dolphyplugin",
+      "permissions": [
+        "usb",
+        "ir"
+      ],
+      "size": 30875,
+      "sha256": "c522f5b40917678ab36b16ae15d02ee2982cf741f961fe7aac2f8f9092accdf9",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 34,
+      "key": "usb_c_ir_combo",
+      "name": "USB-C IR Combo (TX+RX)",
+      "version": "1.0.0",
+      "author": "Vortyx",
+      "description": {
+        "en": "Unified backend for an external USB-C IR dongle: receive (signal recording, virtual remotes) and transmit over the same USB connection, with no interface conflicts between two separate plugins. TX protocols (ElkSmart/ZaZa encoders) are based on usb_c_ir_backend.",
+        "ru": "Объединённый backend для внешнего USB-C IR-донгла: приём (запись сигналов, виртуальные пульты) и передача через ОДНО и то же USB-соединение, без конфликта интерфейса между двумя отдельными плагинами. ТХ-протоколы (кодировщики ElkSmart/ZaZa) основаны на usb_c_ir_backend."
+      },
+      "file": "plugins/usb_c_ir_combo.dolphyplugin",
+      "permissions": [
+        "usb",
+        "ir"
+      ],
+      "size": 50246,
+      "sha256": "56eb78b1707501922f4693b5574bb40ef4789ac9cb67f18422894f03ab58cfa8",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 35,
+      "key": "websiteme",
+      "name": "WebSiteMe",
+      "version": "1.0.0",
+      "author": "h3rovnik",
+      "description": {
+        "en": "A multifunctional plugin providing quick access to built-in services as well as any additional sites added by the user via the \"+\" button in the interface. The plugin supports authentication, including account login and logout functions.",
+        "ru": "Многофункциональный плагин, обеспечивающий быстрый доступ к встроенным сервисам,\nа также к любым дополнительным сайтам, которые пользователь добавляет через кнопку «+» в интерфейсе. Плагин поддерживает авторизацию и доступны функции входа и выхода из учётной записи."
+      },
+      "file": "plugins/websiteme.dolphyplugin",
+      "permissions": [],
+      "size": 8025,
+      "sha256": "e13c9ab3224c857b8d952d4e490fba6a9ef1225701bc6f5b1df95b7dac76526a",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 36,
+      "key": "wifi_info",
+      "name": "Wi-Fi info",
+      "version": "1.0.0",
+      "author": "h3rovnik",
+      "description": {
+        "en": "The plugin scans available Wi-Fi networks and displays their parameters such as SSID, BSSID, RSSI, frequency, channel, encryption type, channel width, manufacturer, operator name, center frequency, and timestamp providing the user with detailed information about the Wi-Fi networks.",
+        "ru": "Плагин сканирует доступные Wi-Fi сети и показывает их параметры SSID, BSSID, RSSI, частота, канал, тип шифрования, ширина канала, производитель, имя оператора, центральная частота, timestamp, предоставляя пользователю развернутую информацию о Wi-Fi."
+      },
+      "file": "plugins/wifi_info.dolphyplugin",
+      "permissions": [
+        "files",
+        "shell",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.NEARBY_WIFI_DEVICES"
+      ],
+      "size": 42886,
+      "sha256": "558aea2426b276abed942a30a11ad0123e2c7f6fc14255f650cb51ad6574ba29",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 37,
+      "key": "metal_detector",
+      "name": "Metal Detector PRO",
+      "version": "2.0",
+      "author": "@frostmench1k & @DobryyPIRATIK",
+      "description": {
+        "en": "Metal Detector PRO 2.0 (@frostmench1k & @DobryyPIRATIK). 3D magnetic sensor, 2s auto-calibration, Geiger sound & vibration. Search wiring, pipes, coins & bugs. Start → Calibrate → Move phone to target.",
+        "ru": "Металлоискатель PRO 2.0 (@frostmench1k & @DobryyPIRATIK). Детектор металла на 3D-сенсоре с авто-калибровкой. Звук и вибрация Гейгера. Поиск проводки, труб, монет и жучков. Старт → Калибровка → Медленно ведите к цели."
+      },
+      "file": "plugins/metal_detector.dolphyplugin",
+      "permissions": [],
+      "size": 29824,
+      "sha256": "517ca7c347df7907ef66146a282658824fdf7695bf163ef140e93575a38df245",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 38,
+      "key": "new_year_winter",
+      "name": "New Year Snowfall",
+      "version": "1.1.3",
+      "author": "Dolphy",
+      "description": {
+        "en": "What? SNOW?! Yes, now even Dolphy is getting ready for the New Year!\n\n❄️ New Year's plugin with animated snowfall in the background of the entire app.\n\n🎄 Immerse yourself in the winter atmosphere right while you use it.",
+        "ru": "Что?.. СНЕГ?! Да, теперь даже Dolphy готовится к Новому году!\n\n❄️ Новогодний плагин с анимированным снегопадом на фоне всего приложения.\n\n🎄 Погрузитесь в зимнюю атмосферу прямо во время использования Dolphy!\n\nА Dolphy... похоже, зима уже здесь!"
+      },
+      "file": "plugins/new_year_winter.dolphyplugin",
+      "permissions": [],
+      "size": 19405,
+      "sha256": "97314bbc058bec9b90f18afe707394b24f3ec58b6e0ded7b27d5b7d1c7c8aeaf",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 39,
+      "key": "bubble_level",
+      "name": "Bubble Level",
+      "version": "1.1.0",
+      "author": "@frostmench1k",
+      "description": {
+        "en": "Digital bubble level for Dolphy: live tilt bubble, Floor / Wall / Slope % modes, Zero calibration, Hold, sound & vibration when level, adjustable threshold, measurement history and share. By @frostmench1k.",
+        "ru": "Цифровой строительный уровень для Dolphy: пузырёк в реальном времени, режимы Пол / Стена / Уклон %, калибровка «Ноль», Hold, звук и вибрация при выравнивании, порог точности, история замеров и шаринг. Автор @frostmench1k."
+      },
+      "file": "plugins/bubble_level.dolphyplugin",
+      "permissions": [],
+      "size": 22540,
+      "sha256": "5d6a82a03f8b4a35f1719a4c13294708f980c0643d5d245a7424da297abdf921",
+      "updated_at": "2027-01-01"
+    },
+    {
+      "id": 40,
+      "key": "dolphy_eq",
+      "name": "Equalizer",
+      "version": "1.4.40",
+      "author": "@Da_koroche",
+      "description": {
+        "en": "What?.. WHAT!?! You didn't ask, but I made it anyway!\n\nA system-wide equalizer with a Web UI. Python + Java, Glass Bar compatibility. Guess we're playing Minecraft)\n\n⚠️ Optimized Mode is best disabled.\n\nAnd the Dolphin... You'll find out!\n\nPerforms on Wavelet's level.",
+        "ru": "Что?.. ЧТО!?! Вы не просили, а я сделал!\n\nСистемный эквалайзер с Web-интерфейсом. Python + Java, совместимость с Glass Bar. В Minecraft будем играть)\n\n⚠️ Рекомендуется отключить оптимизированный режим.\n\nА Дельфин... сами узнаете!\n\nРаботает на уровне «Wavelet»."
+      },
+      "file": "plugins/dolphy_eq.dolphyplugin",
+      "permissions": [],
+      "size": 88016,
+      "sha256": "d2547667ad88a6aa5c36e638b128e40c61f40a3fd011c3f414512427ea7d6ddd",
+      "updated_at": "2027-01-01"
     }
   ]
 }
